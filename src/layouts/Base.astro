@@ -73,7 +73,6 @@ const tabs = [
         <div class="style-picker">
           <button class="theme-btn style-btn" id="style-btn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="style-menu" aria-label="Chọn phong cách giao diện" title="Phong cách">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.8-.9 1.8-1.9 0-.5-.2-.9-.5-1.2-.3-.3-.5-.8-.5-1.2 0-1 .8-1.8 1.8-1.8H17a4 4 0 0 0 4-4C21 6.6 17 3 12 3z"/><circle cx="7.5" cy="10.5" r="1"/><circle cx="10.5" cy="7" r="1"/><circle cx="15" cy="7.5" r="1"/></svg>
-            <span class="style-label" id="style-label">Basic</span>
           </button>
           <div class="style-menu card" id="style-menu" role="menu" hidden>
             <button type="button" role="menuitemradio" data-style="basic" aria-checked="true"><span class="sw sw-basic" aria-hidden="true"></span>Basic<small>Gọn gàng, hiện đại</small></button>
@@ -118,12 +117,11 @@ const tabs = [
         var root = document.documentElement;
         var btn = document.getElementById('style-btn');
         var menu = document.getElementById('style-menu');
-        var label = document.getElementById('style-label');
         var items = menu.querySelectorAll('[data-style]');
         var NAMES = { basic: 'Basic', vintage: 'Vintage', space: 'Space' };
         function sync() {
           var cur = root.dataset.style || 'basic';
-          label.textContent = NAMES[cur];
+          btn.title = 'Phong cách: ' + NAMES[cur];
           items.forEach(function (i) { i.setAttribute('aria-checked', String(i.dataset.style === cur)); });
         }
         function open(v) {
@@ -178,7 +176,6 @@ const tabs = [
   }
   .theme-btn:hover { color: var(--text); }
   .style-picker { position: relative; flex: none; }
-  .style-btn { width: auto; gap: 6px; padding: 0 10px; display: inline-flex; align-items: center; font: inherit; font-size: 0.88rem; }
   .style-menu {
     position: absolute; right: 0; top: calc(100% + 8px); z-index: 30; width: 230px; padding: 6px;
     display: flex; flex-direction: column; gap: 2px; box-shadow: 0 10px 30px rgb(0 0 0 / 0.18);
@@ -206,8 +203,6 @@ const tabs = [
   .footer-links { display: flex; gap: 16px; }
   @media (max-width: 560px) {
     .brand-name { display: none; }
-    .style-label { display: none; }
-    .style-btn { width: 36px; padding: 0; justify-content: center; }
     .tabs { margin-left: 0; flex: 1; }
     .tab { padding: 6px 9px; font-size: 0.9rem; }
   }
