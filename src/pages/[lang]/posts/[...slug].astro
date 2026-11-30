@@ -1,0 +1,23 @@
+---
+import { render } from 'astro:content';
+import PostView from '../../../components/PostView.astro';
+import { loadPosts } from '../../../posts';
+import type { Lang } from '../../../i18n';
+
+export async function getStaticPaths() {
+  const { posts, translationsOf } = await loadPosts();
+  return posts.flatMap((post) => {
+    const tr = translationsOf(post.id);
+    const available = ['vi', ...Object.keys(tr)] as Lang[];
+    return Object.entries(tr).map(([lang, t]) => ({ params: { lang, slug: post.id }, props: { post, t: t!, available } }));
+  });
+}
+
+const { post, t, available } = Astro.props;
+const lang = Astro.params.lang as Lang;
+const { Content } = await render(t);
+---
+
+<PostView lang={lang} slug={post.id} title={t.data.title} description={t.data.description} date={post.data.date} tags={post.data.tags} body={t.body ?? ''} available={available}>
+  <Content />
+</PostView>

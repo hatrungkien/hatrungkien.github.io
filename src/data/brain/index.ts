@@ -14,7 +14,8 @@ import { debug } from './debug';
 import { tooling } from './tooling';
 import { career } from './career';
 
-export type { BrainNode };
+export type { BrainNode, BrainText } from './types';
+export { BRAIN_EN } from './en';
 
 export const BRAIN: BrainNode = {
   id: 'root',

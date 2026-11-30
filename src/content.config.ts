@@ -13,4 +13,14 @@ const posts = defineCollection({
   }),
 });
 
-export const collections = { posts };
+// Bản dịch: src/content/translations/<lang>/<slug>.md → id "<lang>/<slug>".
+// Ngày, tag, draft lấy từ bản gốc tiếng Việt.
+const translations = defineCollection({
+  loader: glob({ pattern: '{en,zh}/*.md', base: './src/content/translations' }),
+  schema: z.object({
+    title: z.string(),
+    description: z.string(),
+  }),
+});
+
+export const collections = { posts, translations };

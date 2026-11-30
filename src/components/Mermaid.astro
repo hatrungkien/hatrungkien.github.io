@@ -1,0 +1,86 @@
+---
+// Vẽ các khối ```mermaid trong bài viết thành sơ đồ/biểu đồ SVG.
+// Thư viện mermaid chỉ được tải khi trang có ít nhất một khối mermaid.
+// Màu lấy từ design token hiện tại, nên sơ đồ đổi theo sáng/tối và Basic/Vintage/Space.
+---
+
+<script>
+  const blocks = [...document.querySelectorAll<HTMLElement>('pre > code.language-mermaid')];
+  if (blocks.length) {
+    // Thay <pre><code> bằng <figure>, giữ mã nguồn để vẽ lại khi đổi theme
+    const figs = blocks.map((code) => {
+      const fig = document.createElement('figure');
+      fig.className = 'diagram';
+      fig.dataset.src = code.textContent ?? '';
+      fig.setAttribute('role', 'img');
+      code.parentElement!.replaceWith(fig);
+      return fig;
+    });
+
+    const token = (name: string) => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+    const isDark = () => {
+      const t = document.documentElement.dataset.theme;
+      return t ? t === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+    };
+
+    let seq = 0;
+    let mermaidP: Promise<typeof import('mermaid').default> | null = null;
+    const load = () => (mermaidP ??= import('mermaid').then((m) => m.default));
+
+    async function renderAll() {
+      const mermaid = await load();
+      const bg = token('--surface'), text = token('--text'), border = token('--border');
+      const accent = token('--accent'), soft = token('--accent-soft'), muted = token('--muted'), s2 = token('--surface-2');
+      mermaid.initialize({
+        startOnLoad: false,
+        securityLevel: 'strict',
+        xyChart: { height: 320, width: 640 },
+        flowchart: { htmlLabels: true, curve: 'basis' },
+        theme: 'base',
+        fontFamily: token('--sans'),
+        themeVariables: {
+          darkMode: isDark(),
+          background: bg,
+          fontSize: '15px',
+          primaryColor: soft, primaryTextColor: text, primaryBorderColor: accent,
+          secondaryColor: s2, secondaryTextColor: text, secondaryBorderColor: border,
+          tertiaryColor: bg, tertiaryTextColor: text, tertiaryBorderColor: border,
+          lineColor: muted, textColor: text, mainBkg: soft, nodeBorder: accent,
+          clusterBkg: s2, clusterBorder: border, edgeLabelBackground: bg, titleColor: text,
+          actorBkg: soft, actorBorder: accent, actorTextColor: text, signalColor: text, signalTextColor: text,
+          labelBoxBkgColor: s2, labelBoxBorderColor: border, noteBkgColor: s2, noteTextColor: text, noteBorderColor: border,
+          pie1: accent, pieTitleTextColor: text, pieSectionTextColor: bg, pieLegendTextColor: text, pieStrokeColor: bg,
+          xyChart: { backgroundColor: bg, titleColor: text, xAxisLabelColor: text, yAxisLabelColor: text, xAxisTitleColor: text, yAxisTitleColor: text, xAxisLineColor: muted, yAxisLineColor: muted, plotColorPalette: `${accent}, ${muted}` },
+        },
+      });
+      for (const fig of figs) {
+        try {
+          const { svg } = await mermaid.render(`mmd-${++seq}`, fig.dataset.src!);
+          fig.innerHTML = svg;
+          fig.classList.remove('diagram-error');
+        } catch (err) {
+          fig.classList.add('diagram-error');
+          fig.textContent = fig.dataset.src!;
+          console.warn('[mermaid]', err);
+        }
+      }
+    }
+
+    renderAll();
+    // Vẽ lại khi đổi sáng/tối hoặc phong cách
+    let timer = 0;
+    const rerender = () => { clearTimeout(timer); timer = window.setTimeout(renderAll, 60); };
+    new MutationObserver(rerender).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme', 'data-style'] });
+    matchMedia('(prefers-color-scheme: dark)').addEventListener('change', rerender);
+  }
+</script>
+
+<style is:global>
+  .prose figure.diagram {
+    margin: 1.6em 0; padding: 18px 12px; overflow-x: auto;
+    border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface);
+    display: flex; justify-content: center; min-height: 60px;
+  }
+  .prose figure.diagram svg { max-width: 100%; height: auto; }
+  .prose figure.diagram-error { white-space: pre; font-family: var(--mono); font-size: 0.85rem; justify-content: flex-start; }
+</style>

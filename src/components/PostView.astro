@@ -1,0 +1,87 @@
+---
+// Trang đọc một bài viết, dùng chung cho bản gốc (vi) và bản dịch (en, zh).
+import Base from '../layouts/Base.astro';
+import Mermaid from './Mermaid.astro';
+import { LANGS, LANG_SHORT, LANG_LABEL, HTML_LANG, UI, postUrl, type Lang } from '../i18n';
+import { formatDate, readingTime } from '../utils';
+
+interface Props {
+  lang: Lang;
+  slug: string;
+  title: string;
+  description: string;
+  date: Date;
+  tags: string[];
+  body: string;
+  available: Lang[];
+}
+const { lang, slug, title, description, date, tags, body, available } = Astro.props;
+const ui = UI[lang];
+---
+
+<Base
+  title={title}
+  description={description}
+  active="feed"
+  lang={HTML_LANG[lang]}
+  alternates={available.map((l) => ({ lang: HTML_LANG[l], href: postUrl(l, slug) }))}
+>
+  <article class="container narrow">
+    <div class="topbar">
+      <a href="/" class="back mono">{ui.back}</a>
+      <nav class="lang-switch" aria-label={ui.readIn}>
+        <span class="mono">{ui.readIn}:</span>
+        {LANGS.map((l) =>
+          available.includes(l) ? (
+            <a href={postUrl(l, slug)} class:list={['lang', { active: l === lang }]} aria-current={l === lang ? 'page' : undefined} hreflang={HTML_LANG[l]} title={LANG_LABEL[l]} data-lang={l}>{LANG_SHORT[l]}</a>
+          ) : (
+            <span class="lang disabled" title={`${LANG_LABEL[l]} — ${ui.missing}`} aria-disabled="true">{LANG_SHORT[l]}</span>
+          ),
+        )}
+      </nav>
+    </div>
+    <header>
+      <div class="meta mono">
+        <time datetime={date.toISOString()}>{formatDate(date, lang)}</time>
+        <span>·</span>
+        <span>{ui.minRead(readingTime(body, lang))}</span>
+      </div>
+      <h1>{title}</h1>
+      <p class="muted lead">{description}</p>
+      <div class="tags">{tags.map((t) => <span class="chip">#{t}</span>)}</div>
+    </header>
+    <div class="prose">
+      <slot />
+    </div>
+  </article>
+  <Mermaid />
+</Base>
+
+<script>
+  // Nhớ ngôn ngữ người đọc chọn để Newfeed hiển thị đúng ngôn ngữ đó
+  document.querySelectorAll<HTMLAnchorElement>('.lang-switch a[data-lang]').forEach((a) =>
+    a.addEventListener('click', () => {
+      try { localStorage.setItem('postLang', a.dataset.lang!); } catch (e) {}
+    }),
+  );
+</script>
+
+<style>
+  article { padding-top: 32px; }
+  .topbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 24px; }
+  .back { display: inline-block; font-size: 0.85rem; text-decoration: none; }
+  .lang-switch { display: flex; align-items: center; gap: 4px; font-size: 0.85rem; }
+  .lang-switch > span.mono { color: var(--muted); margin-right: 4px; font-size: 0.8rem; }
+  .lang {
+    padding: 3px 10px; border-radius: 999px; border: 1px solid var(--border);
+    color: var(--muted); text-decoration: none; background: var(--surface); line-height: 1.5;
+  }
+  a.lang:hover { color: var(--text); border-color: var(--accent); }
+  .lang.active { color: var(--accent-text); background: var(--accent-soft); border-color: var(--accent); }
+  .lang.disabled { opacity: 0.45; cursor: not-allowed; }
+  header { border-bottom: 1px solid var(--border); padding-bottom: 20px; margin-bottom: 8px; }
+  h1 { font-size: clamp(1.7rem, 4vw, 2.3rem); margin: 8px 0 10px; }
+  .lead { font-size: 1.1rem; margin: 0 0 14px; }
+  .meta { display: flex; gap: 8px; font-size: 0.8rem; color: var(--muted); }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; }
+</style>

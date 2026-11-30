@@ -1,11 +1,20 @@
 ---
-import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import MindMap from '../components/MindMap.astro';
-import { BRAIN, type BrainNode } from '../data/brain';
+import { BRAIN, BRAIN_EN, type BrainNode } from '../data/brain';
+import { loadPosts } from '../posts';
+import { postUrl } from '../i18n';
 
-const posts = await getCollection('posts', ({ data }) => !data.draft);
+const { posts, translationsOf } = await loadPosts();
 const postTitles = Object.fromEntries(posts.map((p) => [p.id, p.data.title]));
+// Link bài viết theo ngôn ngữ của mind map; chưa có bản tiếng Anh thì trỏ về bản tiếng Việt
+const postRefs = {
+  vi: Object.fromEntries(posts.map((p) => [p.id, { title: p.data.title, href: postUrl('vi', p.id) }])),
+  en: Object.fromEntries(posts.map((p) => {
+    const t = translationsOf(p.id).en;
+    return [p.id, t ? { title: t.data.title, href: postUrl('en', p.id) } : { title: p.data.title, href: postUrl('vi', p.id) }];
+  })),
+};
 
 // Kiểm tra dữ liệu lúc build: id trùng, link tới node/bài viết không tồn tại
 const ids = new Set<string>();
@@ -20,6 +29,9 @@ for (const n of all) {
   for (const r of n.related ?? []) if (!ids.has(r)) throw new Error(`[brain] ${n.id}: related "${r}" không tồn tại`);
   for (const s of n.posts ?? []) if (!postTitles[s]) throw new Error(`[brain] ${n.id}: bài viết "${s}" không tồn tại`);
 }
+for (const id of Object.keys(BRAIN_EN)) if (!ids.has(id)) throw new Error(`[brain/en] id "${id}" không có trong cây`);
+const missingEn = all.filter((n) => !BRAIN_EN[n.id]?.label).map((n) => n.id);
+if (missingEn.length) console.warn(`[brain/en] ${missingEn.length} node chưa có bản tiếng Anh: ${missingEn.slice(0, 10).join(', ')}…`);
 ---
 
 <Base title="My brain" active="brain" description="Mind map kiến thức của một kỹ sư phần mềm nhúng: phần cứng, ngoại vi, RTOS, Embedded Linux, lưu trữ, bảo mật, debug.">
@@ -29,7 +41,7 @@ for (const n of all) {
     <p class="muted">{all.length} chủ đề kiến thức của một kỹ sư phần mềm nhúng. Click vào node để xem chi tiết và mở/thu gọn nhánh con.</p>
   </section>
   <section class="container wide">
-    <MindMap data={BRAIN} postTitles={postTitles} />
+    <MindMap data={BRAIN} en={BRAIN_EN} posts={postRefs} />
   </section>
 </Base>
 

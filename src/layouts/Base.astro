@@ -7,9 +7,13 @@ interface Props {
   description?: string;
   active?: 'feed' | 'about' | 'brain';
   wide?: boolean;
+  /** Giá trị cho <html lang>, mặc định tiếng Việt */
+  lang?: string;
+  /** Link <link rel=alternate hreflang> cho các bản dịch */
+  alternates?: { lang: string; href: string }[];
 }
 
-const { title, description = SITE.description, active } = Astro.props;
+const { title, description = SITE.description, active, lang = 'vi', alternates = [] } = Astro.props;
 const pageTitle = title ? `${title} · ${SITE.title}` : `${SITE.title} — Embedded Software Engineer`;
 
 const tabs = [
@@ -20,7 +24,7 @@ const tabs = [
 ---
 
 <!doctype html>
-<html lang="vi">
+<html lang={lang}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -30,6 +34,7 @@ const tabs = [
     <meta property="og:description" content={description} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
+    {alternates.map((a) => <link rel="alternate" hreflang={a.lang} href={new URL(a.href, Astro.site)} />)}
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;1,400&family=Playfair+Display:wght@600;700&display=swap" />

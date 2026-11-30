@@ -36,6 +36,18 @@ The site has three tabs, all rendered through `src/layouts/Base.astro`. The `act
 - Posts link to each other with absolute paths like `/posts/<slug>/`.
 - `draft: true` hides a post everywhere.
 
+### Languages
+
+- Posts are written in Vietnamese in `src/content/posts/<slug>.md`. Translations live in `src/content/translations/{en,zh}/<slug>.md` with the same slug and only `title` and `description` in frontmatter; date, tags and draft come from the Vietnamese original. `src/posts.ts` (`loadPosts`) pairs them and throws if a translation has no original.
+- URLs: `/posts/<slug>/` (vi), `/en/posts/<slug>/`, `/zh/posts/<slug>/`. Both routes render `src/components/PostView.astro`, which shows a VI/EN/中文 switcher (missing translations are greyed out). UI strings and helpers are in `src/i18n.ts`.
+- Newfeed has its own language picker; it swaps card text and links client-side from each card's `data-i18n` JSON and remembers the choice in `localStorage('postLang')`.
+- My brain has a VI/EN toggle (`localStorage('brainLang')`). English text lives in `src/data/brain/en/<branch>.ts` as `Record<id, { label, summary, details }>`; `en/index.ts` merges every file with `import.meta.glob`. A node without an entry falls back to Vietnamese. The build throws on an English entry whose id is not in the tree and warns about nodes still missing English.
+
+### Diagrams in posts
+
+- Write diagrams and charts as fenced ```` ```mermaid ```` blocks (flowchart, sequenceDiagram, stateDiagram-v2, xychart-beta, pie, …). Shiki skips them (`excludeLangs` in `astro.config.mjs`), and `src/components/Mermaid.astro` lazy-loads the `mermaid` package and renders them client-side with colors from the current design tokens, re-rendering when theme or style changes. Translate the labels inside diagrams in each translation.
+- Inside mermaid labels, quote text containing parentheses, slashes or other punctuation: `A["read() / write()"]`.
+
 ### Mind map ("My brain")
 
 - `src/data/brain/index.ts` builds the root node from one file per top-level branch (`hardware.ts`, `rtos.ts`, …). The `BrainNode` type lives in `types.ts`.

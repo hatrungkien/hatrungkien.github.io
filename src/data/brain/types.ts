@@ -7,3 +7,10 @@ export interface BrainNode {
   posts?: string[]; // slug bài viết liên quan trong src/content/posts
   children?: BrainNode[];
 }
+
+/** Bản dịch của một node (theo id). Trường nào thiếu thì dùng bản tiếng Việt. */
+export interface BrainText {
+  label?: string;
+  summary?: string;
+  details?: string;
+}

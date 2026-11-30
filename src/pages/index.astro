@@ -1,43 +1,81 @@
 ---
-import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import { PROFILE } from '../config';
 import { formatDate, readingTime } from '../utils';
+import { loadPosts } from '../posts';
+import { LANGS, LANG_SHORT, LANG_LABEL, UI, postUrl, type Lang } from '../i18n';
 
-const posts = (await getCollection('posts', ({ data }) => !data.draft)).sort(
-  (a, b) => b.data.date.valueOf() - a.data.date.valueOf(),
-);
+const { posts, translationsOf } = await loadPosts();
 const tags = [...new Set(posts.flatMap((p) => p.data.tags))].sort();
+
+// Nội dung mỗi thẻ bài viết theo từng ngôn ngữ; client đổi theo lựa chọn của người đọc.
+// Bài chưa có bản dịch thì giữ tiếng Việt.
+const cards = posts.map((p) => {
+  const tr = translationsOf(p.id);
+  const i18n = Object.fromEntries(
+    LANGS.map((l) => {
+      const src = l === 'vi' ? p : tr[l];
+      const lang: Lang = src ? l : 'vi';
+      const data = (src ?? p).data;
+      return [l, {
+        title: data.title, desc: data.description, href: postUrl(lang, p.id),
+        date: formatDate(p.data.date, lang), min: UI[lang].minRead(readingTime((src ?? p).body ?? '', lang)), lang,
+      }];
+    }),
+  ) as Record<Lang, { title: string; desc: string; href: string; date: string; min: string; lang: Lang }>;
+  return { p, i18n };
+});
+
+const intro: Record<Lang, { h1: string; lead: string; all: string }> = {
+  vi: {
+    h1: 'Ghi chép từ những dòng code chạy trên phần cứng thật',
+    lead: `Mình là ${PROFILE.name}, ${PROFILE.role.toLowerCase()} làm về embedded software, C/C++ và Linux-based system. Đây là nơi mình ghi lại những kinh nghiệm thực tế từ các sản phẩm đã làm: từ MCU, RTOS, Embedded Linux, OTA, IoT, lưu trữ và bảo mật, đến cách debug bằng logic analyzer và oscilloscope khi phần mềm gặp phần cứng.`,
+    all: 'Tất cả',
+  },
+  en: {
+    h1: 'Notes from code that runs on real hardware',
+    lead: `I'm ${PROFILE.name}, a ${PROFILE.role.toLowerCase()} working on embedded software, C/C++ and Linux-based systems. This is where I write down practical lessons from the products I have built: MCUs, RTOS, Embedded Linux, OTA, IoT, storage and security, and how to debug with a logic analyzer and an oscilloscope when software meets hardware.`,
+    all: 'All',
+  },
+  zh: {
+    h1: '写在真实硬件上运行的代码旁的笔记',
+    lead: `我是 ${PROFILE.name}，一名从事嵌入式软件、C/C++ 和 Linux 系统开发的${PROFILE.role === 'Senior Software Engineer' ? '高级软件工程师' : PROFILE.role}。这里记录我在实际产品中积累的经验：从 MCU、RTOS、嵌入式 Linux、OTA、IoT、存储与安全，到软件遇到硬件问题时如何用逻辑分析仪和示波器调试。`,
+    all: '全部',
+  },
+};
 ---
 
 <Base active="feed">
   <section class="container intro">
-    <p class="eyebrow mono">~/newfeed</p>
-    <h1>Ghi chép từ những dòng code chạy trên phần cứng thật</h1>
-    <p class="muted lead justify">
-      Mình là {PROFILE.name}, {PROFILE.role.toLowerCase()} làm về embedded software, C/C++ và Linux-based system.
-      Đây là nơi mình ghi lại những kinh nghiệm thực tế từ các sản phẩm đã làm: từ MCU, RTOS, Embedded Linux,
-      OTA, IoT, lưu trữ và bảo mật, đến cách debug bằng logic analyzer và oscilloscope khi phần mềm gặp phần cứng.
-    </p>
+    <div class="intro-top">
+      <p class="eyebrow mono">~/newfeed</p>
+      <div class="lang-pick" role="group" aria-label="Ngôn ngữ bài viết / Language">
+        {LANGS.map((l) => (
+          <button type="button" class="lang" data-lang={l} aria-pressed={l === 'vi' ? 'true' : 'false'} title={LANG_LABEL[l]}>{LANG_SHORT[l]}</button>
+        ))}
+      </div>
+    </div>
+    <h1 id="intro-h1">{intro.vi.h1}</h1>
+    <p class="muted lead justify" id="intro-lead">{intro.vi.lead}</p>
   </section>
 
   <section class="container">
     <div class="filters" role="group" aria-label="Lọc theo chủ đề">
-      <button class="chip" type="button" data-tag="" aria-pressed="true">Tất cả · {posts.length}</button>
+      <button class="chip" type="button" data-tag="" aria-pressed="true"><span id="all-label">{intro.vi.all}</span> · {posts.length}</button>
       {tags.map((t) => <button class="chip" type="button" data-tag={t} aria-pressed="false">#{t}</button>)}
     </div>
 
     <ul class="feed">
-      {posts.map((p) => (
-        <li class="card post" data-tags={p.data.tags.join(' ')}>
-          <a href={`/posts/${p.id}/`} class="post-link">
+      {cards.map(({ p, i18n }) => (
+        <li class="card post" data-tags={p.data.tags.join(' ')} data-i18n={JSON.stringify(i18n)}>
+          <a href={i18n.vi.href} class="post-link" lang="vi">
             <div class="meta mono">
-              <time datetime={p.data.date.toISOString()}>{formatDate(p.data.date)}</time>
+              <time datetime={p.data.date.toISOString()} data-f="date">{i18n.vi.date}</time>
               <span>·</span>
-              <span>{readingTime(p.body ?? '')} phút đọc</span>
+              <span data-f="min">{i18n.vi.min}</span>
             </div>
-            <h2>{p.data.title}</h2>
-            <p class="muted">{p.data.description}</p>
+            <h2 data-f="title">{i18n.vi.title}</h2>
+            <p class="muted" data-f="desc">{i18n.vi.desc}</p>
           </a>
           <div class="tags">{p.data.tags.map((t) => <span class="chip">#{t}</span>)}</div>
         </li>
@@ -45,6 +83,39 @@ const tags = [...new Set(posts.flatMap((p) => p.data.tags))].sort();
     </ul>
   </section>
 </Base>
+
+<script is:inline define:vars={{ intro }}>
+  // Đổi ngôn ngữ hiển thị của Newfeed (tiêu đề, mô tả, link tới bản dịch)
+  (function () {
+    var HTML_LANG = { vi: 'vi', en: 'en', zh: 'zh-CN' };
+    var picks = document.querySelectorAll('.lang-pick .lang');
+    function apply(lang) {
+      if (!intro[lang]) lang = 'vi';
+      picks.forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.lang === lang)); });
+      document.getElementById('intro-h1').textContent = intro[lang].h1;
+      var lead = document.getElementById('intro-lead');
+      lead.textContent = intro[lang].lead;
+      lead.lang = HTML_LANG[lang];
+      document.getElementById('intro-h1').lang = HTML_LANG[lang];
+      document.getElementById('all-label').textContent = intro[lang].all;
+      document.querySelectorAll('.feed .post').forEach(function (li) {
+        var d = JSON.parse(li.dataset.i18n)[lang];
+        var a = li.querySelector('.post-link');
+        a.href = d.href; a.lang = HTML_LANG[d.lang];
+        ['title', 'desc', 'date', 'min'].forEach(function (f) { a.querySelector('[data-f="' + f + '"]').textContent = d[f]; });
+      });
+    }
+    picks.forEach(function (b) {
+      b.addEventListener('click', function () {
+        apply(b.dataset.lang);
+        try { localStorage.setItem('postLang', b.dataset.lang); } catch (e) {}
+      });
+    });
+    var saved = 'vi';
+    try { saved = localStorage.getItem('postLang') || 'vi'; } catch (e) {}
+    if (saved !== 'vi') apply(saved);
+  })();
+</script>
 
 <script>
   const buttons = document.querySelectorAll<HTMLButtonElement>('.filters .chip');
@@ -63,7 +134,15 @@ const tags = [...new Set(posts.flatMap((p) => p.data.tags))].sort();
 
 <style>
   .intro { padding-top: 56px; padding-bottom: 28px; }
-  .eyebrow { color: var(--accent-text); font-size: 0.85rem; margin: 0 0 8px; }
+  .intro-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 8px; }
+  .eyebrow { color: var(--accent-text); font-size: 0.85rem; margin: 0; }
+  .lang-pick { display: flex; gap: 4px; }
+  .lang {
+    padding: 3px 10px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface);
+    color: var(--muted); font: inherit; font-size: 0.82rem; cursor: pointer; line-height: 1.5;
+  }
+  .lang:hover { color: var(--text); border-color: var(--accent); }
+  .lang[aria-pressed='true'] { color: var(--accent-text); background: var(--accent-soft); border-color: var(--accent); }
   h1 { font-size: clamp(1.8rem, 4vw, 2.6rem); margin: 0 0 14px; text-wrap: balance; }
   .lead { font-size: 1.1rem; margin: 0; }
   .filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
