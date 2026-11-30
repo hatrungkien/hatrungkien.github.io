@@ -25,6 +25,14 @@ Vài lựa chọn đáng chú ý:
 - **`protocols=tcp`**: trong mạng gia đình nhiều nhiễu, RTP qua TCP ổn định hơn UDP dù độ trễ cao hơn một chút.
 - **Decoder phần cứng**: trên bo thật, thay `avdec_h264` bằng decoder phần cứng của SoC (MPP trên Rockchip, NVDEC trên Jetson) để CPU còn chỗ cho việc khác.
 
+```mermaid
+flowchart LR
+  CAM["Camera IP"] -- "RTSP / RTP" --> SRC["rtspsrc"]
+  SRC --> DEP["rtph264depay"] --> PARSE["h264parse"] --> DEC["Decoder (phần cứng nếu có)"]
+  DEC --> CONV["videoconvert"] --> Q["queue leaky=downstream"] --> SINK["appsink → ứng dụng C++"]
+```
+
+
 ## Đừng để frame cũ xếp hàng
 
 Lỗi phổ biến nhất: khâu xử lý phía sau chậm hơn tốc độ camera, frame dồn lại trong buffer, và sự kiện được phát hiện **vài giây sau** khi nó đã xảy ra. Với camera an ninh, frame mới nhất luôn quan trọng hơn việc xử lý đủ mọi frame, vì vậy hãy chủ động bỏ frame:
@@ -62,6 +70,16 @@ Cách xử lý mình dùng:
 1. Lắng nghe message `ERROR` và `EOS` trên bus của pipeline.
 2. Khi có lỗi: dừng pipeline (`GST_STATE_NULL`), chờ theo **exponential backoff**, rồi dựng lại.
 3. Có watchdog riêng: nếu quá N giây không nhận được frame nào thì coi như pipeline đã chết, dù không có error.
+
+```mermaid
+stateDiagram-v2
+  [*] --> Connecting
+  Connecting --> Playing: nhận frame đầu tiên
+  Connecting --> Backoff: lỗi / timeout
+  Playing --> Backoff: EOS, lỗi, không có frame quá 10 s
+  Backoff --> Connecting: hết thời gian chờ
+```
+
 
 ## Nối vào smart home
 

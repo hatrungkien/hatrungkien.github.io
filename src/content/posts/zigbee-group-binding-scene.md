@@ -24,6 +24,24 @@ Zigbee có sẵn các công cụ để giải quyết, nhưng hub phải dùng c
 
 Lưu ý: multicast/broadcast không có ACK ở tầng ứng dụng như unicast, và broadcast quá dày có thể làm nghẽn mạng (bảng broadcast transaction có giới hạn). Dùng group cho lệnh người dùng, không dùng cho truyền dữ liệu định kỳ. Sau khi gửi, hub nên dựa vào attribute report để cập nhật trạng thái thật của từng đèn.
 
+```mermaid
+flowchart LR
+  subgraph Unicast["Không dùng group: N lệnh"]
+    H1["Hub"] --> L1["Đèn 1"]
+    H1 --> L2["Đèn 2"]
+    H1 --> L3["Đèn 3"]
+    H1 --> L4["Đèn 4"]
+  end
+  subgraph Group["Dùng group: 1 lệnh multicast"]
+    H2["Hub"] -->|"group 0x0010"| G(("Group"))
+    G --> M1["Đèn 1"]
+    G --> M2["Đèn 2"]
+    G --> M3["Đèn 3"]
+    G --> M4["Đèn 4"]
+  end
+```
+
+
 ## 2. Scene: lưu trạng thái ngay trên thiết bị
 
 Scene "Xem phim": đèn trần tắt, đèn hắt 20%, đèn LED màu cam. Thay vì hub gửi lệnh riêng cho từng đèn mỗi lần kích hoạt:
@@ -43,6 +61,19 @@ Lợi ích:
 - **Vẫn hoạt động khi hub mất điện hoặc đang cập nhật firmware** — điều người dùng đánh giá rất cao.
 
 Đánh đổi: logic nằm phân tán trên thiết bị; hub phải lưu lại bảng binding để hiển thị và khôi phục khi thay thiết bị. Mình dùng binding cho các cặp "công tắc → đèn" cố định, còn logic có điều kiện (theo giờ, theo cảm biến) chạy trên automation engine của hub.
+
+```mermaid
+sequenceDiagram
+  participant SW as Công tắc Zigbee
+  participant L as Đèn
+  participant H as Hub
+  Note over H: Hub chỉ cấu hình binding một lần
+  H->>SW: Bind On/Off cluster → đèn (hoặc group)
+  Note over H: Hub mất điện
+  SW->>L: Toggle (gửi trực tiếp qua mesh)
+  L-->>L: Bật/tắt
+```
+
 
 ## 4. Attribute reporting: đừng polling
 

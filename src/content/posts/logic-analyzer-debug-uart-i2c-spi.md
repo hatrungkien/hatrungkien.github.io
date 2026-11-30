@@ -15,6 +15,15 @@ Nó lấy mẫu nhiều tín hiệu số (thường 8–16 kênh) theo thời gi
 
 Lựa chọn phổ biến: Saleae Logic (phần mềm rất tốt), hoặc analyzer giá rẻ dùng chip FX2 với sigrok/PulseView — đủ cho UART, I2C, SPI tốc độ vừa phải.
 
+```mermaid
+flowchart LR
+  BOARD["Board: UART, I2C, SPI, GPIO debug"] -- "đầu đo + GND chung" --> LA["Logic analyzer"]
+  LA -- "USB" --> PC["Phần mềm trên PC"]
+  PC --> DEC["Decoder giao thức"]
+  PC --> TIME["Đo thời gian giữa các sự kiện"]
+```
+
+
 ## Thiết lập đúng
 
 1. **Nối mass chung** giữa analyzer và board. Thiếu mass = dữ liệu rác.
@@ -60,6 +69,19 @@ void sensor_read(void) {
 Bây giờ bạn thấy **code và bus trên cùng một trục thời gian**: hàm bắt đầu lúc nào, bus thực sự hoạt động lúc nào, ngắt vào lúc nào, xử lý mất bao lâu. Rất nhiều lỗi "timing" được giải quyết chỉ bằng cách nhìn khoảng trống giữa hai tín hiệu này.
 
 Toggle GPIO bằng ghi thanh ghi trực tiếp chỉ tốn vài chu kỳ — gần như không làm thay đổi hành vi, khác hẳn với `printf`.
+
+```mermaid
+sequenceDiagram
+  participant ISR as GPIO debug 1 (ISR)
+  participant TASK as GPIO debug 2 (task)
+  participant BUS as SPI bus
+  ISR->>ISR: lên cao khi vào ISR
+  ISR->>ISR: xuống khi thoát (đo được 4 µs)
+  TASK->>TASK: lên cao khi task bắt đầu xử lý
+  TASK->>BUS: giao dịch SPI
+  TASK->>TASK: xuống khi xong (độ trễ ISR → task thấy ngay trên màn hình)
+```
+
 
 ## Giới hạn
 

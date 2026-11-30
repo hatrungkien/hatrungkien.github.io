@@ -44,6 +44,21 @@ int save_atomic(const char *dir, const char *name, const void *buf, size_t len)
 - `fsync` thư mục đảm bảo chính thao tác rename đã được ghi bền.
 - File tạm phải nằm **cùng filesystem** với file đích.
 
+```mermaid
+sequenceDiagram
+  participant App
+  participant FS as Filesystem
+  participant Flash
+  App->>FS: write(config.tmp)
+  App->>FS: fsync(config.tmp)
+  FS->>Flash: Dữ liệu file mới
+  App->>FS: rename(config.tmp → config.json)
+  App->>FS: fsync(thư mục)
+  FS->>Flash: Metadata (rename)
+  Note over App,Flash: Mất điện ở bất kỳ bước nào: còn file cũ hoặc file mới, không bao giờ nửa vời
+```
+
+
 ## Thêm một lớp: checksum và bản dự phòng
 
 Phần cứng lưu trữ cũng có thể sai (flash sắp hỏng, bit lỗi). Với dữ liệu sống còn:
@@ -79,6 +94,21 @@ Các giải pháp:
 
 - **Hai sector luân phiên** (A/B): ghi bản mới vào sector còn lại, kèm số thứ tự và CRC, chỉ đánh dấu hợp lệ sau khi ghi xong. Khi khởi động, chọn bản hợp lệ có số thứ tự cao nhất.
 - **Log-structured key-value**: ghi các bản ghi mới nối tiếp, khi đầy thì gom lại sang sector mới. Zephyr **NVS/ZMS**, ESP-IDF **NVS** và **LittleFS** đều làm việc này và đã được kiểm chứng — dùng chúng thay vì tự viết.
+
+```mermaid
+flowchart LR
+  subgraph A["Sector A"]
+    A1["Bản ghi seq=41, CRC OK"]
+  end
+  subgraph B["Sector B"]
+    B1["Bản ghi seq=42, CRC OK"]
+  end
+  BOOT["Khởi động"] --> CHK{"Chọn bản hợp lệ có seq lớn nhất"}
+  A --> CHK
+  B --> CHK
+  CHK --> USE["Dùng seq=42; lần ghi tới vào Sector A"]
+```
+
 
 ## Phần cứng có thể giúp
 

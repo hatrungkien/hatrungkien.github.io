@@ -23,6 +23,16 @@ Oscilloscope liên tục lấy mẫu; trigger quyết định **khoảnh khắc 
 - **Pulse width**: bắt xung ngắn hơn/dài hơn bình thường — tìm glitch.
 - **Protocol trigger** (trên máy có decode): dừng khi I2C gửi đúng địa chỉ X.
 
+```mermaid
+flowchart TD
+  Q{"Bạn muốn bắt sự kiện gì?"}
+  Q --> E["Một cạnh xung cụ thể"] --> T1["Edge trigger + single shot"]
+  Q --> G["Xung ngắn bất thường (glitch)"] --> T2["Pulse width trigger: < 100 ns"]
+  Q --> P["Một byte cụ thể trên bus"] --> T3["Protocol trigger (UART/I2C/SPI)"]
+  Q --> R["Sụt áp nguồn"] --> T4["Edge trigger trên rail nguồn, AC coupling"]
+```
+
+
 ## 6 phép đo mình dùng nhiều nhất
 
 ### 1. Thời gian thực thi và latency ngắt
@@ -67,6 +77,15 @@ Quy tắc kinh nghiệm: băng thông ≈ 0.35 / thời gian cạnh lên. Tín h
 | Glitch, nhiễu nguồn, ringing | Oscilloscope |
 
 Hai công cụ bổ sung cho nhau. Nhiều oscilloscope hiện đại có thêm kênh số và decode giao thức — gộp cả hai vào một máy.
+
+```mermaid
+flowchart LR
+  Q{"Câu hỏi là gì?"}
+  Q -->|"Dữ liệu và thứ tự sự kiện"| LA["Logic analyzer: nhiều kênh, decode, ghi dài"]
+  Q -->|"Chất lượng tín hiệu: cạnh, nhiễu, mức điện áp"| OSC["Oscilloscope: dạng sóng analog"]
+  Q -->|"Cả hai"| MSO["MSO: oscilloscope có kênh digital"]
+```
+
 
 ## Kết
 

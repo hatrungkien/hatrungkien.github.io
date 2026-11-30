@@ -27,6 +27,21 @@ void USART1_IRQHandler(void) {
 
 Parse giao thức, tính CRC, cập nhật state machine — để main loop hoặc task làm.
 
+```mermaid
+sequenceDiagram
+  participant HW as Ngoại vi
+  participant ISR
+  participant Q as Queue / ring buffer
+  participant T as Task
+  HW->>ISR: Ngắt
+  ISR->>ISR: Đọc dữ liệu, xoá cờ (vài µs)
+  ISR->>Q: Đẩy dữ liệu
+  ISR->>T: Báo hiệu (semaphore / event)
+  T->>Q: Lấy dữ liệu
+  T->>T: Xử lý nặng: parse, log, gửi mạng
+```
+
+
 ## 2. Không block, không chờ
 
 Không `delay`, không chờ cờ trong vòng lặp, không lấy mutex. Trong RTOS, chỉ gọi các API được thiết kế cho ISR:
@@ -65,6 +80,15 @@ Xem thêm [volatile, atomic và memory barrier](/posts/volatile-va-memory-barrie
 - Trên Cortex-M, **số nhỏ hơn = ưu tiên cao hơn**, và chỉ các bit cao của trường priority được cài đặt (ví dụ 4 bit trên nhiều STM32). Thư viện CMSIS `NVIC_SetPriority` xử lý việc dịch bit.
 - Với FreeRTOS: ISR nào gọi API của RTOS phải có priority **thấp hơn hoặc bằng** `configMAX_SYSCALL_INTERRUPT_PRIORITY` (về mặt số: lớn hơn hoặc bằng). ISR ưu tiên cao hơn mức đó không bao giờ bị RTOS che, nhưng **tuyệt đối không được gọi API RTOS**. Vi phạm quy tắc này gây ra những lỗi hỏng kernel rất khó tìm — `configASSERT` giúp bắt nó.
 - Ngắt có deadline gắt nhất (motor control, sampling) ưu tiên cao nhất; ngắt chỉ báo hiệu (nút bấm) ưu tiên thấp.
+
+```mermaid
+flowchart TD
+  P0["Ưu tiên cao nhất: lỗi an toàn, motor control"] --> P1["Giao tiếp tốc độ cao: SPI/UART DMA"]
+  P1 --> P2["Timer hệ thống, RTOS tick"]
+  P2 --> P3["Nút bấm, cảm biến chậm"]
+  N["Lưu ý: ISR gọi API RTOS phải có priority thấp hơn configMAX_SYSCALL_INTERRUPT_PRIORITY"]
+```
+
 
 ## 7. Đo, đừng đoán
 

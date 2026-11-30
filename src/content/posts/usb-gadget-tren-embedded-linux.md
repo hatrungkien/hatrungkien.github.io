@@ -16,6 +16,17 @@ Một cổng USB OTG trên board Linux có thể làm được nhiều việc h�
 
 Trên Linux, phía device được gọi là **gadget**. Phần cứng là UDC (USB Device Controller), ví dụ `dwc2`, `dwc3`, `musb`. Chân OTG phải được cấu hình là `peripheral` hoặc `otg` trong device tree (`dr_mode`).
 
+```mermaid
+flowchart TD
+  DEV["USB device"] --> CFG["Configuration"]
+  CFG --> IF1["Interface 0: CDC ACM (serial)"]
+  CFG --> IF2["Interface 1-2: RNDIS / ECM (network)"]
+  CFG --> IF3["Interface 3: Mass storage"]
+  IF1 --> EP1["Endpoint IN / OUT / interrupt"]
+  IF3 --> EP3["Endpoint bulk IN / OUT"]
+```
+
+
 ## configfs: cách hiện đại để tạo gadget
 
 Các module cũ kiểu `g_serial`, `g_ether` chỉ cho một function cố định. **configfs** (`libcomposite`) cho phép ghép tuỳ ý từ userspace.
@@ -67,6 +78,16 @@ ip addr add 192.168.7.2/24 dev usb0 && ip link set usb0 up
 PC sẽ thấy `/dev/ttyACM0` và một interface mạng mới. Gỡ gadget: `echo "" > UDC`, xoá symlink rồi xoá thư mục theo thứ tự ngược.
 
 > Với sản phẩm thật, phải dùng **VID/PID của công ty bạn** — không dùng VID của Linux Foundation.
+
+```mermaid
+flowchart LR
+  A["mkdir gadget trong configfs"] --> B["Ghi idVendor, idProduct, strings"]
+  B --> C["Tạo functions: acm.usb0, ecm.usb0"]
+  C --> D["Tạo config c.1, link functions vào"]
+  D --> E["Ghi tên UDC vào file UDC"]
+  E --> F["Host nhận thiết bị"]
+```
+
 
 ## Chọn function nào?
 

@@ -19,6 +19,23 @@ Với QoS 1, bên nhận **phải idempotent**: mỗi tin có ID hoặc timestam
 
 Lưu ý: QoS chỉ có hiệu lực giữa client và broker. QoS 1 từ thiết bị lên broker không đảm bảo ứng dụng phía sau đã xử lý — cần ACK ở tầng ứng dụng nếu lệnh quan trọng.
 
+```mermaid
+sequenceDiagram
+  participant D as Thiết bị
+  participant B as Broker
+  Note over D,B: QoS 0: gửi một lần, không xác nhận
+  D->>B: PUBLISH
+  Note over D,B: QoS 1: ít nhất một lần (có thể trùng)
+  D->>B: PUBLISH (id=7)
+  B-->>D: PUBACK (id=7)
+  Note over D,B: QoS 2: đúng một lần (4 bước)
+  D->>B: PUBLISH (id=8)
+  B-->>D: PUBREC
+  D->>B: PUBREL
+  B-->>D: PUBCOMP
+```
+
+
 ## Thiết kế topic
 
 ```text
@@ -73,6 +90,16 @@ for (;;) {
 - **Exponential backoff** giảm áp lực theo thời gian.
 - **Jitter** phân tán các thiết bị ra, không ai thử đúng cùng thời điểm.
 - Reset `delay` khi kết nối thành công và giữ được một khoảng thời gian.
+
+```mermaid
+xychart-beta
+  title "Thời gian chờ trước lần kết nối lại thứ n (giây)"
+  x-axis ["1", "2", "3", "4", "5", "6", "7"]
+  y-axis "giây" 0 --> 70
+  bar [1, 2, 4, 8, 16, 32, 60]
+  line [1.3, 2.6, 4.4, 9.5, 18.2, 35.1, 63.0]
+```
+
 
 ## Khi mất kết nối: hàng đợi offline
 

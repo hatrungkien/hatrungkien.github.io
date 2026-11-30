@@ -29,6 +29,21 @@ Cách phổ biến và an toàn nhất là **A/B partition**:
 
 Nhờ vậy, mất điện ở bất kỳ bước nào cũng chỉ dẫn tới hai kết quả: chạy bản cũ, hoặc chạy bản mới. Không có trạng thái "nửa cũ nửa mới".
 
+```mermaid
+flowchart LR
+  subgraph Disk["eMMC"]
+    A["Slot A: rootfs đang chạy"]
+    B["Slot B: ghi bản mới"]
+    D["Data: dữ liệu người dùng"]
+  end
+  DL["Tải + xác minh chữ ký"] --> B
+  B --> SW["Đổi slot boot sang B"]
+  SW --> TRY["Boot thử B"]
+  TRY -->|"khoẻ"| OK["Commit B"]
+  TRY -->|"lỗi / hết số lần thử"| RB["Quay về A"]
+```
+
+
 ## 2. Chỉ "commit" bản mới khi hệ thống thực sự khỏe
 
 Boot được kernel chưa có nghĩa là bản cập nhật thành công. Mình dùng một bước **health check** sau khi boot:
@@ -38,6 +53,22 @@ Boot được kernel chưa có nghĩa là bản cập nhật thành công. Mình
 - Không có service nào bị restart liên tục.
 
 Chỉ khi tất cả đạt, agent mới đánh dấu slot mới là "tốt". Nếu không, thiết bị tự reboot về bản cũ và báo lỗi về server. Đây là chốt chặn đã cứu mình khỏi khá nhiều đêm mất ngủ.
+
+```mermaid
+stateDiagram-v2
+  [*] --> Downloading
+  Downloading --> Verifying: tải xong
+  Verifying --> Installing: chữ ký hợp lệ
+  Verifying --> Failed: chữ ký sai
+  Installing --> Rebooting: ghi slot B xong
+  Rebooting --> Trial: boot B, bootcount++
+  Trial --> Committed: health check OK
+  Trial --> RolledBack: bootcount vượt giới hạn
+  Committed --> [*]
+  RolledBack --> [*]
+  Failed --> [*]
+```
+
 
 ## 3. Ký firmware — không có ngoại lệ
 
@@ -63,6 +94,15 @@ Dù test kỹ đến đâu, thiết bị ngoài thực tế luôn có những c�
 | Toàn bộ   | 100%           | —                    |
 
 Kèm theo đó là nút **dừng rollout** trên server — dùng khi số rollback tăng bất thường.
+
+```mermaid
+xychart-beta
+  title "Tỉ lệ thiết bị nhận bản mới theo ngày (%)"
+  x-axis ["Ngày 1", "Ngày 2", "Ngày 4", "Ngày 7", "Ngày 10", "Ngày 14"]
+  y-axis "%" 0 --> 100
+  line [1, 1, 10, 25, 50, 100]
+```
+
 
 ## 6. Dữ liệu người dùng là thứ không được mất
 

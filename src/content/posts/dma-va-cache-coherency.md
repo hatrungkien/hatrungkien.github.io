@@ -18,6 +18,21 @@ Một kênh DMA cần biết:
 
 Khi xong (hoặc xong một nửa), DMA báo ngắt.
 
+```mermaid
+flowchart LR
+  subgraph Polling["Không có DMA"]
+    CPU1["CPU"] -->|"đọc từng byte"| P1["Ngoại vi"]
+    CPU1 -->|"ghi từng byte"| R1["RAM"]
+  end
+  subgraph WithDMA["Có DMA"]
+    CPU2["CPU: cấu hình 1 lần, làm việc khác"]
+    P2["Ngoại vi"] -->|"request"| DMA["DMA controller"]
+    DMA -->|"chuyển N byte"| R2["RAM"]
+    DMA -->|"ngắt khi xong"| CPU2
+  end
+```
+
+
 ## Circular mode và double buffering
 
 Với luồng dữ liệu liên tục (ADC, audio, UART tốc độ cao), cấu hình DMA ở **circular mode** trên một buffer, bật ngắt **half-transfer** và **transfer-complete**:
@@ -70,6 +85,22 @@ static uint8_t rx_buf[ROUND_UP(512, CACHE_LINE)] __attribute__((aligned(CACHE_LI
 ### Cách khác: vùng non-cacheable
 
 Dùng MPU đánh dấu một vùng RAM là non-cacheable và đặt mọi buffer DMA vào đó (qua linker section). Đơn giản hơn, đổi lại CPU truy cập vùng đó chậm hơn.
+
+```mermaid
+sequenceDiagram
+  participant CPU
+  participant Cache as D-cache
+  participant RAM
+  participant DMA
+  CPU->>Cache: Ghi buffer TX (nằm trong cache)
+  CPU->>Cache: Clean cache (đẩy xuống RAM)
+  Cache->>RAM: Dữ liệu mới
+  DMA->>RAM: Đọc buffer TX, gửi đi
+  DMA->>RAM: Ghi buffer RX
+  CPU->>Cache: Invalidate cache cho buffer RX
+  CPU->>RAM: Đọc RX: thấy dữ liệu DMA vừa ghi
+```
+
 
 ## Trên Linux
 

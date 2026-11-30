@@ -54,6 +54,18 @@ Cách đúng:
 
 Một trường hợp tinh vi khác: biến **64-bit** trên MCU 32-bit. Đọc một `uint64_t` tốn hai lệnh — ISR có thể cập nhật giữa chừng, bạn đọc được nửa cũ nửa mới. Ví dụ điển hình: bộ đếm thời gian 64-bit tăng trong ISR timer.
 
+```mermaid
+sequenceDiagram
+  participant T as Task
+  participant M as counter = 5
+  participant I as ISR
+  T->>M: LDR r0 = 5
+  I->>M: Ngắt: counter++ → 6
+  T->>T: ADD r0 = 6
+  T->>M: STR 6 (mất lần tăng của ISR)
+```
+
+
 ## 3. volatile KHÔNG đảm bảo thứ tự với biến khác
 
 ```c
@@ -110,6 +122,16 @@ DMA1_Stream0->CR |= DMA_SxCR_EN;
 ```
 
 Trong Linux kernel, dùng các macro tương ứng: `mb()`, `rmb()`, `wmb()`, `smp_*` cho đồng bộ giữa CPU, và `readl()/writel()` (đã có barrier) cho thanh ghi thiết bị.
+
+```mermaid
+flowchart LR
+  A["Ghi descriptor DMA"] --> DMB["DMB: đảm bảo thứ tự truy cập bộ nhớ"]
+  DMB --> B["Ghi thanh ghi start DMA"]
+  C["Ghi thanh ghi cấu hình MPU/VTOR"] --> DSB["DSB: chờ mọi truy cập hoàn tất"]
+  DSB --> ISB["ISB: xoá pipeline lệnh"]
+  ISB --> D["Lệnh tiếp theo thấy cấu hình mới"]
+```
+
 
 ## Bảng tóm tắt
 

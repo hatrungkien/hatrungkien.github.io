@@ -28,6 +28,15 @@ arm-none-eabi-gdb build/app.elf
 
 SWD chỉ cần 2 dây (SWDIO, SWCLK) + mass + (nên có) reset — hãy chắc rằng board thiết kế có sẵn header.
 
+```mermaid
+flowchart LR
+  GDB["arm-none-eabi-gdb"] -- "TCP :3333" --> OCD["OpenOCD"]
+  OCD -- "USB" --> PROBE["Debug probe (ST-Link, J-Link, CMSIS-DAP)"]
+  PROBE -- "SWDIO, SWCLK, GND, VTref" --> MCU["MCU: Debug Access Port"]
+  IDE["IDE / VS Code"] --> GDB
+```
+
+
 ## Watchpoint: ai đã ghi đè biến của tôi?
 
 Một biến toàn cục thỉnh thoảng bị đổi giá trị bất thường — có thể do buffer overflow ở biến nằm cạnh, hoặc con trỏ hỏng. Thay vì đoán:
@@ -90,6 +99,18 @@ Line 142 of "sensor.c" starts at address 0x08001a38 <sensor_parse+24>
 Đọc **CFSR**: các bit như `PRECISERR` (bus fault chính xác, BFAR hợp lệ), `IMPRECISERR` (ghi qua write buffer — PC có thể không chính xác), `UNDEFINSTR`, `INVSTATE` (thường do gọi con trỏ hàm không có bit Thumb), `DIVBYZERO`, `UNALIGNED`, `STKOF` (Cortex-M33 trở lên).
 
 Với sản phẩm thật, lưu các giá trị này vào RAM `.noinit` hoặc flash rồi reset — lần boot sau gửi về server. Đó là "core dump" của MCU.
+
+```mermaid
+flowchart TD
+  HF["HardFault"] --> CF{"Đọc SCB->CFSR"}
+  CF --> UF["UsageFault: lệnh không hợp lệ, chia 0, unaligned"]
+  CF --> BF["BusFault: địa chỉ sai → xem BFAR"]
+  CF --> MM["MemManage: vi phạm MPU → xem MMFAR"]
+  UF & BF & MM --> PC["Lấy PC, LR từ stack frame"]
+  PC --> A2L["addr2line / disassembly"]
+  A2L --> FIX["Tìm dòng code gây lỗi"]
+```
+
 
 ## Log tốc độ cao không cần UART
 

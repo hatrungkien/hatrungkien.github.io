@@ -27,9 +27,36 @@ Có những vấn đề trao đổi qua email cả tuần không xong, nhưng ng
 - Biết nên hỏi ai cho từng loại vấn đề.
 - Xây dựng sự tin tưởng — điều khiến các lần làm việc từ xa sau đó suôn sẻ hơn nhiều.
 
+```mermaid
+sequenceDiagram
+  participant VN as Team Việt Nam
+  participant KR as Team Hàn Quốc
+  Note over VN,KR: Làm việc từ xa
+  VN->>KR: Email câu hỏi về interface
+  KR-->>VN: Trả lời có khi mất cả ngày (múi giờ, ngôn ngữ)
+  VN->>KR: Hỏi lại chi tiết
+  KR-->>VN: Thêm một vòng hỏi đáp
+  Note over VN,KR: On-site, ngồi cạnh nhau
+  VN->>KR: Hỏi trực tiếp, vẽ lên bảng
+  KR-->>VN: Thống nhất nhanh, thử ngay trên board
+```
+
+
 ## 3. Chất lượng trong sản phẩm sản xuất hàng loạt
 
 Một lỗi nhỏ trên sản phẩm sản xuất hàng loạt bị nhân lên với số lượng thiết bị đã bán. Vì vậy quy trình được tôn trọng rất chặt: phân tích yêu cầu → triển khai → tự kiểm tra → debug → xử lý issue từ QA/QC. Mình học cách coi **self-test là một phần của việc code**, không phải bước của người khác.
+
+```mermaid
+flowchart LR
+  A["Thiết kế"] --> B["Code + review"]
+  B --> C["Test trên board"]
+  C --> D["Test độ bền, nhiệt độ, nhiễu"]
+  D --> E["Pilot production"]
+  E --> F["Sản xuất hàng loạt"]
+  F --> G["Phản hồi từ hiện trường"]
+  G --> A
+```
+
 
 ## 4. Refactor là khoản đầu tư, phải chứng minh được
 

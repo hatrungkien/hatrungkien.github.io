@@ -17,24 +17,33 @@ Monolith không xấu. Nhưng với hub của bọn mình, nó có vài vấn đ
 - **Khó làm song song**: nhiều người cùng sửa một codebase lớn, conflict liên tục.
 - **OTA nặng**: sửa một dòng cũng phải cập nhật toàn bộ.
 
+```mermaid
+flowchart TD
+  subgraph MONO["Monolith: một tiến trình"]
+    Z["Zigbee"] --- AU["Automation"] --- CL["Cloud"] --- OT["OTA"]
+  end
+  BUG["Lỗi trong một module"] --> MONO
+  MONO --> DOWN["Cả hub ngừng hoạt động"]
+```
+
+
 ## Chia service theo trách nhiệm
 
 Bọn mình chia theo ranh giới tự nhiên của hệ thống:
 
-```text
- ┌────────────┐  ┌────────────┐  ┌────────────┐
- │ zigbee-svc │  │ zwave-svc  │  │  ble-svc   │   ← nói chuyện với radio
- └─────┬──────┘  └─────┬──────┘  └─────┬──────┘
-       └───────────────┼───────────────┘
-                 ┌─────▼─────┐
-                 │ message   │  ← bus nội bộ
-                 │   bus     │
-                 └─────┬─────┘
-   ┌──────────┬────────┼─────────┬───────────┐
-   ▼          ▼        ▼         ▼           ▼
-automation  device   cloud-   ota-agent   network
-  engine   registry  bridge              (eth/wifi/4G)
+```mermaid
+flowchart TD
+  Z["zigbee-svc"] --> BUS(("message bus nội bộ"))
+  ZW["zwave-svc"] --> BUS
+  BLE["ble-svc"] --> BUS
+  BUS --> AE["automation engine"]
+  BUS --> DR["device registry"]
+  BUS --> CB["cloud-bridge"]
+  BUS --> OTA["ota-agent"]
+  BUS --> NET["network (eth / wifi / 4G)"]
 ```
+
+Các service radio (hàng trên) nói chuyện với phần cứng; các service còn lại chỉ giao tiếp qua bus.
 
 Nguyên tắc: **mỗi service sở hữu dữ liệu của nó**. Service khác muốn biết trạng thái thiết bị thì hỏi qua message, không đọc thẳng database của nhau.
 

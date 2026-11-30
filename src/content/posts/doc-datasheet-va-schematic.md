@@ -32,6 +32,17 @@ Thứ tự mình hay dùng:
 
 **Absolute maximum ratings** là giới hạn phá hủy, *không phải* điều kiện hoạt động. Thiết kế phải nằm trong **recommended operating conditions**.
 
+```mermaid
+flowchart TD
+  A["Trang đầu + block diagram"] --> B["Pin description"]
+  B --> C["Electrical characteristics"]
+  C --> D["Timing diagram"]
+  D --> E["Power-up sequence"]
+  E --> F["Register map"]
+  F --> G["Errata"]
+```
+
+
 ## Đọc reference manual của MCU
 
 Với một ngoại vi mới, ví dụ ADC:
@@ -75,6 +86,15 @@ Xảy ra nhiều hơn bạn nghĩ. Khi đó:
 2. Đọc errata và forum của nhà sản xuất.
 3. Đo bằng [logic analyzer](/posts/logic-analyzer-debug-uart-i2c-spi/) hoặc [oscilloscope](/posts/oscilloscope-cho-lap-trinh-vien-firmware/) để có bằng chứng.
 4. Hỏi FAE (field application engineer) của nhà phân phối — kèm bằng chứng đo được, bạn sẽ nhận câu trả lời nhanh hơn nhiều.
+
+```mermaid
+flowchart LR
+  A["Hành vi khác tài liệu"] --> B["Kiểm tra version tài liệu + revision chip"]
+  B --> C["Đọc errata, forum"]
+  C --> D["Đo bằng logic analyzer / oscilloscope"]
+  D --> E["Hỏi FAE kèm bằng chứng"]
+```
+
 
 ## Kết
 

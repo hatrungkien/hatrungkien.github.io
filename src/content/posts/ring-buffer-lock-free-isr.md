@@ -52,6 +52,14 @@ bool rb_get(ringbuf_t *rb, uint8_t *out) {
 }
 ```
 
+```mermaid
+flowchart LR
+  ISR["ISR (producer): chỉ ghi head"] -->|"buf[head & MASK] = x; head++"| RB[("Ring buffer N = 2^k")]
+  RB -->|"x = buf[tail & MASK]; tail++"| TASK["Task (consumer): chỉ ghi tail"]
+  NOTE["Rỗng: head == tail · Đầy: head - tail == N"]
+```
+
+
 ## Ba chi tiết làm nên sự đúng đắn
 
 ### 1. Index chạy tự do, chỉ mask khi truy cập
@@ -72,6 +80,19 @@ Trên Cortex-M đơn nhân, phần cứng ít khi đảo thứ tự, nhưng **co
 ### 3. Đọc/ghi index phải atomic
 
 Trên MCU 32-bit, đọc/ghi một `uint32_t` đã align là atomic về mặt phần cứng. Trên MCU 8-bit (AVR), đọc một biến 16-bit tốn hai lệnh — ISR có thể chen giữa và bạn đọc được nửa cũ nửa mới. Dùng `_Atomic` để compiler xử lý, hoặc giới hạn index ở 8-bit.
+
+```mermaid
+sequenceDiagram
+  participant P as Producer (ISR)
+  participant M as Bộ nhớ
+  participant C as Consumer (task)
+  P->>M: 1. Ghi dữ liệu vào buf[head]
+  P->>M: 2. Memory barrier (release)
+  P->>M: 3. Cập nhật head
+  C->>M: 4. Đọc head (acquire)
+  C->>M: 5. Đọc buf[tail]: chắc chắn thấy dữ liệu mới
+```
+
 
 ## Lỗi hay gặp
 

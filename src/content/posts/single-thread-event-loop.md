@@ -37,6 +37,21 @@ for (;;) {
 
 Mọi thứ đều là file descriptor: timer (`timerfd`), signal (`signalfd`), sự kiện giữa thread (`eventfd`). Thư viện như libuv, libevent, sd-event, Boost.Asio hay GLib main loop đều xây trên cùng ý tưởng.
 
+```mermaid
+flowchart TD
+  subgraph Sources["Nguồn sự kiện (file descriptor)"]
+    S1["Socket MQTT"]
+    S2["UART radio Zigbee"]
+    S3["timerfd"]
+    S4["signalfd"]
+    S5["eventfd từ thread worker"]
+  end
+  Sources --> EP{{"epoll_wait()"}}
+  EP --> H["Gọi handler tương ứng"]
+  H --> EP
+```
+
+
 ## Quy tắc duy nhất: không được block
 
 Một handler chạy lâu sẽ làm trễ **mọi** sự kiện khác. Vì vậy:
@@ -45,6 +60,18 @@ Một handler chạy lâu sẽ làm trễ **mọi** sự kiện khác. Vì vậy
 - Đọc được bao nhiêu xử lý bấy nhiêu; dữ liệu chưa đủ một gói thì giữ trong buffer, chờ lần sau.
 - Không `sleep()`. Cần chờ thì tạo timer.
 - Việc tốn CPU thật sự (nén, crypto lớn, xử lý ảnh) đẩy sang **worker thread**, kết quả trả về qua `eventfd` hoặc pipe.
+
+```mermaid
+sequenceDiagram
+  participant L as Event loop
+  participant W as Worker thread
+  L->>W: Giao việc chậm (nén log, tính hash file)
+  L->>L: Tiếp tục xử lý sự kiện khác
+  W->>W: Làm việc chậm
+  W->>L: eventfd: xong rồi
+  L->>L: Handler nhận kết quả
+```
+
 
 ## State machine thay cho code tuần tự
 

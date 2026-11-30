@@ -23,6 +23,16 @@ ls /sys/fs/pstore/
 cat /sys/fs/pstore/dmesg-ramoops-0
 ```
 
+```mermaid
+flowchart LR
+  P["Kernel panic"] --> RO["ramoops / pstore ghi log vào RAM dành riêng"]
+  RO --> RB["Watchdog reset"]
+  RB --> BOOT["Boot lại"]
+  BOOT --> PS["Đọc /sys/fs/pstore"]
+  PS --> UP["Gửi log về server"]
+```
+
+
 ## Bước 2: Đọc call trace một cách có hệ thống
 
 Một kernel oops thường cho biết:
@@ -72,6 +82,15 @@ Những cách giảm ghi mình đã áp dụng:
 2. Mount với `noatime`; rootfs để read-only.
 3. Gom nhiều thao tác ghi DB vào một transaction, bật WAL.
 4. Ghi file quan trọng theo kiểu *ghi file tạm → fsync → rename* để không bị hỏng khi mất điện.
+
+```mermaid
+flowchart TD
+  S["Triệu chứng: I/O error, mmc timeout, filesystem read-only"] --> H{"Đọc EXT_CSD"}
+  H -->|"Life time estimate cao"| W["Flash mòn: giảm lượng ghi"]
+  H -->|"Pre-EOL warning"| R["Lên kế hoạch thay thế"]
+  H -->|"Sức khoẻ tốt"| O["Kiểm tra nguồn, nhiệt độ, tín hiệu bus"]
+```
+
 
 ## Bài học
 

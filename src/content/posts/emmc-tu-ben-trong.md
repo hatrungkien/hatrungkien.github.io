@@ -21,6 +21,15 @@ Bên trong là NAND flash và một controller nhỏ chạy firmware **FTL** (Fl
 
 Ghi 100 byte cập nhật vào một file không có nghĩa là flash chỉ ghi 100 byte. Filesystem ghi journal + metadata, FTL có thể phải chép lại cả trang và sau đó garbage collect cả block. Tỉ lệ "byte ghi thật trên NAND / byte ứng dụng ghi" có thể rất lớn với **ghi nhỏ, ngẫu nhiên, có fsync**.
 
+```mermaid
+flowchart LR
+  HOST["SoC: MMC host controller"] -- "CMD, CLK, DAT0-7" --> CTRL
+  subgraph EMMC["Chip eMMC"]
+    CTRL["Controller: FTL, ECC, wear leveling, bad block"] --> NAND["NAND flash"]
+  end
+```
+
+
 ## Các phân vùng phần cứng
 
 eMMC có nhiều vùng tách biệt ở mức phần cứng, không phải bảng phân vùng GPT:
@@ -45,6 +54,17 @@ mmc bootpart enable 1 1 /dev/mmcblk0
 **RPMB** đặc biệt hữu ích cho bảo mật: lưu version counter chống rollback firmware hoặc dữ liệu cần chống ghi đè — mỗi lần ghi kèm counter và HMAC, kẻ tấn công không thể "ghi lại giá trị cũ". Thường được truy cập qua OP-TEE.
 
 > Lưu ý: việc lập trình khoá RPMB và cấu hình enhanced area là **one-time** — chỉ làm trong quy trình nhà máy đã được kiểm chứng.
+
+```mermaid
+flowchart LR
+  subgraph EMMC["eMMC"]
+    B1["boot0"]
+    B2["boot1"]
+    R["RPMB (xác thực, chống replay)"]
+    U["User area: GPT, rootfs A/B, data"]
+  end
+```
+
 
 ## Đọc sức khoẻ qua EXT_CSD
 

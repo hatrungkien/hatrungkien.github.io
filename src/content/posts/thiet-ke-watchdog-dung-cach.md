@@ -58,6 +58,26 @@ void wd_task(void *arg) {
 - Task giám sát ưu tiên **thấp**: nếu một task ưu tiên cao chiếm hết CPU, chính task giám sát không chạy được → watchdog phần cứng reset. Đó là điều ta muốn.
 - Ghi lại task nào không check-in — thông tin quý giá để debug.
 
+```mermaid
+sequenceDiagram
+  participant S as Task sensor
+  participant C as Task comm
+  participant K as Task control
+  participant W as Task watchdog
+  participant HW as Watchdog phần cứng
+  S->>W: checkin(SENSOR)
+  C->>W: checkin(COMM)
+  K->>W: checkin(CONTROL)
+  W->>W: Đủ 3 cờ trong 500 ms?
+  W->>HW: feed()
+  Note over C: Task comm bị kẹt
+  S->>W: checkin(SENSOR)
+  K->>W: checkin(CONTROL)
+  W->>W: Thiếu COMM → lưu lý do, không feed
+  HW-->>HW: Hết timeout → reset
+```
+
+
 ## Chọn timeout
 
 - Đủ dài để không reset nhầm trong các thao tác hợp lệ chậm nhất (xoá flash sector, ghi OTA, khởi động modem).
@@ -90,6 +110,15 @@ Restart=on-watchdog
 Service gọi `sd_notify(0, "WATCHDOG=1")` định kỳ — từ **event loop chính** của nó, không phải từ một thread phụ chỉ để ping. Nếu service ngừng báo, systemd kill và khởi động lại nó mà không phải reboot cả thiết bị.
 
 Thêm `StartLimitIntervalSec`/`StartLimitBurst` và một hành động cuối (`FailureAction=reboot`) cho service sống còn.
+
+```mermaid
+flowchart TD
+  HW["Watchdog phần cứng /dev/watchdog"] --> SD["systemd (PID 1): RuntimeWatchdogSec"]
+  SD --> S1["service A: WatchdogSec + sd_notify"]
+  SD --> S2["service B: WatchdogSec + sd_notify"]
+  S1 --> C1["Chỉ notify khi event loop, queue, kết nối đều khoẻ"]
+```
+
 
 ## Ghi lại lý do reset
 

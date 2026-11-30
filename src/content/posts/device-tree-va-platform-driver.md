@@ -31,6 +31,18 @@ Device tree trả lời câu hỏi *"trên board này có gì và nối vào đ�
 
 Viết **binding** (file YAML trong `Documentation/devicetree/bindings`) nếu bạn định upstream hoặc muốn `dt_binding_check` kiểm tra DTS.
 
+```mermaid
+flowchart LR
+  DTS["board.dts + .dtsi"] --> DTC["dtc"]
+  DTC --> DTB["board.dtb"]
+  DTB --> UB["Bootloader nạp DTB"]
+  UB --> K["Kernel tạo platform device"]
+  K --> M{"compatible khớp driver?"}
+  M -->|"có"| PR["probe() chạy"]
+  M -->|"không"| W["Thiết bị chờ driver"]
+```
+
+
 ## Platform driver tối giản
 
 ```c
@@ -150,6 +162,19 @@ Những điểm đáng chú ý:
    ```
 
 Lỗi hay gặp nhất mình từng thấy: sửa `.dts` nhưng bootloader vẫn nạp **DTB cũ**; sai chính tả `compatible`; node cha có `status = "disabled"`.
+
+```mermaid
+flowchart TD
+  A["probe() không chạy"] --> B{"Node có status = okay?"}
+  B -->|"không"| B1["Sửa status trong DTS"]
+  B -->|"có"| C{"compatible khớp of_match_table?"}
+  C -->|"không"| C1["Sửa chuỗi compatible"]
+  C -->|"có"| D{"Driver được build và load?"}
+  D -->|"không"| D1["Kiểm tra Kconfig, modprobe"]
+  D -->|"có"| E{"Deferred probe?"}
+  E -->|"có"| E1["Xem /sys/kernel/debug/devices_deferred"]
+```
+
 
 ## Overlay cho biến thể phần cứng
 

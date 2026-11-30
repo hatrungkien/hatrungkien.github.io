@@ -46,6 +46,15 @@ if (!device_is_ready(dev)) {
 
 Hệ quả: lỗi sai devicetree thường hiện ra dưới dạng **lỗi biên dịch khó đọc** kiểu `__device_dts_ord_42 undeclared`. Khi gặp, mở `build/zephyr/zephyr.dts` (devicetree cuối cùng sau khi gộp overlay) và `devicetree_generated.h` để xem node có thực sự `okay` không.
 
+```mermaid
+flowchart LR
+  DTS["board.dts + overlay của app"] --> GEN["Script build: sinh devicetree_generated.h"]
+  YAML["Bindings YAML"] --> GEN
+  GEN --> MAC["Macro DT_NODELABEL, DEVICE_DT_GET"]
+  MAC --> CODE["Code C: thiết bị được xác định lúc biên dịch"]
+```
+
+
 ## 3. Kconfig: bật tính năng, không phải bật driver
 
 `prj.conf` chứa các option Kconfig:
@@ -79,6 +88,19 @@ void uart_isr(const struct device *dev, void *user) {
 ```
 
 Quy tắc giống hệt Linux: ISR làm ít nhất có thể, phần còn lại đẩy sang thread.
+
+```mermaid
+sequenceDiagram
+  participant ISR
+  participant WQ as System workqueue
+  participant TH as Thread ứng dụng
+  ISR->>WQ: k_work_submit(&work)
+  ISR-->>ISR: Thoát nhanh
+  WQ->>WQ: Chạy work handler (ngữ cảnh thread)
+  WQ->>TH: k_msgq_put / k_sem_give
+  TH->>TH: Xử lý logic chính
+```
+
 
 ## 5. Những subsystem nên dùng ngay từ đầu
 

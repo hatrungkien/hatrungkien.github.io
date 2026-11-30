@@ -29,6 +29,16 @@ Rootfs (read-only) → ứng dụng
 
 Chỉ cần một mắt xích không xác minh, cả chuỗi vô nghĩa.
 
+```mermaid
+flowchart LR
+  ROM["Boot ROM (bất biến)"] -->|"xác minh bằng hash khoá trong eFuse"| SPL["SPL / BL2"]
+  SPL -->|"xác minh chữ ký"| UB["U-Boot"]
+  UB -->|"FIT image có chữ ký"| K["Kernel + DTB + initramfs"]
+  K -->|"dm-verity"| RFS["Rootfs read-only"]
+  RFS -->|"chữ ký ứng dụng / IMA"| APP["Ứng dụng"]
+```
+
+
 ## Root of trust: eFuse / OTP
 
 Boot ROM của SoC đọc **hash của public key** đã được đốt vào eFuse (one-time programmable). Lưu hash thay vì cả key để tiết kiệm fuse; public key thật đi kèm image và được so khớp với hash.
@@ -83,6 +93,22 @@ Chữ ký hợp lệ chưa đủ: firmware **cũ** cũng có chữ ký hợp l�
 - Vùng bảo vệ của secure element / TrustZone.
 
 Bootloader từ chối image có security version thấp hơn counter.
+
+```mermaid
+sequenceDiagram
+  participant BL as Bootloader
+  participant OTP as Bộ đếm version (OTP / RPMB)
+  participant IMG as Image
+  BL->>IMG: Đọc security version trong header (v5)
+  BL->>OTP: Đọc version tối thiểu (v4)
+  alt v5 >= v4
+    BL->>IMG: Cho boot
+    BL->>OTP: Cập nhật tối thiểu = v5 sau khi bản mới được xác nhận khoẻ
+  else image cũ hơn
+    BL->>BL: Từ chối boot
+  end
+```
+
 
 ## Trên MCU: MCUboot
 

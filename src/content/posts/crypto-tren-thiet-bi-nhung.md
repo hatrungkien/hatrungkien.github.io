@@ -17,6 +17,17 @@ Mình học ngành Công nghệ thông tin ở Học viện Kỹ thuật Mật m
 | Thống nhất khoá qua kênh không an toàn | Trao đổi khoá (ECDH, X25519) |
 | Kiểm tra toàn vẹn (không có kẻ tấn công) | Hash (SHA-256) hoặc CRC |
 
+```mermaid
+flowchart TD
+  Q{"Bạn cần gì?"}
+  Q --> C["Bí mật + toàn vẹn dữ liệu"] --> AEAD["AES-GCM / ChaCha20-Poly1305"]
+  Q --> I["Chỉ toàn vẹn, khoá chung"] --> MAC["HMAC-SHA256"]
+  Q --> S["Chứng minh nguồn gốc (firmware, lệnh)"] --> SIG["ECDSA / Ed25519"]
+  Q --> K["Thoả thuận khoá phiên"] --> ECDH["ECDH (X25519, P-256) + HKDF"]
+  Q --> H["Dấu vân tay dữ liệu"] --> SHA["SHA-256"]
+```
+
+
 ## Mã hoá đối xứng: dùng AEAD
 
 **AEAD** (Authenticated Encryption with Associated Data) vừa mã hoá vừa xác thực. Hai lựa chọn mặc định:
@@ -73,6 +84,15 @@ k_cloud   = HKDF(master, info="cloud-auth-v1")
 ```
 
 Và quan trọng hơn: **mỗi thiết bị một khoá riêng**. Một khoá chung cho cả dòng sản phẩm nghĩa là mở một thiết bị ra là lộ tất cả.
+
+```mermaid
+flowchart TD
+  ROOT["Khoá gốc thiết bị (OTP / secure element)"] --> KDF{{"HKDF với nhãn khác nhau"}}
+  KDF --> K1["Khoá mã hoá dữ liệu lưu trữ"]
+  KDF --> K2["Khoá xác thực với cloud"]
+  KDF --> K3["Khoá ký log chẩn đoán"]
+```
+
 
 ## Số ngẫu nhiên: mắt xích yếu nhất
 

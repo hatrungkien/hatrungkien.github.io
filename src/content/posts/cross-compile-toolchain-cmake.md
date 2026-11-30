@@ -19,6 +19,17 @@ Toolchain đi kèm một **sysroot**: header và thư viện của hệ thống 
 
 Lấy toolchain từ đâu? Tốt nhất là từ **chính build system của sản phẩm** (SDK do Yocto `populate_sdk` hoặc Buildroot sinh ra) — đảm bảo khớp với rootfs trên thiết bị.
 
+```mermaid
+flowchart LR
+  subgraph HOST["Máy build x86_64"]
+    SRC["Source C/C++"] --> CC["aarch64-linux-gnu-gcc"]
+    SYS["Sysroot: header + thư viện của máy đích"] --> CC
+  end
+  CC --> BIN["Binary aarch64"]
+  BIN --> DEV["Thiết bị ARM Linux"]
+```
+
+
 ## Toolchain file
 
 ```cmake
@@ -100,6 +111,17 @@ cmake --preset aarch64-release && cmake --build build/aarch64
 ```
 
 CI chạy đúng hai lệnh đó cho mỗi merge request. Kết hợp với **Docker image chứa SDK** cố định version, "chạy được trên máy tôi" trở thành "chạy được ở mọi nơi".
+
+```mermaid
+flowchart TD
+  CODE["Một codebase"] --> P1["preset host-test"]
+  CODE --> P2["preset aarch64-release"]
+  CODE --> P3["preset cortex-m4"]
+  P1 --> T["Unit test + sanitizer trên PC"]
+  P2 --> L["Image cho ARM Linux"]
+  P3 --> F["Firmware MCU"]
+```
+
 
 ## Những chi tiết đáng chú ý
 
