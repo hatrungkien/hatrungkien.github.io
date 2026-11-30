@@ -30,11 +30,30 @@ const tabs = [
     <meta property="og:description" content={description} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <script is:inline>
-      try {
-        const t = localStorage.getItem('theme');
-        if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t;
-      } catch (e) {}
+      (function () {
+        var root = document.documentElement;
+        // Font riêng cho từng phong cách — chỉ tải khi phong cách đó được chọn
+        var FONTS = {
+          vintage: 'https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;1,400&family=Playfair+Display:wght@600;700&display=swap',
+          space: 'https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Space+Mono:wght@400;700&display=swap',
+        };
+        window.__loadStyleFonts = function (style) {
+          var href = FONTS[style];
+          if (!href || document.querySelector('link[data-style-font="' + style + '"]')) return;
+          var l = document.createElement('link');
+          l.rel = 'stylesheet'; l.href = href; l.setAttribute('data-style-font', style);
+          document.head.appendChild(l);
+        };
+        try {
+          var t = localStorage.getItem('theme');
+          if (t === 'light' || t === 'dark') root.dataset.theme = t;
+          var st = localStorage.getItem('style');
+          if (st === 'vintage' || st === 'space') { root.dataset.style = st; window.__loadStyleFonts(st); }
+        } catch (e) {}
+      })();
     </script>
   </head>
   <body>
@@ -51,6 +70,17 @@ const tabs = [
             </a>
           ))}
         </nav>
+        <div class="style-picker">
+          <button class="theme-btn style-btn" id="style-btn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="style-menu" aria-label="Chọn phong cách giao diện" title="Phong cách">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.8-.9 1.8-1.9 0-.5-.2-.9-.5-1.2-.3-.3-.5-.8-.5-1.2 0-1 .8-1.8 1.8-1.8H17a4 4 0 0 0 4-4C21 6.6 17 3 12 3z"/><circle cx="7.5" cy="10.5" r="1"/><circle cx="10.5" cy="7" r="1"/><circle cx="15" cy="7.5" r="1"/></svg>
+            <span class="style-label" id="style-label">Basic</span>
+          </button>
+          <div class="style-menu card" id="style-menu" role="menu" hidden>
+            <button type="button" role="menuitemradio" data-style="basic" aria-checked="true"><span class="sw sw-basic" aria-hidden="true"></span>Basic<small>Gọn gàng, hiện đại</small></button>
+            <button type="button" role="menuitemradio" data-style="vintage" aria-checked="false"><span class="sw sw-vintage" aria-hidden="true"></span>Vintage<small>Giấy cũ, chữ có chân</small></button>
+            <button type="button" role="menuitemradio" data-style="space" aria-checked="false"><span class="sw sw-space" aria-hidden="true"></span>Space<small>Vũ trụ, bầu trời sao</small></button>
+          </div>
+        </div>
         <button class="theme-btn" id="theme-btn" type="button" aria-label="Đổi giao diện sáng/tối" title="Đổi giao diện">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
         </button>
@@ -83,6 +113,37 @@ const tabs = [
         root.dataset.theme = next;
         try { localStorage.setItem('theme', next); } catch (e) {}
       });
+
+      (function () {
+        var root = document.documentElement;
+        var btn = document.getElementById('style-btn');
+        var menu = document.getElementById('style-menu');
+        var label = document.getElementById('style-label');
+        var items = menu.querySelectorAll('[data-style]');
+        var NAMES = { basic: 'Basic', vintage: 'Vintage', space: 'Space' };
+        function sync() {
+          var cur = root.dataset.style || 'basic';
+          label.textContent = NAMES[cur];
+          items.forEach(function (i) { i.setAttribute('aria-checked', String(i.dataset.style === cur)); });
+        }
+        function open(v) {
+          menu.hidden = !v;
+          btn.setAttribute('aria-expanded', String(v));
+          if (v) (menu.querySelector('[aria-checked="true"]') || items[0]).focus();
+        }
+        btn.addEventListener('click', function (e) { e.stopPropagation(); open(menu.hidden); });
+        items.forEach(function (i) {
+          i.addEventListener('click', function () {
+            var st = i.dataset.style;
+            if (st === 'basic') delete root.dataset.style; else { root.dataset.style = st; window.__loadStyleFonts(st); }
+            try { localStorage.setItem('style', st); } catch (e) {}
+            sync(); open(false); btn.focus();
+          });
+        });
+        document.addEventListener('click', function (e) { if (!menu.hidden && !menu.contains(e.target)) open(false); });
+        document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !menu.hidden) { open(false); btn.focus(); } });
+        sync();
+      })();
     </script>
   </body>
 </html>
@@ -116,12 +177,37 @@ const tabs = [
     border-radius: 8px; border: 1px solid var(--border); background: var(--surface); color: var(--muted); cursor: pointer;
   }
   .theme-btn:hover { color: var(--text); }
+  .style-picker { position: relative; flex: none; }
+  .style-btn { width: auto; gap: 6px; padding: 0 10px; display: inline-flex; align-items: center; font: inherit; font-size: 0.88rem; }
+  .style-menu {
+    position: absolute; right: 0; top: calc(100% + 8px); z-index: 30; width: 230px; padding: 6px;
+    display: flex; flex-direction: column; gap: 2px; box-shadow: 0 10px 30px rgb(0 0 0 / 0.18);
+  }
+  .style-menu[hidden] { display: none; }
+  .style-menu button {
+    display: grid; grid-template-columns: 28px 1fr; grid-template-rows: auto auto; column-gap: 10px; align-items: center;
+    padding: 8px 10px; border: 0; border-radius: 8px; background: none; color: var(--text); cursor: pointer; text-align: left;
+    font: inherit; font-size: 0.93rem; font-weight: 550;
+  }
+  .style-menu button small { grid-column: 2; color: var(--muted); font-weight: 400; font-size: 0.78rem; }
+  .style-menu button:hover, .style-menu button:focus-visible { background: var(--surface-2); outline: none; }
+  .style-menu button[aria-checked='true'] { background: var(--accent-soft); color: var(--accent-text); }
+  .sw { grid-row: span 2; width: 28px; height: 28px; border-radius: 8px; border: 1px solid var(--border); }
+  .sw-basic { background: linear-gradient(135deg, #f7f7f4 50%, #0f766e 50%); }
+  .sw-vintage { background: radial-gradient(circle at 30% 30%, #fbf3df, #d9c39a); box-shadow: inset 0 0 0 3px #8b3a1e33; }
+  .sw-space {
+    background:
+      radial-gradient(1px 1px at 8px 9px, #fff, transparent), radial-gradient(1px 1px at 19px 6px, #fff, transparent),
+      radial-gradient(1.5px 1.5px at 14px 20px, #c7d2fe, transparent), radial-gradient(circle at 70% 30%, #6d28d9, #0b1030 70%);
+  }
   main { min-height: calc(100vh - 140px); }
   .site-footer { border-top: 1px solid var(--border); margin-top: 64px; font-size: 0.9rem; }
   .footer-inner { display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; padding-top: 20px; padding-bottom: 28px; }
   .footer-links { display: flex; gap: 16px; }
   @media (max-width: 560px) {
     .brand-name { display: none; }
+    .style-label { display: none; }
+    .style-btn { width: 36px; padding: 0; justify-content: center; }
     .tabs { margin-left: 0; flex: 1; }
     .tab { padding: 6px 9px; font-size: 0.9rem; }
   }

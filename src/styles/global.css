@@ -48,7 +48,10 @@
 html { -webkit-text-size-adjust: 100%; scrollbar-gutter: stable; }
 body {
   margin: 0;
-  background: var(--bg);
+  background-color: var(--bg);
+  background-image: var(--bg-image, none);
+  background-attachment: fixed;
+  background-size: cover;
   color: var(--text);
   font-family: var(--sans);
   font-size: 16px;
@@ -57,7 +60,7 @@ body {
 a { color: var(--accent-text); text-underline-offset: 3px; }
 a:hover { color: var(--accent); }
 img { max-width: 100%; }
-h1, h2, h3, h4 { line-height: 1.25; letter-spacing: -0.01em; }
+h1, h2, h3, h4 { line-height: 1.25; letter-spacing: -0.01em; font-family: var(--display, var(--sans)); }
 code { font-family: var(--mono); font-size: 0.9em; }
 
 .container { width: 100%; max-width: 960px; margin: 0 auto; padding: 0 16px; }
@@ -135,3 +138,180 @@ button.chip[aria-pressed='true'] {
 }
 :root[data-theme='dark'] .astro-code,
 :root[data-theme='dark'] .astro-code span { background-color: var(--shiki-dark-bg) !important; color: var(--shiki-dark) !important; }
+
+/* =====================================================================
+   Phong cách (data-style trên <html>): basic (mặc định) / vintage / space.
+   Độc lập với sáng/tối: mỗi phong cách có bản sáng và bản tối.
+   Thứ tự selector quan trọng — khối phong cách phải đứng SAU khối basic.
+   ===================================================================== */
+
+/* ---------- Vintage: giấy cũ, mực nâu, chữ có chân ---------- */
+:root[data-style='vintage'] {
+  --bg: #f1e6cf;
+  --surface: #fbf5e6;
+  --surface-2: #ebdfc4;
+  --text: #3a2c1e;
+  --muted: #6f5a43;
+  --border: #d6c29d;
+  --accent: #8b3a1e;
+  --accent-soft: #f0d9c4;
+  --accent-text: #7a2e14;
+  --shadow: 3px 3px 0 rgb(122 46 20 / 0.12);
+  --radius: 6px;
+  --sans: 'Lora', 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif;
+  --display: 'Playfair Display', 'Iowan Old Style', Georgia, serif;
+  --mono: 'Courier New', Courier, monospace;
+  --bg-image:
+    radial-gradient(ellipse at center, transparent 55%, rgb(110 70 30 / 0.18) 100%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.45 0 0 0 0 0.32 0 0 0 0 0.18 0 0 0 0.09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root[data-style='vintage']:not([data-theme='light']) {
+    --bg: #1b1610;
+    --surface: #251f17;
+    --surface-2: #2f281e;
+    --text: #ebdcc0;
+    --muted: #b09c7d;
+    --border: #4a3e2e;
+    --accent: #d9a441;
+    --accent-soft: #3b301d;
+    --accent-text: #e8bd62;
+    --shadow: 3px 3px 0 rgb(0 0 0 / 0.35);
+    --bg-image:
+      radial-gradient(ellipse at center, transparent 50%, rgb(0 0 0 / 0.45) 100%),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.85 0 0 0 0 0.7 0 0 0 0 0.45 0 0 0 0.05 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    color-scheme: dark;
+  }
+}
+:root[data-style='vintage'][data-theme='dark'] {
+  --bg: #1b1610;
+  --surface: #251f17;
+  --surface-2: #2f281e;
+  --text: #ebdcc0;
+  --muted: #b09c7d;
+  --border: #4a3e2e;
+  --accent: #d9a441;
+  --accent-soft: #3b301d;
+  --accent-text: #e8bd62;
+  --shadow: 3px 3px 0 rgb(0 0 0 / 0.35);
+  --bg-image:
+    radial-gradient(ellipse at center, transparent 50%, rgb(0 0 0 / 0.45) 100%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.85 0 0 0 0 0.7 0 0 0 0 0.45 0 0 0 0.05 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  color-scheme: dark;
+}
+:root[data-style='vintage'] body { background-size: auto; background-repeat: repeat; }
+[data-style='vintage'] h1 { font-weight: 700; letter-spacing: 0; }
+[data-style='vintage'] .card { border-width: 1px; border-style: solid; outline: 1px solid var(--border); outline-offset: 3px; }
+[data-style='vintage'] .chip { border-radius: 3px; border-style: dashed; }
+[data-style='vintage'] .site-header { border-bottom: 3px double var(--border); }
+[data-style='vintage'] .site-footer { border-top: 3px double var(--border); }
+[data-style='vintage'] .brand-mark { border-radius: 50%; font-family: var(--display); font-style: italic; }
+[data-style='vintage'] .prose blockquote { font-style: italic; }
+[data-style='vintage'] .mm-viewport { background-color: var(--surface); background-image: none; }
+
+/* ---------- Space: bầu trời sao, tinh vân, kính mờ ---------- */
+:root[data-style='space'] {
+  --bg: #eef0fb;
+  --surface: rgb(255 255 255 / 0.78);
+  --surface-2: #e2e6f8;
+  --text: #121735;
+  --muted: #4f5785;
+  --border: #cfd4ee;
+  --accent: #4f46e5;
+  --accent-soft: #e0e4ff;
+  --accent-text: #4338ca;
+  --shadow: 0 4px 24px rgb(79 70 229 / 0.10);
+  --radius: 16px;
+  --sans: 'Space Grotesk', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --display: 'Space Grotesk', system-ui, sans-serif;
+  --mono: 'Space Mono', ui-monospace, Menlo, Consolas, monospace;
+  --star: rgb(67 56 202 / 0.35);
+  --star-2: rgb(124 58 237 / 0.25);
+  --bg-image:
+    radial-gradient(ellipse 60% 50% at 15% 10%, rgb(167 139 250 / 0.28), transparent 70%),
+    radial-gradient(ellipse 50% 45% at 90% 25%, rgb(56 189 248 / 0.22), transparent 70%),
+    radial-gradient(ellipse 70% 50% at 60% 100%, rgb(244 114 182 / 0.16), transparent 70%);
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root[data-style='space']:not([data-theme='light']) {
+    --bg: #050816;
+    --surface: rgb(14 20 46 / 0.72);
+    --surface-2: #151d42;
+    --text: #e8ebff;
+    --muted: #9ea6d6;
+    --border: #26305f;
+    --accent: #67e8f9;
+    --accent-soft: #0f2a45;
+    --accent-text: #7dd3fc;
+    --shadow: 0 0 0 1px rgb(103 232 249 / 0.04), 0 8px 32px rgb(0 0 0 / 0.45);
+    --star: rgb(255 255 255 / 0.9);
+    --star-2: rgb(199 210 254 / 0.75);
+    --bg-image:
+      radial-gradient(ellipse 60% 50% at 12% 8%, rgb(124 58 237 / 0.35), transparent 70%),
+      radial-gradient(ellipse 55% 45% at 92% 28%, rgb(14 165 233 / 0.25), transparent 70%),
+      radial-gradient(ellipse 80% 55% at 55% 105%, rgb(219 39 119 / 0.22), transparent 70%),
+      linear-gradient(180deg, #050816, #0a0f2c 60%, #120a2a);
+    color-scheme: dark;
+  }
+}
+:root[data-style='space'][data-theme='dark'] {
+  --bg: #050816;
+  --surface: rgb(14 20 46 / 0.72);
+  --surface-2: #151d42;
+  --text: #e8ebff;
+  --muted: #9ea6d6;
+  --border: #26305f;
+  --accent: #67e8f9;
+  --accent-soft: #0f2a45;
+  --accent-text: #7dd3fc;
+  --shadow: 0 0 0 1px rgb(103 232 249 / 0.04), 0 8px 32px rgb(0 0 0 / 0.45);
+  --star: rgb(255 255 255 / 0.9);
+  --star-2: rgb(199 210 254 / 0.75);
+  --bg-image:
+    radial-gradient(ellipse 60% 50% at 12% 8%, rgb(124 58 237 / 0.35), transparent 70%),
+    radial-gradient(ellipse 55% 45% at 92% 28%, rgb(14 165 233 / 0.25), transparent 70%),
+    radial-gradient(ellipse 80% 55% at 55% 105%, rgb(219 39 119 / 0.22), transparent 70%),
+    linear-gradient(180deg, #050816, #0a0f2c 60%, #120a2a);
+  color-scheme: dark;
+}
+/* Trường sao: hai lớp lặp với kích thước khác nhau; lớp thứ hai nhấp nháy chậm */
+[data-style='space'] body::before,
+[data-style='space'] body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+[data-style='space'] body::before {
+  background-image:
+    radial-gradient(1px 1px at 23px 41px, var(--star), transparent),
+    radial-gradient(1px 1px at 97px 13px, var(--star), transparent),
+    radial-gradient(1px 1px at 151px 88px, var(--star), transparent),
+    radial-gradient(1.5px 1.5px at 61px 133px, var(--star), transparent),
+    radial-gradient(1px 1px at 189px 167px, var(--star), transparent),
+    radial-gradient(1px 1px at 131px 191px, var(--star), transparent);
+  background-size: 210px 210px;
+}
+[data-style='space'] body::after {
+  background-image:
+    radial-gradient(1.5px 1.5px at 47px 77px, var(--star-2), transparent),
+    radial-gradient(2px 2px at 223px 31px, var(--star-2), transparent),
+    radial-gradient(1px 1px at 311px 241px, var(--star-2), transparent),
+    radial-gradient(1.5px 1.5px at 157px 289px, var(--star-2), transparent);
+  background-size: 360px 360px;
+  animation: twinkle 6s ease-in-out infinite alternate;
+}
+@keyframes twinkle { from { opacity: 0.35; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) {
+  [data-style='space'] body::after { animation: none; }
+}
+[data-style='space'] .card,
+[data-style='space'] .mm-viewport { backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+[data-style='space'] .mm-viewport { background-color: color-mix(in srgb, var(--surface) 70%, transparent); background-image: none; }
+[data-style='space'] .brand-mark { border-radius: 50%; box-shadow: 0 0 14px color-mix(in srgb, var(--accent) 60%, transparent); }
+[data-style='space'] .tab.active { box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 45%, transparent); }
+[data-style='space'] h1 { letter-spacing: -0.02em; }
+[data-style='space'] .eyebrow { letter-spacing: 0.08em; }
