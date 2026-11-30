@@ -1,0 +1,62 @@
+# CLAUDE.md
+
+This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+
+## Overview
+
+Personal blog of Ha Trung Kien (embedded software engineer), built with Astro 7 as a fully static site and served at https://hatrungkien.github.io. There is no UI framework: pages are `.astro` files with scoped `<style>` and vanilla TypeScript in `<script>` tags. Site content is written in Vietnamese; the CV text in About me is in English.
+
+## Commands
+
+```bash
+npm install
+npm run dev       # dev server at http://localhost:4321
+npm run build     # static build to dist/
+npm run preview   # serve dist/
+```
+
+There is no test suite and no linter. `npm run build` is the check: it validates post frontmatter against the content schema and validates the mind map data (see below). `npx astro check` needs `@astrojs/check` and `typescript`, which are not installed.
+
+Deploy: every push to `main` runs `.github/workflows/deploy.yml` (npm ci → build → GitHub Pages). The repo must stay public for Pages to work on a free plan.
+
+## Architecture
+
+The site has three tabs, all rendered through `src/layouts/Base.astro`. The `active` prop highlights the current tab. The header and footer always use `.container.wide` (1280px) so they don't shift when switching tabs; `html { scrollbar-gutter: stable }` in `global.css` serves the same purpose. Keep both when editing the layout.
+
+| Tab | Page | Data source |
+|---|---|---|
+| Newfeed | `src/pages/index.astro` (list + client-side tag filter), `src/pages/posts/[...slug].astro` | `src/content/posts/*.md` via the content collection in `src/content.config.ts` |
+| About me | `src/pages/about.astro` | `src/config.ts` (`PROFILE`, `LINKS`; an empty link is hidden) and `src/data/resume.ts` (experience, skills, education) |
+| My brain | `src/pages/brain.astro` + `src/components/MindMap.astro` | `src/data/brain/*.ts` |
+
+### Posts
+
+- Each post's frontmatter needs `title`, `description` and `date`; `tags` and `draft` are optional.
+- The slug is the filename, and posts are served at `/posts/<slug>/`.
+- Posts link to each other with absolute paths like `/posts/<slug>/`.
+- `draft: true` hides a post everywhere.
+
+### Mind map ("My brain")
+
+- `src/data/brain/index.ts` builds the root node from one file per top-level branch (`hardware.ts`, `rtos.ts`, …). The `BrainNode` type lives in `types.ts`.
+- `id` must be unique across the whole tree, because it is the deep link `/brain/#<id>`.
+- `related` holds other node ids. `posts` holds post slugs; their titles are passed to the component as `postTitles`.
+- `details` is a raw HTML string. Inside template literals, escape `<`/`>`/`&` in code samples (`&lt;`, `&amp;`).
+- At build time, `brain.astro` walks the tree and **throws** on a duplicate id, an unknown `related` id or an unknown post slug. After renaming or deleting a post, update the `posts:` references.
+- `MindMap.astro` serializes the tree to JSON in a `<script type="application/json">` and runs everything on the client:
+  - **Layout:** a custom two-sided tidy tree. Top-level branches alternate right/left by index. Node sizes are measured from the DOM, and the edges are an SVG overlay.
+  - **Interaction:** pan, zoom and pinch; expand/collapse; accent-insensitive search; a detail panel; deep links via hash.
+  - **Defaults:** only the root is expanded on first load.
+- Branch colors come from CSS variables `--b0`…`--b11`, defined for light and dark themes and keyed by the top-level branch index (`data-branch`). Adding a 13th top-level branch requires adding `--b12` in all three theme blocks plus the `[data-branch]` and `.mm-edges .bN` rules.
+
+### Styling and theming
+
+- Design tokens live in `src/styles/global.css`.
+- Dark mode follows `prefers-color-scheme` unless overridden by `html[data-theme]`. The toggle in `Base.astro` saves the choice in `localStorage`.
+- Every token is defined three times: in `:root`, in the dark media query guarded by `:root:not([data-theme='light'])`, and in `:root[data-theme='dark']`. Keep all three in sync.
+- Shiki renders code blocks with a dual theme, switched by the same CSS.
+
+## Content guidelines from the owner
+
+- The owner does not specialize in AI/computer vision. Don't feature AI detection prominently: no headline stats, no AI-focused posts or branches.
+- Personal claims must come from the CV data in `src/data/resume.ts` and `src/config.ts`. Don't invent achievements or numbers.
