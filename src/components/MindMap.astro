@@ -291,7 +291,6 @@ const { data, postTitles } = Astro.props;
     if ((e.target as HTMLElement).closest('button')) return;
     viewport.setPointerCapture(e.pointerId);
     pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
-    viewport.classList.add('dragging');
   });
   viewport.addEventListener('pointermove', (e) => {
     const prev = pointers.get(e.pointerId);
@@ -308,6 +307,8 @@ const { data, postTitles } = Astro.props;
       pinchDist = d;
       return;
     }
+    // Chỉ đổi con trỏ sang "grabbing" khi thực sự đang kéo
+    if (!viewport.classList.contains('dragging')) viewport.classList.add('dragging');
     tx += cur.x - prev.x;
     ty += cur.y - prev.y;
     pointers.set(e.pointerId, cur);
@@ -320,6 +321,7 @@ const { data, postTitles } = Astro.props;
   };
   viewport.addEventListener('pointerup', endPointer);
   viewport.addEventListener('pointercancel', endPointer);
+  viewport.addEventListener('lostpointercapture', endPointer);
 
   // ---------- interactions ----------
   function toggle(n: N) {
@@ -546,7 +548,7 @@ const { data, postTitles } = Astro.props;
     position: relative; overflow: hidden; border-radius: var(--radius);
     border: 1px solid var(--border); background: var(--surface);
     background-image: radial-gradient(var(--border) 1px, transparent 1px); background-size: 22px 22px;
-    cursor: grab; touch-action: none; user-select: none;
+    cursor: default; touch-action: none; user-select: none;
   }
   .mm-viewport.dragging { cursor: grabbing; }
   .mm-stage { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
