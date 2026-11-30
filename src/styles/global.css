@@ -10,8 +10,10 @@
   --accent-text: #0b5e57;
   --shadow: 0 1px 2px rgb(0 0 0 / 0.04), 0 4px 16px rgb(0 0 0 / 0.04);
   --radius: 12px;
-  --mono: ui-monospace, 'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace;
-  --sans: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  /* Một bộ font chung cho cả 3 phong cách (Basic, Vintage, Space) */
+  --sans: 'Lora', 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif;
+  --display: 'Playfair Display', 'Iowan Old Style', Georgia, serif;
+  --mono: 'Courier New', Courier, monospace;
   color-scheme: light;
 }
 
@@ -158,9 +160,6 @@ button.chip[aria-pressed='true'] {
   --accent-text: #7a2e14;
   --shadow: 3px 3px 0 rgb(122 46 20 / 0.12);
   --radius: 6px;
-  --sans: 'Lora', 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif;
-  --display: 'Playfair Display', 'Iowan Old Style', Georgia, serif;
-  --mono: 'Courier New', Courier, monospace;
   --bg-image:
     radial-gradient(ellipse at center, transparent 55%, rgb(110 70 30 / 0.18) 100%),
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.45 0 0 0 0 0.32 0 0 0 0 0.18 0 0 0 0.09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
@@ -223,9 +222,6 @@ button.chip[aria-pressed='true'] {
   --accent-text: #4338ca;
   --shadow: 0 4px 24px rgb(79 70 229 / 0.10);
   --radius: 16px;
-  --sans: 'Space Grotesk', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-  --display: 'Space Grotesk', system-ui, sans-serif;
-  --mono: 'Space Mono', ui-monospace, Menlo, Consolas, monospace;
   --star: rgb(67 56 202 / 0.35);
   --star-2: rgb(124 58 237 / 0.25);
   --bg-image:

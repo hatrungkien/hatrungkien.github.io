@@ -32,26 +32,15 @@ const tabs = [
     <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;1,400&family=Playfair+Display:wght@600;700&display=swap" />
     <script is:inline>
       (function () {
         var root = document.documentElement;
-        // Font riêng cho từng phong cách — chỉ tải khi phong cách đó được chọn
-        var FONTS = {
-          vintage: 'https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;1,400&family=Playfair+Display:wght@600;700&display=swap',
-          space: 'https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Space+Mono:wght@400;700&display=swap',
-        };
-        window.__loadStyleFonts = function (style) {
-          var href = FONTS[style];
-          if (!href || document.querySelector('link[data-style-font="' + style + '"]')) return;
-          var l = document.createElement('link');
-          l.rel = 'stylesheet'; l.href = href; l.setAttribute('data-style-font', style);
-          document.head.appendChild(l);
-        };
         try {
           var t = localStorage.getItem('theme');
           if (t === 'light' || t === 'dark') root.dataset.theme = t;
           var st = localStorage.getItem('style');
-          if (st === 'vintage' || st === 'space') { root.dataset.style = st; window.__loadStyleFonts(st); }
+          if (st === 'vintage' || st === 'space') root.dataset.style = st;
         } catch (e) {}
       })();
     </script>
@@ -133,7 +122,7 @@ const tabs = [
         items.forEach(function (i) {
           i.addEventListener('click', function () {
             var st = i.dataset.style;
-            if (st === 'basic') delete root.dataset.style; else { root.dataset.style = st; window.__loadStyleFonts(st); }
+            if (st === 'basic') delete root.dataset.style; else root.dataset.style = st;
             try { localStorage.setItem('style', st); } catch (e) {}
             sync(); open(false); btn.focus();
           });
@@ -204,8 +193,19 @@ const tabs = [
   .footer-inner { display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; padding-top: 20px; padding-bottom: 28px; }
   .footer-links { display: flex; gap: 16px; }
   @media (max-width: 560px) {
+    .header-inner { gap: 8px; }
     .brand-name { display: none; }
     .tabs { margin-left: 0; flex: 1; }
-    .tab { padding: 6px 9px; font-size: 0.9rem; }
+    .tabs { gap: 2px; padding: 4px 2px; margin-right: 0; }
+    .tab { padding: 6px 7px; font-size: 0.86rem; }
+  }
+  /* Màn hẹp: bỏ logo để 3 tab vừa đủ, không phải cuộn ngang */
+  @media (max-width: 420px) {
+    .brand { display: none; }
+  }
+  @media (max-width: 340px) {
+    .header-inner { gap: 6px; }
+    .tab { padding: 6px 4px; font-size: 0.8rem; }
+    .theme-btn { width: 32px; height: 32px; }
   }
 </style>

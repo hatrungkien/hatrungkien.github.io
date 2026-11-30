@@ -56,8 +56,8 @@ The site has three tabs, all rendered through `src/layouts/Base.astro`. The `act
 - Every token is defined three times: in `:root`, in the dark media query guarded by `:root:not([data-theme='light'])`, and in `:root[data-theme='dark']`. Keep all three in sync.
 - Shiki renders code blocks with a dual theme, switched by the same CSS.
 - **Visual style** (`html[data-style]`): basic (no attribute), `vintage` or `space`. It is independent of light/dark, so each style defines a light and a dark token set, using the same three selectors (`:root[data-style='x']`, the dark media query with `:not([data-theme='light'])`, and `[data-theme='dark']`). These blocks sit at the end of `global.css`; their order and specificity depend on coming after the basic blocks.
-  - Each style changes the font stack (`--sans`, `--display` for headings, `--mono`) and `--bg-image`, which is the body background. Vintage uses an SVG noise paper texture with a vignette. Space uses nebula gradients, and the starfield is drawn in `body::before`/`::after`.
-  - The picker in `Base.astro` stores the choice in `localStorage('style')`. An inline head script applies it before paint and loads that style's Google Fonts on demand through `window.__loadStyleFonts`.
+  - All three styles share one font set, defined once in the base `:root` (`--sans` Lora, `--display` Playfair Display for headings, `--mono` Courier New) and loaded by a Google Fonts `<link>` in `Base.astro`. Styles must not override these. Each style changes the colors and `--bg-image`, which is the body background. Vintage uses an SVG noise paper texture with a vignette. Space uses nebula gradients, and the starfield is drawn in `body::before`/`::after`.
+  - The picker in `Base.astro` stores the choice in `localStorage('style')`. An inline head script applies it before paint.
 
 ## Content guidelines from the owner
 
