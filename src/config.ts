@@ -21,6 +21,7 @@ export const PROFILE = {
 export const LINKS = {
   linkedin: 'https://www.linkedin.com/in/ha-kien-801b53202/',
   github: 'https://github.com/hatrungkien',
-  facebook: '', // TODO: dán link Facebook, ví dụ 'https://www.facebook.com/<username>'
-  leetcode: '', // TODO: dán link LeetCode, ví dụ 'https://leetcode.com/u/<username>/'
+  linkedinSkills: 'https://www.linkedin.com/in/ha-kien-801b53202/details/skills/',
+  facebook: 'https://www.facebook.com/hatrungkien99/',
+  leetcode: 'https://leetcode.com/u/hatrungkien05091999/',
 };

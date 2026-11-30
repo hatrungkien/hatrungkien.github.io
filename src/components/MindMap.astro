@@ -3,8 +3,9 @@ import type { BrainNode } from '../data/brain';
 
 interface Props {
   data: BrainNode;
+  postTitles: Record<string, string>; // slug -> tiêu đề, để hiện "Bài viết liên quan"
 }
-const { data } = Astro.props;
+const { data, postTitles } = Astro.props;
 ---
 
 <div class="mm" id="mindmap">
@@ -39,6 +40,10 @@ const { data } = Astro.props;
         <h3>Nhánh con</h3>
         <div class="mm-chips" id="mm-children"></div>
       </div>
+      <div id="mm-posts-wrap">
+        <h3>Bài viết liên quan</h3>
+        <ul class="mm-posts" id="mm-posts"></ul>
+      </div>
       <div id="mm-related-wrap">
         <h3>Liên quan</h3>
         <div class="mm-chips" id="mm-related"></div>
@@ -48,6 +53,7 @@ const { data } = Astro.props;
 </div>
 
 <script type="application/json" id="mm-data" set:html={JSON.stringify(data)} />
+<script type="application/json" id="mm-post-titles" set:html={JSON.stringify(postTitles)} />
 
 <script>
   import type { BrainNode } from '../data/brain';
@@ -55,6 +61,7 @@ const { data } = Astro.props;
   type N = BrainNode & { parent?: N; depth: number; branch: number; side: 1 | -1 };
 
   const root = JSON.parse(document.getElementById('mm-data')!.textContent!) as N;
+  const postTitles = JSON.parse(document.getElementById('mm-post-titles')!.textContent!) as Record<string, string>;
   const byId = new Map<string, N>();
   (function index(n: N, parent: N | undefined, depth: number, branch: number, side: 1 | -1) {
     n.parent = parent;
@@ -75,8 +82,8 @@ const { data } = Astro.props;
   const edges = document.getElementById('mm-edges') as unknown as SVGSVGElement;
   const kids = (n: N) => (n.children ?? []) as N[];
 
-  const compact = matchMedia('(max-width: 700px)').matches;
-  const expanded = new Set<string>([root.id, ...(compact ? [] : kids(root).map((c) => c.id))]);
+  // mặc định chỉ hiện các nhánh chính; người xem tự mở từng nhánh
+  const expanded = new Set<string>([root.id]);
   let selected: N = root;
   const els = new Map<string, HTMLDivElement>();
   const pos = new Map<string, { x: number; y: number; w: number; h: number }>();
@@ -357,6 +364,19 @@ const { data } = Astro.props;
     kids(n).forEach((c) => kc.appendChild(chip(c)));
     kw.hidden = !kids(n).length;
 
+    const pw = document.getElementById('mm-posts-wrap')!;
+    const pl = document.getElementById('mm-posts')!;
+    pl.innerHTML = '';
+    (n.posts ?? []).forEach((slug) => {
+      const li = document.createElement('li');
+      const a = document.createElement('a');
+      a.href = `/posts/${slug}/`;
+      a.textContent = postTitles[slug] ?? slug;
+      li.appendChild(a);
+      pl.appendChild(li);
+    });
+    pw.hidden = !(n.posts ?? []).length;
+
     const rw = document.getElementById('mm-related-wrap')!;
     const rc = document.getElementById('mm-related')!;
     rc.innerHTML = '';
@@ -372,8 +392,7 @@ const { data } = Astro.props;
         case 'expand': byId.forEach((n) => kids(n).length && expanded.add(n.id)); layout(); fit(); break;
         case 'collapse':
           expanded.clear(); expanded.add(root.id);
-          kids(root).forEach((c) => expanded.add(c.id));
-          if (selected.depth > 2) selected = selected.parent!.parent!;
+          while (selected.depth > 1) selected = selected.parent!;
           layout(); renderPanel(); fit(); break;
         case 'fit': fit(); break;
         case 'zoom-in': zoomAt(1.2, r.width / 2, r.height / 2); break;
@@ -435,15 +454,15 @@ const { data } = Astro.props;
 
 <style is:global>
   .mm {
-    --b0: #0f766e; --b1: #2563eb; --b2: #c2410c; --b3: #7c3aed; --b4: #be185d; --b5: #0e7490; --b6: #4d7c0f;
+    --b0: #0f766e; --b1: #2563eb; --b2: #c2410c; --b3: #7c3aed; --b4: #be185d; --b5: #0e7490; --b6: #4d7c0f; --b7: #b45309; --b8: #4338ca; --b9: #b91c1c; --b10: #15803d; --b11: #a21caf;
   }
   @media (prefers-color-scheme: dark) {
     :root:not([data-theme='light']) .mm {
-      --b0: #2dd4bf; --b1: #60a5fa; --b2: #fb923c; --b3: #a78bfa; --b4: #f472b6; --b5: #22d3ee; --b6: #a3e635;
+      --b0: #2dd4bf; --b1: #60a5fa; --b2: #fb923c; --b3: #a78bfa; --b4: #f472b6; --b5: #22d3ee; --b6: #a3e635; --b7: #fbbf24; --b8: #818cf8; --b9: #f87171; --b10: #4ade80; --b11: #e879f9;
     }
   }
   :root[data-theme='dark'] .mm {
-    --b0: #2dd4bf; --b1: #60a5fa; --b2: #fb923c; --b3: #a78bfa; --b4: #f472b6; --b5: #22d3ee; --b6: #a3e635;
+    --b0: #2dd4bf; --b1: #60a5fa; --b2: #fb923c; --b3: #a78bfa; --b4: #f472b6; --b5: #22d3ee; --b6: #a3e635; --b7: #fbbf24; --b8: #818cf8; --b9: #f87171; --b10: #4ade80; --b11: #e879f9;
   }
   .mm [data-branch='0'] { --c: var(--b0); }
   .mm [data-branch='1'] { --c: var(--b1); }
@@ -452,6 +471,11 @@ const { data } = Astro.props;
   .mm [data-branch='4'] { --c: var(--b4); }
   .mm [data-branch='5'] { --c: var(--b5); }
   .mm [data-branch='6'] { --c: var(--b6); }
+  .mm [data-branch='7'] { --c: var(--b7); }
+  .mm [data-branch='8'] { --c: var(--b8); }
+  .mm [data-branch='9'] { --c: var(--b9); }
+  .mm [data-branch='10'] { --c: var(--b10); }
+  .mm [data-branch='11'] { --c: var(--b11); }
   .mm [data-branch='-1'] { --c: var(--accent); }
 
   .mm-toolbar { display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between; margin-bottom: 12px; }
@@ -493,8 +517,18 @@ const { data } = Astro.props;
   .mm-edges { position: absolute; overflow: visible; pointer-events: none; }
   .mm-edges path { fill: none; stroke: var(--c, var(--border)); stroke-width: 1.6; opacity: 0.45; }
   .mm-edges path.on { stroke-width: 2.6; opacity: 1; }
-  .mm-edges .b0 { --c: var(--b0); } .mm-edges .b1 { --c: var(--b1); } .mm-edges .b2 { --c: var(--b2); }
-  .mm-edges .b3 { --c: var(--b3); } .mm-edges .b4 { --c: var(--b4); } .mm-edges .b5 { --c: var(--b5); } .mm-edges .b6 { --c: var(--b6); }
+  .mm-edges .b0 { --c: var(--b0); }
+  .mm-edges .b1 { --c: var(--b1); }
+  .mm-edges .b2 { --c: var(--b2); }
+  .mm-edges .b3 { --c: var(--b3); }
+  .mm-edges .b4 { --c: var(--b4); }
+  .mm-edges .b5 { --c: var(--b5); }
+  .mm-edges .b6 { --c: var(--b6); }
+  .mm-edges .b7 { --c: var(--b7); }
+  .mm-edges .b8 { --c: var(--b8); }
+  .mm-edges .b9 { --c: var(--b9); }
+  .mm-edges .b10 { --c: var(--b10); }
+  .mm-edges .b11 { --c: var(--b11); }
 
   .mm-node {
     position: absolute; left: 0; top: 0; display: flex; align-items: center; gap: 4px;
@@ -537,6 +571,8 @@ const { data } = Astro.props;
   .mm-details { font-size: 0.95rem; }
   .mm-details ul, .mm-details ol { padding-left: 20px; }
   .mm-details pre { font-size: 0.8rem; background: var(--surface-2); }
+  .mm-posts { margin: 0; padding-left: 18px; font-size: 0.93rem; }
+  .mm-posts li { margin: 4px 0; }
   .mm-chips { display: flex; flex-wrap: wrap; gap: 6px; }
   .mm-chips .chip { border-color: color-mix(in srgb, var(--c) 50%, var(--border)); color: var(--text); }
   .mm-chips .chip:hover { border-color: var(--c); }

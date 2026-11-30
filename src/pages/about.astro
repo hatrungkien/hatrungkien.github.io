@@ -12,9 +12,9 @@ const socials = [
 
 const stats = [
   { value: '5+', label: 'năm embedded software' },
-  { value: '~2000', label: 'endpoint trên một smart home hub' },
-  { value: '~97%', label: 'độ chính xác AI detection' },
-  { value: '2', label: 'đợt on-site tại Hàn Quốc' },
+  { value: '~2000', label: 'endpoint · 450+ thiết bị trên một smart home hub' },
+  { value: '11', label: 'thành viên team mình dẫn dắt (PM & Lead Dev)' },
+  { value: 'MP', label: 'firmware cho máy giặt & máy sấy sản xuất hàng loạt' },
 ];
 ---
 
@@ -47,7 +47,7 @@ const stats = [
 
   <section class="container block">
     <h2>Summary</h2>
-    <div class="summary">{PROFILE.summary.map((p) => <p>{p}</p>)}</div>
+    <div class="summary">{PROFILE.summary.map((p) => <p class="justify">{p}</p>)}</div>
   </section>
 
   <section class="container block">
@@ -82,7 +82,10 @@ const stats = [
   </section>
 
   <section class="container block">
-    <h2>Skills</h2>
+    <div class="section-head">
+      <h2>Skills</h2>
+      {LINKS.linkedinSkills && <a href={LINKS.linkedinSkills} target="_blank" rel="noopener" class="mono small">Xem đầy đủ trên LinkedIn ↗</a>}
+    </div>
     <div class="skills">
       {SKILLS.map((g) => (
         <div class="card skill-group">
@@ -138,8 +141,9 @@ const stats = [
   .stat span { font-size: 0.88rem; line-height: 1.4; }
 
   .block { margin-top: 48px; }
-  .block > h2 { font-size: 1.4rem; margin: 0 0 16px; }
-  .summary p { margin: 0 0 12px; max-width: 72ch; }
+  .block > h2, .section-head h2 { font-size: 1.4rem; margin: 0 0 16px; }
+  .section-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px; }
+  .summary p { margin: 0 0 12px; }
 
   .timeline { list-style: none; margin: 0; padding: 0 0 0 22px; border-left: 2px solid var(--border); }
   .job { position: relative; padding-bottom: 28px; }
@@ -151,6 +155,7 @@ const stats = [
   .project { padding: 16px 18px; margin-bottom: 12px; }
   .project-head { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; }
   .project h4 { margin: 0; font-size: 1.02rem; }
+  .project-head .chip { white-space: normal; }
   .project ul { margin: 10px 0 6px; padding-left: 20px; }
   .project li { margin: 4px 0; font-size: 0.95rem; }
   .small { font-size: 0.82rem; }

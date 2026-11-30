@@ -1,17 +1,35 @@
 ---
+import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import MindMap from '../components/MindMap.astro';
-import { BRAIN } from '../data/brain';
+import { BRAIN, type BrainNode } from '../data/brain';
+
+const posts = await getCollection('posts', ({ data }) => !data.draft);
+const postTitles = Object.fromEntries(posts.map((p) => [p.id, p.data.title]));
+
+// Kiểm tra dữ liệu lúc build: id trùng, link tới node/bài viết không tồn tại
+const ids = new Set<string>();
+const all: BrainNode[] = [];
+(function walk(n: BrainNode) {
+  if (ids.has(n.id)) throw new Error(`[brain] id bị trùng: ${n.id}`);
+  ids.add(n.id);
+  all.push(n);
+  n.children?.forEach(walk);
+})(BRAIN);
+for (const n of all) {
+  for (const r of n.related ?? []) if (!ids.has(r)) throw new Error(`[brain] ${n.id}: related "${r}" không tồn tại`);
+  for (const s of n.posts ?? []) if (!postTitles[s]) throw new Error(`[brain] ${n.id}: bài viết "${s}" không tồn tại`);
+}
 ---
 
-<Base title="My brain" active="brain" wide description="Mind map kiến thức cá nhân: Embedded Linux, C/C++, IoT, kiến trúc hệ thống, multimedia và debugging.">
+<Base title="My brain" active="brain" description="Mind map kiến thức của một kỹ sư phần mềm nhúng: phần cứng, ngoại vi, RTOS, Embedded Linux, lưu trữ, bảo mật, debug.">
   <section class="container wide head">
     <p class="eyebrow mono">~/my-brain</p>
     <h1>My brain</h1>
-    <p class="muted">Bản đồ kiến thức cá nhân. Click vào một node để xem chi tiết, click số bên cạnh để mở nhánh.</p>
+    <p class="muted">{all.length} chủ đề kiến thức của một kỹ sư phần mềm nhúng. Click vào node để xem chi tiết, click số bên cạnh để mở nhánh.</p>
   </section>
   <section class="container wide">
-    <MindMap data={BRAIN} />
+    <MindMap data={BRAIN} postTitles={postTitles} />
   </section>
 </Base>
 

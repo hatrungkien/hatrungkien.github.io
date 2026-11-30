@@ -14,9 +14,10 @@ const tags = [...new Set(posts.flatMap((p) => p.data.tags))].sort();
   <section class="container intro">
     <p class="eyebrow mono">~/newfeed</p>
     <h1>Ghi chép từ những dòng code chạy trên phần cứng thật</h1>
-    <p class="muted lead">
-      Mình là {PROFILE.name}, {PROFILE.role.toLowerCase()} làm về embedded software, C/C++ và Linux.
-      Đây là nơi mình viết lại kinh nghiệm thực tế: OTA, IoT, streaming, debug hệ thống.
+    <p class="muted lead justify">
+      Mình là {PROFILE.name}, {PROFILE.role.toLowerCase()} làm về embedded software, C/C++ và Linux-based system.
+      Đây là nơi mình ghi lại những kinh nghiệm thực tế từ các sản phẩm đã làm: từ MCU, RTOS, Embedded Linux,
+      OTA, IoT, lưu trữ và bảo mật, đến cách debug bằng logic analyzer và oscilloscope khi phần mềm gặp phần cứng.
     </p>
   </section>
 
@@ -63,8 +64,8 @@ const tags = [...new Set(posts.flatMap((p) => p.data.tags))].sort();
 <style>
   .intro { padding-top: 56px; padding-bottom: 28px; }
   .eyebrow { color: var(--accent-text); font-size: 0.85rem; margin: 0 0 8px; }
-  h1 { font-size: clamp(1.8rem, 4vw, 2.6rem); margin: 0 0 14px; max-width: 20ch; }
-  .lead { font-size: 1.1rem; max-width: 62ch; margin: 0; }
+  h1 { font-size: clamp(1.8rem, 4vw, 2.6rem); margin: 0 0 14px; text-wrap: balance; }
+  .lead { font-size: 1.1rem; margin: 0; }
   .filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
   .feed { list-style: none; padding: 0; margin: 0; display: grid; gap: 14px; }
   .post { padding: 20px 22px; transition: border-color 0.15s; }

@@ -9,7 +9,7 @@ interface Props {
   wide?: boolean;
 }
 
-const { title, description = SITE.description, active, wide = false } = Astro.props;
+const { title, description = SITE.description, active } = Astro.props;
 const pageTitle = title ? `${title} · ${SITE.title}` : `${SITE.title} — Embedded Software Engineer`;
 
 const tabs = [
@@ -39,7 +39,7 @@ const tabs = [
   </head>
   <body>
     <header class="site-header">
-      <div class={`container ${wide ? 'wide' : ''} header-inner`}>
+      <div class="container wide header-inner">
         <a href="/" class="brand" aria-label="Trang chủ">
           <span class="brand-mark">hk</span>
           <span class="brand-name">Ha Kien</span>
@@ -62,7 +62,7 @@ const tabs = [
     </main>
 
     <footer class="site-footer">
-      <div class={`container ${wide ? 'wide' : ''} footer-inner`}>
+      <div class="container wide footer-inner">
         <span class="muted">© {new Date().getFullYear()} Ha Trung Kien</span>
         <span class="footer-links">
           {LINKS.linkedin && <a href={LINKS.linkedin} target="_blank" rel="noopener">LinkedIn</a>}
