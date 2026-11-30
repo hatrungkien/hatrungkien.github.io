@@ -11,6 +11,8 @@ export const PROFILE = {
   role: 'Senior Software Engineer',
   location: 'Hanoi, Vietnam',
   tagline: 'Embedded software · C/C++ · Linux-based systems',
+  // Ảnh đại diện: đặt file vào public/ (vd public/avatar.jpg). Chưa có file thì hiện chữ "HK".
+  avatar: '/avatar.jpg',
   summary: [
     'I am a Software Engineer with strong experience in embedded software, C/C++, and Linux-based systems.',
     'Across roles, I have hands-on experience with Embedded Linux, microservice architectures, OTA systems, IoT protocols (Zigbee, Z-Wave, Bluetooth), multimedia streaming, and system-level debugging. I have collaborated closely with cross-functional and international teams, including multiple on-site assignments in Korea, to deliver products successfully in global R&D environments.',

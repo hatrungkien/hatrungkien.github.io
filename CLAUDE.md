@@ -26,7 +26,7 @@ The site has three tabs, all rendered through `src/layouts/Base.astro`. The `act
 | Tab | Page | Data source |
 |---|---|---|
 | Newfeed | `src/pages/index.astro` (list + client-side tag filter), `src/pages/posts/[...slug].astro` | `src/content/posts/*.md` via the content collection in `src/content.config.ts` |
-| About me | `src/pages/about.astro` | `src/config.ts` (`PROFILE`, `LINKS`; an empty link is hidden) and `src/data/resume.ts` (experience, skills, education) |
+| About me | `src/pages/about.astro` | `src/config.ts` (`PROFILE`, `LINKS`; an empty link is hidden; `PROFILE.avatar` points into `public/`, and if the file is missing the page falls back to the "HK" initials) and `src/data/resume.ts` (experience, skills, education) |
 | My brain | `src/pages/brain.astro` + `src/components/MindMap.astro` | `src/data/brain/*.ts` |
 
 ### Posts
@@ -45,7 +45,7 @@ The site has three tabs, all rendered through `src/layouts/Base.astro`. The `act
 - At build time, `brain.astro` walks the tree and **throws** on a duplicate id, an unknown `related` id or an unknown post slug. After renaming or deleting a post, update the `posts:` references.
 - `MindMap.astro` serializes the tree to JSON in a `<script type="application/json">` and runs everything on the client:
   - **Layout:** a custom two-sided tidy tree. Top-level branches alternate right/left by index. Node sizes are measured from the DOM, and the edges are an SVG overlay.
-  - **Interaction:** pan, zoom and pinch; expand/collapse; accent-insensitive search; a detail panel; deep links via hash.
+  - **Interaction:** pan, zoom and pinch; clicking a node label both selects it and toggles its children (the count button only toggles), then pans so the opened children stay in view; accent-insensitive search; a detail panel; deep links via hash.
   - **Defaults:** only the root is expanded on first load.
 - Branch colors come from CSS variables `--b0`…`--b11`, defined for light and dark themes and keyed by the top-level branch index (`data-branch`). Adding a 13th top-level branch requires adding `--b12` in all three theme blocks plus the `[data-branch]` and `.mm-edges .bN` rules.
 
