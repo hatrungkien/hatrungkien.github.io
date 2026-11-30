@@ -46,7 +46,8 @@ The site has three tabs, all rendered through `src/layouts/Base.astro`. The `act
 ### Diagrams in posts
 
 - Write diagrams and charts as fenced ```` ```mermaid ```` blocks (flowchart, sequenceDiagram, stateDiagram-v2, xychart-beta, pie, …). Shiki skips them (`excludeLangs` in `astro.config.mjs`), and `src/components/Mermaid.astro` lazy-loads the `mermaid` package and renders them client-side with colors from the current design tokens, re-rendering when theme or style changes. Translate the labels inside diagrams in each translation.
-- Inside mermaid labels, quote text containing parentheses, slashes or other punctuation: `A["read() / write()"]`.
+- Inside mermaid labels, quote text containing parentheses, slashes or other punctuation: `A["read() / write()"]`. `pie` titles take no quotes (they would be shown literally), and `xychart-beta` x-axis categories must be unique.
+- No test suite covers diagrams; after adding some, build, run `npm run preview`, and open the pages to confirm each renders (a failed block shows its source in a monospace box and logs `[mermaid]` to the console).
 
 ### Mind map ("My brain")
 

@@ -30,11 +30,15 @@
     async function renderAll() {
       const mermaid = await load();
       const bg = token('--surface'), text = token('--text'), border = token('--border');
+      // Bảng màu cho pie/xychart: màu nhấn của theme + các màu phân biệt rõ trên nền sáng/tối
+      const PALETTE = isDark()
+        ? ['#60a5fa', '#fb923c', '#a78bfa', '#f472b6', '#a3e635', '#fbbf24', '#22d3ee', '#f87171']
+        : ['#2563eb', '#c2410c', '#7c3aed', '#be185d', '#4d7c0f', '#b45309', '#0e7490', '#b91c1c'];
       const accent = token('--accent'), soft = token('--accent-soft'), muted = token('--muted'), s2 = token('--surface-2');
       mermaid.initialize({
         startOnLoad: false,
         securityLevel: 'strict',
-        xyChart: { height: 320, width: 640 },
+        xyChart: { height: 320, width: 600 },
         flowchart: { htmlLabels: true, curve: 'basis' },
         theme: 'base',
         fontFamily: token('--sans'),
@@ -49,8 +53,9 @@
           clusterBkg: s2, clusterBorder: border, edgeLabelBackground: bg, titleColor: text,
           actorBkg: soft, actorBorder: accent, actorTextColor: text, signalColor: text, signalTextColor: text,
           labelBoxBkgColor: s2, labelBoxBorderColor: border, noteBkgColor: s2, noteTextColor: text, noteBorderColor: border,
-          pie1: accent, pieTitleTextColor: text, pieSectionTextColor: bg, pieLegendTextColor: text, pieStrokeColor: bg,
-          xyChart: { backgroundColor: bg, titleColor: text, xAxisLabelColor: text, yAxisLabelColor: text, xAxisTitleColor: text, yAxisTitleColor: text, xAxisLineColor: muted, yAxisLineColor: muted, plotColorPalette: `${accent}, ${muted}` },
+          pie1: accent, ...Object.fromEntries(PALETTE.map((c, i) => [`pie${i + 2}`, c])),
+          pieTitleTextColor: text, pieSectionTextColor: isDark() ? '#0b0d10' : '#ffffff', pieLegendTextColor: text, pieStrokeColor: bg, pieOuterStrokeColor: border, pieOpacity: '0.9',
+          xyChart: { backgroundColor: bg, titleColor: text, xAxisLabelColor: text, yAxisLabelColor: text, xAxisTitleColor: text, yAxisTitleColor: text, xAxisLineColor: muted, yAxisLineColor: muted, plotColorPalette: [accent, ...PALETTE].join(', ') },
         },
       });
       for (const fig of figs) {
