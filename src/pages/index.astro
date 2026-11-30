@@ -1,0 +1,77 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import { PROFILE } from '../config';
+import { formatDate, readingTime } from '../utils';
+
+const posts = (await getCollection('posts', ({ data }) => !data.draft)).sort(
+  (a, b) => b.data.date.valueOf() - a.data.date.valueOf(),
+);
+const tags = [...new Set(posts.flatMap((p) => p.data.tags))].sort();
+---
+
+<Base active="feed">
+  <section class="container intro">
+    <p class="eyebrow mono">~/newfeed</p>
+    <h1>Ghi chép từ những dòng code chạy trên phần cứng thật</h1>
+    <p class="muted lead">
+      Mình là {PROFILE.name}, {PROFILE.role.toLowerCase()} làm về embedded software, C/C++ và Linux.
+      Đây là nơi mình viết lại kinh nghiệm thực tế: OTA, IoT, streaming, debug hệ thống.
+    </p>
+  </section>
+
+  <section class="container">
+    <div class="filters" role="group" aria-label="Lọc theo chủ đề">
+      <button class="chip" type="button" data-tag="" aria-pressed="true">Tất cả · {posts.length}</button>
+      {tags.map((t) => <button class="chip" type="button" data-tag={t} aria-pressed="false">#{t}</button>)}
+    </div>
+
+    <ul class="feed">
+      {posts.map((p) => (
+        <li class="card post" data-tags={p.data.tags.join(' ')}>
+          <a href={`/posts/${p.id}/`} class="post-link">
+            <div class="meta mono">
+              <time datetime={p.data.date.toISOString()}>{formatDate(p.data.date)}</time>
+              <span>·</span>
+              <span>{readingTime(p.body ?? '')} phút đọc</span>
+            </div>
+            <h2>{p.data.title}</h2>
+            <p class="muted">{p.data.description}</p>
+          </a>
+          <div class="tags">{p.data.tags.map((t) => <span class="chip">#{t}</span>)}</div>
+        </li>
+      ))}
+    </ul>
+  </section>
+</Base>
+
+<script>
+  const buttons = document.querySelectorAll<HTMLButtonElement>('.filters .chip');
+  const items = document.querySelectorAll<HTMLElement>('.feed .post');
+  buttons.forEach((btn) =>
+    btn.addEventListener('click', () => {
+      const tag = btn.dataset.tag ?? '';
+      buttons.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+      items.forEach((it) => {
+        const show = !tag || (it.dataset.tags ?? '').split(' ').includes(tag);
+        it.hidden = !show;
+      });
+    }),
+  );
+</script>
+
+<style>
+  .intro { padding-top: 56px; padding-bottom: 28px; }
+  .eyebrow { color: var(--accent-text); font-size: 0.85rem; margin: 0 0 8px; }
+  h1 { font-size: clamp(1.8rem, 4vw, 2.6rem); margin: 0 0 14px; max-width: 20ch; }
+  .lead { font-size: 1.1rem; max-width: 62ch; margin: 0; }
+  .filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+  .feed { list-style: none; padding: 0; margin: 0; display: grid; gap: 14px; }
+  .post { padding: 20px 22px; transition: border-color 0.15s; }
+  .post:hover { border-color: var(--accent); }
+  .post-link { color: inherit; text-decoration: none; display: block; }
+  .post h2 { font-size: 1.3rem; margin: 6px 0 6px; }
+  .post p { margin: 0 0 12px; }
+  .meta { display: flex; gap: 8px; font-size: 0.8rem; color: var(--muted); }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; }
+</style>

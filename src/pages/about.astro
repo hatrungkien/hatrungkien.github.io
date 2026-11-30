@@ -1,0 +1,177 @@
+---
+import Base from '../layouts/Base.astro';
+import { PROFILE, LINKS } from '../config';
+import { EXPERIENCE, EDUCATION, CERTIFICATIONS, SKILLS } from '../data/resume';
+
+const socials = [
+  { key: 'linkedin', label: 'LinkedIn', href: LINKS.linkedin, icon: 'M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.75h4V21H3V9.75zM9.5 9.75h3.8v1.54h.06c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.77 2.65 4.77 6.1V21h-4v-5c0-1.2-.02-2.73-1.66-2.73-1.67 0-1.93 1.3-1.93 2.64V21h-4V9.75z' },
+  { key: 'github', label: 'GitHub', href: LINKS.github, icon: 'M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.52 2.34 1.08 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02a9.5 9.5 0 0 1 5 0c1.91-1.3 2.75-1.02 2.75-1.02.55 1.37.2 2.39.1 2.64.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2z' },
+  { key: 'facebook', label: 'Facebook', href: LINKS.facebook, icon: 'M22 12a10 10 0 1 0-11.56 9.88v-6.99H7.9V12h2.54V9.8c0-2.5 1.49-3.89 3.78-3.89 1.09 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56V12h2.78l-.44 2.89h-2.34v6.99A10 10 0 0 0 22 12z' },
+  { key: 'leetcode', label: 'LeetCode', href: LINKS.leetcode, icon: 'M13.48 1.5a1.4 1.4 0 0 0-.98.44L5.12 9.84a5.2 5.2 0 0 0-.17 6.9l3.84 4.1a5.3 5.3 0 0 0 7.47.27l2.27-2.1a1.4 1.4 0 1 0-1.9-2.06l-2.27 2.1a2.5 2.5 0 0 1-3.52-.13l-3.84-4.1a2.4 2.4 0 0 1 .08-3.2l7.38-7.9a1.4 1.4 0 0 0-1-2.22zM10.2 13.1a1.4 1.4 0 1 0 0 2.8h9.1a1.4 1.4 0 1 0 0-2.8h-9.1z' },
+].filter((s) => s.href);
+
+const stats = [
+  { value: '5+', label: 'năm embedded software' },
+  { value: '~2000', label: 'endpoint trên một smart home hub' },
+  { value: '~97%', label: 'độ chính xác AI detection' },
+  { value: '2', label: 'đợt on-site tại Hàn Quốc' },
+];
+---
+
+<Base title="About me" active="about" description="Portfolio của Ha Trung Kien — Senior Software Engineer, embedded Linux & C/C++.">
+  <section class="container hero">
+    <div class="avatar mono" aria-hidden="true">HK</div>
+    <div>
+      <p class="eyebrow mono">~/about-me</p>
+      <h1>{PROFILE.name}</h1>
+      <p class="role">{PROFILE.role} · <span class="muted">{PROFILE.location}</span></p>
+      <p class="muted tagline mono">{PROFILE.tagline}</p>
+      <div class="socials">
+        {socials.map((s) => (
+          <a href={s.href} target="_blank" rel="noopener" class="social">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d={s.icon} /></svg>
+            {s.label}
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="container">
+    <div class="stats">
+      {stats.map((s) => (
+        <div class="card stat"><strong>{s.value}</strong><span class="muted">{s.label}</span></div>
+      ))}
+    </div>
+  </section>
+
+  <section class="container block">
+    <h2>Summary</h2>
+    <div class="summary">{PROFILE.summary.map((p) => <p>{p}</p>)}</div>
+  </section>
+
+  <section class="container block">
+    <h2>Experience</h2>
+    <ol class="timeline">
+      {EXPERIENCE.map((job) => (
+        <li class="job">
+          <div class="dot" aria-hidden="true"></div>
+          <div class="job-head">
+            <div>
+              <h3>{job.title}</h3>
+              <p class="company">{job.company}</p>
+            </div>
+            <div class="when mono">
+              <span>{job.period}</span>
+              <span class="muted">{job.place}</span>
+            </div>
+          </div>
+          {job.projects.map((p) => (
+            <div class="card project">
+              <div class="project-head">
+                <h4>{p.name}</h4>
+                {p.role && <span class="chip">{p.role}</span>}
+              </div>
+              <ul>{p.points.map((pt) => <li>{pt}</li>)}</ul>
+              {p.link && <a href={p.link} target="_blank" rel="noopener" class="mono small">Xem sản phẩm ↗</a>}
+            </div>
+          ))}
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <section class="container block">
+    <h2>Skills</h2>
+    <div class="skills">
+      {SKILLS.map((g) => (
+        <div class="card skill-group">
+          <h3>{g.group}</h3>
+          <div class="chips">{g.items.map((i) => <span class="chip">{i}</span>)}</div>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="container block two-col">
+    <div class="card pad">
+      <h2>Education</h2>
+      <h3>{EDUCATION.school}</h3>
+      <p class="muted">{EDUCATION.degree} · {EDUCATION.period} · {EDUCATION.grade}</p>
+      <ul>{EDUCATION.activities.map((a) => <li>{a}</li>)}</ul>
+    </div>
+    <div class="card pad">
+      <h2>Certifications</h2>
+      {CERTIFICATIONS.map((c) => (
+        <div>
+          <h3>{c.name}</h3>
+          <p class="muted">{c.issuer} · {c.period}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+</Base>
+
+<style>
+  .hero { display: flex; gap: 24px; align-items: center; padding-top: 56px; padding-bottom: 28px; }
+  .avatar {
+    flex: none; width: 112px; height: 112px; border-radius: 28px;
+    display: grid; place-items: center; font-size: 2.2rem; font-weight: 700;
+    background: linear-gradient(135deg, var(--accent), color-mix(in srgb, var(--accent) 40%, #1e3a8a));
+    color: #fff;
+  }
+  .eyebrow { color: var(--accent-text); font-size: 0.85rem; margin: 0 0 4px; }
+  h1 { font-size: clamp(1.8rem, 4vw, 2.5rem); margin: 0; }
+  .role { margin: 4px 0 2px; font-weight: 550; }
+  .tagline { margin: 0 0 14px; font-size: 0.9rem; }
+  .socials { display: flex; flex-wrap: wrap; gap: 8px; }
+  .social {
+    display: inline-flex; align-items: center; gap: 8px; padding: 7px 14px;
+    border: 1px solid var(--border); border-radius: 10px; background: var(--surface);
+    color: var(--text); text-decoration: none; font-size: 0.92rem; font-weight: 500;
+  }
+  .social:hover { border-color: var(--accent); color: var(--accent-text); }
+
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+  .stat { padding: 16px; display: flex; flex-direction: column; gap: 2px; }
+  .stat strong { font-size: 1.6rem; font-family: var(--mono); color: var(--accent-text); }
+  .stat span { font-size: 0.88rem; line-height: 1.4; }
+
+  .block { margin-top: 48px; }
+  .block > h2 { font-size: 1.4rem; margin: 0 0 16px; }
+  .summary p { margin: 0 0 12px; max-width: 72ch; }
+
+  .timeline { list-style: none; margin: 0; padding: 0 0 0 22px; border-left: 2px solid var(--border); }
+  .job { position: relative; padding-bottom: 28px; }
+  .dot { position: absolute; left: -30px; top: 6px; width: 14px; height: 14px; border-radius: 50%; background: var(--accent); border: 3px solid var(--bg); }
+  .job-head { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 12px; }
+  .job-head h3 { margin: 0; font-size: 1.15rem; }
+  .company { margin: 0; color: var(--accent-text); font-weight: 550; }
+  .when { display: flex; flex-direction: column; text-align: right; font-size: 0.82rem; }
+  .project { padding: 16px 18px; margin-bottom: 12px; }
+  .project-head { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; }
+  .project h4 { margin: 0; font-size: 1.02rem; }
+  .project ul { margin: 10px 0 6px; padding-left: 20px; }
+  .project li { margin: 4px 0; font-size: 0.95rem; }
+  .small { font-size: 0.82rem; }
+
+  .skills { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 12px; }
+  .skill-group { padding: 16px; }
+  .skill-group h3 { margin: 0 0 10px; font-size: 0.95rem; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .pad { padding: 18px 20px; }
+  .pad h2 { margin: 0 0 12px; font-size: 1.2rem; }
+  .pad h3 { margin: 0; font-size: 1rem; }
+  .pad p { margin: 2px 0 8px; font-size: 0.92rem; }
+  .pad ul { margin: 0; padding-left: 20px; font-size: 0.95rem; }
+
+  @media (max-width: 720px) {
+    .hero { flex-direction: column; align-items: flex-start; }
+    .avatar { width: 84px; height: 84px; border-radius: 22px; font-size: 1.6rem; }
+    .stats { grid-template-columns: repeat(2, 1fr); }
+    .two-col { grid-template-columns: 1fr; }
+    .when { text-align: left; }
+  }
+</style>

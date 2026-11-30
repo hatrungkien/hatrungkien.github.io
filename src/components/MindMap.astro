@@ -1,0 +1,549 @@
+---
+import type { BrainNode } from '../data/brain';
+
+interface Props {
+  data: BrainNode;
+}
+const { data } = Astro.props;
+---
+
+<div class="mm" id="mindmap">
+  <div class="mm-toolbar">
+    <div class="mm-search">
+      <input id="mm-search" type="search" placeholder="Tìm kiến thức… (vd: OTA, Zigbee)" autocomplete="off" aria-label="Tìm trong mind map" />
+      <ul id="mm-results" class="mm-results" hidden></ul>
+    </div>
+    <div class="mm-actions">
+      <button type="button" data-act="expand" title="Mở tất cả">Mở hết</button>
+      <button type="button" data-act="collapse" title="Thu gọn">Thu gọn</button>
+      <button type="button" data-act="fit" title="Vừa màn hình">Fit</button>
+      <button type="button" data-act="zoom-out" aria-label="Thu nhỏ">−</button>
+      <button type="button" data-act="zoom-in" aria-label="Phóng to">+</button>
+    </div>
+  </div>
+
+  <div class="mm-body">
+    <div class="mm-viewport" id="mm-viewport">
+      <div class="mm-stage" id="mm-stage">
+        <svg class="mm-edges" id="mm-edges" aria-hidden="true"></svg>
+      </div>
+      <p class="mm-hint mono">kéo để di chuyển · cuộn để zoom</p>
+    </div>
+
+    <aside class="mm-panel card" id="mm-panel" aria-live="polite">
+      <nav class="mm-crumbs mono" id="mm-crumbs"></nav>
+      <h2 id="mm-title"></h2>
+      <p class="muted" id="mm-summary"></p>
+      <div class="prose mm-details" id="mm-details"></div>
+      <div id="mm-children-wrap">
+        <h3>Nhánh con</h3>
+        <div class="mm-chips" id="mm-children"></div>
+      </div>
+      <div id="mm-related-wrap">
+        <h3>Liên quan</h3>
+        <div class="mm-chips" id="mm-related"></div>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<script type="application/json" id="mm-data" set:html={JSON.stringify(data)} />
+
+<script>
+  import type { BrainNode } from '../data/brain';
+
+  type N = BrainNode & { parent?: N; depth: number; branch: number; side: 1 | -1 };
+
+  const root = JSON.parse(document.getElementById('mm-data')!.textContent!) as N;
+  const byId = new Map<string, N>();
+  (function index(n: N, parent: N | undefined, depth: number, branch: number, side: 1 | -1) {
+    n.parent = parent;
+    n.depth = depth;
+    n.branch = branch;
+    n.side = side;
+    byId.set(n.id, n);
+    (n.children as N[] | undefined)?.forEach((c, i) => {
+      const b = depth === 0 ? i : branch;
+      // nhánh chính xen kẽ phải/trái để sơ đồ cân đối
+      const s: 1 | -1 = depth === 0 ? (i % 2 === 0 ? 1 : -1) : side;
+      index(c, n, depth + 1, b, s);
+    });
+  })(root, undefined, 0, -1, 1);
+
+  const viewport = document.getElementById('mm-viewport')!;
+  const stage = document.getElementById('mm-stage')!;
+  const edges = document.getElementById('mm-edges') as unknown as SVGSVGElement;
+  const kids = (n: N) => (n.children ?? []) as N[];
+
+  const compact = matchMedia('(max-width: 700px)').matches;
+  const expanded = new Set<string>([root.id, ...(compact ? [] : kids(root).map((c) => c.id))]);
+  let selected: N = root;
+  const els = new Map<string, HTMLDivElement>();
+  const pos = new Map<string, { x: number; y: number; w: number; h: number }>();
+
+  // ---------- rendering ----------
+  function visibleKids(n: N) {
+    return expanded.has(n.id) ? kids(n) : [];
+  }
+
+  function ensureEl(n: N): HTMLDivElement {
+    let el = els.get(n.id);
+    if (el) return el;
+    el = document.createElement('div');
+    el.className = `mm-node d${Math.min(n.depth, 3)}`;
+    el.dataset.branch = String(n.branch);
+    el.dataset.side = String(n.side);
+    const label = document.createElement('button');
+    label.type = 'button';
+    label.className = 'mm-label';
+    label.textContent = n.label;
+    label.addEventListener('click', () => select(n, false));
+    el.appendChild(label);
+    if (kids(n).length && n.depth > 0) {
+      const t = document.createElement('button');
+      t.type = 'button';
+      t.className = 'mm-toggle';
+      t.addEventListener('click', () => toggle(n));
+      el.appendChild(t);
+    }
+    stage.appendChild(el);
+    els.set(n.id, el);
+    return el;
+  }
+
+  function layout() {
+    const visible: N[] = [];
+    (function walk(n: N) {
+      visible.push(n);
+      visibleKids(n).forEach(walk);
+    })(root);
+
+    const keep = new Set(visible.map((n) => n.id));
+    for (const [id, el] of els) if (!keep.has(id)) { el.remove(); els.delete(id); }
+    visible.forEach((n) => {
+      const el = ensureEl(n);
+      const t = el.querySelector<HTMLButtonElement>('.mm-toggle');
+      if (t) {
+        const open = expanded.has(n.id);
+        t.textContent = open ? '−' : String(kids(n).length);
+        t.setAttribute('aria-label', `${open ? 'Thu gọn' : 'Mở'} nhánh ${n.label}`);
+        t.setAttribute('aria-expanded', String(open));
+      }
+      el.classList.toggle('selected', n === selected);
+    });
+
+    // measure
+    const size = new Map<string, { w: number; h: number }>();
+    visible.forEach((n) => {
+      const el = els.get(n.id)!;
+      size.set(n.id, { w: el.offsetWidth, h: el.offsetHeight });
+    });
+
+    // column x positions per side & depth
+    const GAP_X = 56, ROW = 46;
+    const colW = new Map<string, number>();
+    visible.forEach((n) => {
+      const k = `${n.side}:${n.depth}`;
+      colW.set(k, Math.max(colW.get(k) ?? 0, size.get(n.id)!.w));
+    });
+    const rootW = size.get(root.id)!.w;
+    const colX = (side: number, depth: number) => {
+      let x = rootW / 2 + GAP_X;
+      for (let d = 1; d < depth; d++) x += (colW.get(`${side}:${d}`) ?? 0) + GAP_X;
+      return x;
+    };
+
+    const leaves = (n: N): number => {
+      const v = visibleKids(n);
+      return v.length ? v.reduce((s, c) => s + leaves(c), 0) : 1;
+    };
+
+    pos.clear();
+    const rs = size.get(root.id)!;
+    pos.set(root.id, { x: -rs.w / 2, y: -rs.h / 2, w: rs.w, h: rs.h });
+
+    for (const side of [1, -1] as const) {
+      const top = visibleKids(root).filter((c) => c.side === side);
+      const total = top.reduce((s, c) => s + leaves(c), 0);
+      let cursor = (-total * ROW) / 2;
+      const place = (n: N): number => {
+        const v = visibleKids(n);
+        let cy: number;
+        if (!v.length) { cy = cursor + ROW / 2; cursor += ROW; }
+        else { const ys = v.map(place); cy = (ys[0] + ys[ys.length - 1]) / 2; }
+        const s = size.get(n.id)!;
+        const ax = side * colX(side, n.depth);
+        pos.set(n.id, { x: side === 1 ? ax : ax - s.w, y: cy - s.h / 2, w: s.w, h: s.h });
+        return cy;
+      };
+      top.forEach((c) => { place(c); cursor += ROW * 0.35; });
+    }
+
+    // apply
+    let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
+    pos.forEach((p) => {
+      minX = Math.min(minX, p.x); minY = Math.min(minY, p.y);
+      maxX = Math.max(maxX, p.x + p.w); maxY = Math.max(maxY, p.y + p.h);
+    });
+    bounds = { minX, minY, maxX, maxY };
+    visible.forEach((n) => {
+      const p = pos.get(n.id)!;
+      const el = els.get(n.id)!;
+      el.style.transform = `translate(${p.x}px, ${p.y}px)`;
+    });
+
+    drawEdges(visible);
+  }
+
+  function pathTo(n: N): Set<string> {
+    const s = new Set<string>();
+    for (let c: N | undefined = n; c; c = c.parent) s.add(c.id);
+    return s;
+  }
+
+  function drawEdges(visible: N[]) {
+    const onPath = pathTo(selected);
+    const pad = 40;
+    const { minX, minY, maxX, maxY } = bounds;
+    edges.setAttribute('viewBox', `${minX - pad} ${minY - pad} ${maxX - minX + pad * 2} ${maxY - minY + pad * 2}`);
+    edges.style.left = `${minX - pad}px`;
+    edges.style.top = `${minY - pad}px`;
+    edges.setAttribute('width', String(maxX - minX + pad * 2));
+    edges.setAttribute('height', String(maxY - minY + pad * 2));
+    let html = '';
+    visible.forEach((n) => {
+      if (!n.parent) return;
+      const p = pos.get(n.parent.id)!, c = pos.get(n.id)!;
+      const side = n.side;
+      const x1 = side === 1 ? p.x + p.w : p.x;
+      const y1 = p.y + p.h / 2;
+      const x2 = side === 1 ? c.x : c.x + c.w;
+      const y2 = c.y + c.h / 2;
+      const mx = (x1 + x2) / 2;
+      const cls = onPath.has(n.id) ? 'on' : '';
+      html += `<path class="b${n.branch} ${cls}" d="M${x1},${y1} C${mx},${y1} ${mx},${y2} ${x2},${y2}"/>`;
+    });
+    edges.innerHTML = html;
+  }
+
+  // ---------- pan & zoom ----------
+  let bounds = { minX: 0, minY: 0, maxX: 0, maxY: 0 };
+  let tx = 0, ty = 0, scale = 1;
+  const applyView = () => { stage.style.transform = `translate(${tx}px, ${ty}px) scale(${scale})`; };
+
+  function fit() {
+    const vw = viewport.clientWidth, vh = viewport.clientHeight;
+    const w = bounds.maxX - bounds.minX + 80, h = bounds.maxY - bounds.minY + 80;
+    scale = Math.min(1.1, Math.max(0.3, Math.min(vw / w, vh / h)));
+    tx = vw / 2 - ((bounds.minX + bounds.maxX) / 2) * scale;
+    ty = vh / 2 - ((bounds.minY + bounds.maxY) / 2) * scale;
+    applyView();
+  }
+
+  function zoomAt(factor: number, cx: number, cy: number) {
+    const ns = Math.min(2.5, Math.max(0.25, scale * factor));
+    tx = cx - ((cx - tx) * ns) / scale;
+    ty = cy - ((cy - ty) * ns) / scale;
+    scale = ns;
+    applyView();
+  }
+
+  function centerOn(n: N) {
+    const p = pos.get(n.id);
+    if (!p) return;
+    const vw = viewport.clientWidth, vh = viewport.clientHeight;
+    const sx = tx + (p.x + p.w / 2) * scale, sy = ty + (p.y + p.h / 2) * scale;
+    if (sx > 40 && sx < vw - 40 && sy > 40 && sy < vh - 40) return;
+    tx = vw / 2 - (p.x + p.w / 2) * scale;
+    ty = vh / 2 - (p.y + p.h / 2) * scale;
+    stage.classList.add('animate');
+    applyView();
+    setTimeout(() => stage.classList.remove('animate'), 350);
+  }
+
+  viewport.addEventListener('wheel', (e) => {
+    e.preventDefault();
+    const r = viewport.getBoundingClientRect();
+    zoomAt(e.deltaY < 0 ? 1.1 : 1 / 1.1, e.clientX - r.left, e.clientY - r.top);
+  }, { passive: false });
+
+  const pointers = new Map<number, { x: number; y: number }>();
+  let pinchDist = 0;
+  viewport.addEventListener('pointerdown', (e) => {
+    if ((e.target as HTMLElement).closest('button')) return;
+    viewport.setPointerCapture(e.pointerId);
+    pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    viewport.classList.add('dragging');
+  });
+  viewport.addEventListener('pointermove', (e) => {
+    const prev = pointers.get(e.pointerId);
+    if (!prev) return;
+    const cur = { x: e.clientX, y: e.clientY };
+    if (pointers.size === 2) {
+      pointers.set(e.pointerId, cur);
+      const [a, b] = [...pointers.values()];
+      const d = Math.hypot(a.x - b.x, a.y - b.y);
+      if (pinchDist) {
+        const r = viewport.getBoundingClientRect();
+        zoomAt(d / pinchDist, (a.x + b.x) / 2 - r.left, (a.y + b.y) / 2 - r.top);
+      }
+      pinchDist = d;
+      return;
+    }
+    tx += cur.x - prev.x;
+    ty += cur.y - prev.y;
+    pointers.set(e.pointerId, cur);
+    applyView();
+  });
+  const endPointer = (e: PointerEvent) => {
+    pointers.delete(e.pointerId);
+    pinchDist = 0;
+    if (!pointers.size) viewport.classList.remove('dragging');
+  };
+  viewport.addEventListener('pointerup', endPointer);
+  viewport.addEventListener('pointercancel', endPointer);
+
+  // ---------- interactions ----------
+  function toggle(n: N) {
+    if (expanded.has(n.id)) expanded.delete(n.id);
+    else expanded.add(n.id);
+    layout();
+  }
+
+  function chip(n: N) {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'chip';
+    b.dataset.branch = String(n.branch);
+    b.textContent = n.label;
+    b.addEventListener('click', () => select(n, true));
+    return b;
+  }
+
+  function select(n: N, reveal: boolean) {
+    selected = n;
+    for (let p = n.parent; p; p = p.parent) expanded.add(p.id);
+    if (kids(n).length && reveal) expanded.add(n.id);
+    layout();
+    renderPanel();
+    if (reveal) centerOn(n);
+    try { history.replaceState(null, '', n === root ? location.pathname : `#${n.id}`); } catch {}
+  }
+
+  function renderPanel() {
+    const n = selected;
+    const crumbs = document.getElementById('mm-crumbs')!;
+    crumbs.innerHTML = '';
+    const chain: N[] = [];
+    for (let c: N | undefined = n.parent; c; c = c.parent) chain.unshift(c);
+    chain.forEach((c, i) => {
+      const a = document.createElement('button');
+      a.type = 'button';
+      a.textContent = c.label;
+      a.addEventListener('click', () => select(c, true));
+      crumbs.appendChild(a);
+      if (i < chain.length) crumbs.append(' / ');
+    });
+    document.getElementById('mm-title')!.textContent = n.label;
+    document.getElementById('mm-summary')!.textContent = n.summary ?? '';
+    document.getElementById('mm-details')!.innerHTML = n.details ?? '';
+    const panel = document.getElementById('mm-panel')!;
+    panel.dataset.branch = String(n.branch);
+    panel.scrollTop = 0;
+
+    const kw = document.getElementById('mm-children-wrap')!;
+    const kc = document.getElementById('mm-children')!;
+    kc.innerHTML = '';
+    kids(n).forEach((c) => kc.appendChild(chip(c)));
+    kw.hidden = !kids(n).length;
+
+    const rw = document.getElementById('mm-related-wrap')!;
+    const rc = document.getElementById('mm-related')!;
+    rc.innerHTML = '';
+    const rel = (n.related ?? []).map((id) => byId.get(id)).filter(Boolean) as N[];
+    rel.forEach((c) => rc.appendChild(chip(c)));
+    rw.hidden = !rel.length;
+  }
+
+  document.querySelectorAll<HTMLButtonElement>('.mm-actions button').forEach((b) =>
+    b.addEventListener('click', () => {
+      const r = viewport.getBoundingClientRect();
+      switch (b.dataset.act) {
+        case 'expand': byId.forEach((n) => kids(n).length && expanded.add(n.id)); layout(); fit(); break;
+        case 'collapse':
+          expanded.clear(); expanded.add(root.id);
+          kids(root).forEach((c) => expanded.add(c.id));
+          if (selected.depth > 2) selected = selected.parent!.parent!;
+          layout(); renderPanel(); fit(); break;
+        case 'fit': fit(); break;
+        case 'zoom-in': zoomAt(1.2, r.width / 2, r.height / 2); break;
+        case 'zoom-out': zoomAt(1 / 1.2, r.width / 2, r.height / 2); break;
+      }
+    }),
+  );
+
+  // ---------- search ----------
+  const search = document.getElementById('mm-search') as HTMLInputElement;
+  const results = document.getElementById('mm-results')!;
+  const norm = (s: string) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/đ/g, 'd').toLowerCase();
+  const plain = (html = '') => html.replace(/<[^>]+>/g, ' ');
+  let matches: N[] = [];
+  search.addEventListener('input', () => {
+    const q = norm(search.value.trim());
+    results.innerHTML = '';
+    if (!q) { results.hidden = true; return; }
+    matches = [...byId.values()]
+      .map((n) => {
+        const l = norm(n.label), s = norm(n.summary ?? ''), d = norm(plain(n.details));
+        const score = l.includes(q) ? 3 : s.includes(q) ? 2 : d.includes(q) ? 1 : 0;
+        return { n, score };
+      })
+      .filter((x) => x.score)
+      .sort((a, b) => b.score - a.score)
+      .slice(0, 8)
+      .map((x) => x.n);
+    matches.forEach((n) => {
+      const li = document.createElement('li');
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.innerHTML = `<strong></strong><span></span>`;
+      b.querySelector('strong')!.textContent = n.label;
+      b.querySelector('span')!.textContent = n.parent ? n.parent.label : '';
+      b.addEventListener('click', () => { select(n, true); results.hidden = true; search.value = ''; });
+      li.appendChild(b);
+      results.appendChild(li);
+    });
+    if (!matches.length) results.innerHTML = '<li class="empty">Không tìm thấy</li>';
+    results.hidden = false;
+  });
+  search.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' && matches[0]) { select(matches[0], true); results.hidden = true; search.value = ''; }
+    if (e.key === 'Escape') { results.hidden = true; search.value = ''; }
+  });
+  document.addEventListener('click', (e) => {
+    if (!(e.target as HTMLElement).closest('.mm-search')) results.hidden = true;
+  });
+
+  // ---------- init ----------
+  const fromHash = byId.get(decodeURIComponent(location.hash.slice(1)));
+  layout();
+  fit();
+  select(fromHash ?? root, !!fromHash);
+  let rt = 0;
+  window.addEventListener('resize', () => { clearTimeout(rt); rt = window.setTimeout(fit, 150); });
+</script>
+
+<style is:global>
+  .mm {
+    --b0: #0f766e; --b1: #2563eb; --b2: #c2410c; --b3: #7c3aed; --b4: #be185d; --b5: #0e7490; --b6: #4d7c0f;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme='light']) .mm {
+      --b0: #2dd4bf; --b1: #60a5fa; --b2: #fb923c; --b3: #a78bfa; --b4: #f472b6; --b5: #22d3ee; --b6: #a3e635;
+    }
+  }
+  :root[data-theme='dark'] .mm {
+    --b0: #2dd4bf; --b1: #60a5fa; --b2: #fb923c; --b3: #a78bfa; --b4: #f472b6; --b5: #22d3ee; --b6: #a3e635;
+  }
+  .mm [data-branch='0'] { --c: var(--b0); }
+  .mm [data-branch='1'] { --c: var(--b1); }
+  .mm [data-branch='2'] { --c: var(--b2); }
+  .mm [data-branch='3'] { --c: var(--b3); }
+  .mm [data-branch='4'] { --c: var(--b4); }
+  .mm [data-branch='5'] { --c: var(--b5); }
+  .mm [data-branch='6'] { --c: var(--b6); }
+  .mm [data-branch='-1'] { --c: var(--accent); }
+
+  .mm-toolbar { display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between; margin-bottom: 12px; }
+  .mm-search { position: relative; flex: 1 1 260px; max-width: 420px; }
+  .mm-search input {
+    width: 100%; padding: 9px 12px; border-radius: 10px; border: 1px solid var(--border);
+    background: var(--surface); color: var(--text); font: inherit; font-size: 0.95rem;
+  }
+  .mm-search input:focus { outline: 2px solid var(--accent); outline-offset: -1px; }
+  .mm-results {
+    position: absolute; z-index: 10; top: calc(100% + 4px); left: 0; right: 0;
+    list-style: none; margin: 0; padding: 4px; border-radius: 10px;
+    background: var(--surface); border: 1px solid var(--border); box-shadow: 0 8px 24px rgb(0 0 0 / 0.12);
+  }
+  .mm-results button {
+    width: 100%; display: flex; justify-content: space-between; gap: 12px; padding: 7px 10px;
+    border: 0; border-radius: 6px; background: none; color: var(--text); cursor: pointer; font: inherit; font-size: 0.92rem; text-align: left;
+  }
+  .mm-results button:hover { background: var(--surface-2); }
+  .mm-results span { color: var(--muted); font-size: 0.82rem; }
+  .mm-results .empty { padding: 8px 10px; color: var(--muted); font-size: 0.9rem; }
+  .mm-actions { display: flex; gap: 6px; }
+  .mm-actions button {
+    min-width: 38px; padding: 7px 12px; border-radius: 10px; border: 1px solid var(--border);
+    background: var(--surface); color: var(--text); cursor: pointer; font: inherit; font-size: 0.9rem;
+  }
+  .mm-actions button:hover { border-color: var(--accent); color: var(--accent-text); }
+
+  .mm-body { display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: 14px; height: calc(100vh - 290px); min-height: 520px; }
+  .mm-viewport {
+    position: relative; overflow: hidden; border-radius: var(--radius);
+    border: 1px solid var(--border); background: var(--surface);
+    background-image: radial-gradient(var(--border) 1px, transparent 1px); background-size: 22px 22px;
+    cursor: grab; touch-action: none; user-select: none;
+  }
+  .mm-viewport.dragging { cursor: grabbing; }
+  .mm-stage { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
+  .mm-stage.animate { transition: transform 0.35s ease; }
+  .mm-edges { position: absolute; overflow: visible; pointer-events: none; }
+  .mm-edges path { fill: none; stroke: var(--c, var(--border)); stroke-width: 1.6; opacity: 0.45; }
+  .mm-edges path.on { stroke-width: 2.6; opacity: 1; }
+  .mm-edges .b0 { --c: var(--b0); } .mm-edges .b1 { --c: var(--b1); } .mm-edges .b2 { --c: var(--b2); }
+  .mm-edges .b3 { --c: var(--b3); } .mm-edges .b4 { --c: var(--b4); } .mm-edges .b5 { --c: var(--b5); } .mm-edges .b6 { --c: var(--b6); }
+
+  .mm-node {
+    position: absolute; left: 0; top: 0; display: flex; align-items: center; gap: 4px;
+    white-space: nowrap; animation: mm-in 0.25s ease;
+  }
+  .mm-node[data-side='-1'] { flex-direction: row-reverse; }
+  @keyframes mm-in { from { opacity: 0; } to { opacity: 1; } }
+  .mm-label {
+    font: inherit; cursor: pointer; color: var(--text);
+    padding: 6px 12px; border-radius: 9px; font-size: 0.88rem;
+    background: var(--surface); border: 1.5px solid color-mix(in srgb, var(--c) 45%, var(--border));
+  }
+  .mm-label:hover { border-color: var(--c); }
+  .mm-node.d0 .mm-label {
+    font-size: 1.1rem; font-weight: 700; padding: 12px 22px; border-radius: 14px;
+    background: var(--accent); color: var(--bg); border-color: var(--accent);
+  }
+  .mm-node.d1 .mm-label {
+    font-weight: 650; font-size: 0.95rem; padding: 8px 14px;
+    background: color-mix(in srgb, var(--c) 14%, var(--surface)); border-color: var(--c);
+  }
+  .mm-node.d3 .mm-label { font-size: 0.82rem; padding: 4px 10px; }
+  .mm-node.selected .mm-label { outline: 3px solid color-mix(in srgb, var(--c) 40%, transparent); border-color: var(--c); }
+  .mm-node.d0.selected .mm-label { outline-color: color-mix(in srgb, var(--accent) 40%, transparent); }
+  .mm-toggle {
+    width: 22px; height: 22px; padding: 0; border-radius: 50%; flex: none; cursor: pointer;
+    border: 1.5px solid var(--c); background: var(--surface); color: var(--c);
+    font: 600 0.72rem/1 var(--mono); display: grid; place-items: center;
+  }
+  .mm-toggle:hover { background: var(--c); color: var(--surface); }
+  .mm-hint { position: absolute; left: 12px; bottom: 8px; margin: 0; font-size: 0.75rem; color: var(--muted); pointer-events: none; }
+
+  .mm-panel { overflow-y: auto; padding: 18px 20px; border-top: 4px solid var(--c, var(--accent)); }
+  .mm-crumbs { font-size: 0.78rem; color: var(--muted); min-height: 1.2em; }
+  .mm-crumbs button { border: 0; background: none; padding: 0; color: var(--accent-text); cursor: pointer; font: inherit; }
+  .mm-crumbs button:hover { text-decoration: underline; }
+  .mm-panel h2 { margin: 6px 0 4px; font-size: 1.35rem; }
+  .mm-panel > p { margin: 0 0 6px; }
+  .mm-panel h3 { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); margin: 18px 0 8px; }
+  .mm-details { font-size: 0.95rem; }
+  .mm-details ul, .mm-details ol { padding-left: 20px; }
+  .mm-details pre { font-size: 0.8rem; background: var(--surface-2); }
+  .mm-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .mm-chips .chip { border-color: color-mix(in srgb, var(--c) 50%, var(--border)); color: var(--text); }
+  .mm-chips .chip:hover { border-color: var(--c); }
+
+  @media (max-width: 900px) {
+    .mm-body { grid-template-columns: 1fr; height: auto; }
+    .mm-viewport { height: 62vh; min-height: 380px; }
+    .mm-panel { max-height: none; }
+  }
+</style>
