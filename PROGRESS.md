@@ -17,7 +17,7 @@ Paused at the user's request. Resume from "Remaining" below.
 - Internal links point to the English version: `/en/posts/<slug>/` (untranslated ones redirect to Vietnamese).
 - After each batch: `npm run build`, then render-check diagrams (see CLAUDE.md, "Diagrams in posts").
 
-## Translated to English (35/50)
+## Translated to English (40/50)
 
 - can-bus-co-ban-cho-firmware
 - ci-cd-cho-firmware
