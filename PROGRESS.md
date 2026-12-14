@@ -17,24 +17,28 @@ Paused at the user's request. Resume from "Remaining" below.
 - Internal links point to the English version: `/en/posts/<slug>/` (untranslated ones redirect to Vietnamese).
 - After each batch: `npm run build`, then render-check diagrams (see CLAUDE.md, "Diagrams in posts").
 
-## Translated to English
+## Translated to English (15/50)
 
 - can-bus-co-ban-cho-firmware
+- ci-cd-cho-firmware
 - i2c-bus-lockup-va-clock-stretching
+- kernel-module-va-character-driver
 - linker-script-va-memory-map
 - low-power-tren-mcu
 - mcu-khoi-dong-the-nao
+- memory-leak-va-phan-manh-heap
 - priority-inversion-va-mutex
 - spi-dma-hieu-nang-cao
 - state-machine-cho-firmware
+- systemd-cho-thiet-bi-nhung
 - thiet-ke-giao-thuc-uart
+- unit-test-cho-firmware
 - yocto-layer-recipe-co-ban
 
 ## Remaining posts to translate to English
 
 - bai-hoc-on-site-han-quoc
 - ble-gatt-co-ban
-- ci-cd-cho-firmware
 - code-review-cho-firmware
 - crash-report-tu-thiet-bi-ngoai-hien-truong
 - cross-compile-toolchain-cmake
@@ -48,9 +52,7 @@ Paused at the user's request. Resume from "Remaining" below.
 - fixed-point-va-float-tren-mcu
 - flash-nor-nand-va-wear-leveling
 - ghi-du-lieu-an-toan-khi-mat-dien
-- kernel-module-va-character-driver
 - logic-analyzer-debug-uart-i2c-spi
-- memory-leak-va-phan-manh-heap
 - misra-c-va-coding-standard
 - mqtt-tren-thiet-bi-nhung
 - mtls-cho-thiet-bi-iot
@@ -60,13 +62,11 @@ Paused at the user's request. Resume from "Remaining" below.
 - rtsp-gstreamer-tren-thiet-bi-edge
 - secure-boot-va-chain-of-trust
 - single-thread-event-loop
-- systemd-cho-thiet-bi-nhung
 - thiet-ke-hal-va-driver-layer
 - thiet-ke-ota-cho-embedded-linux
 - thiet-ke-watchdog-dung-cach
 - tracing-voi-ftrace-va-perf
 - tu-monolith-sang-microservice-tren-smart-home-hub
-- unit-test-cho-firmware
 - usb-gadget-tren-embedded-linux
 - volatile-va-memory-barrier-trong-c
 - wifi-provisioning-cho-thiet-bi-iot
