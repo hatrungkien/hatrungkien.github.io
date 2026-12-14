@@ -2,19 +2,22 @@
 import { render } from 'astro:content';
 import PostView from '../../../components/PostView.astro';
 import { loadPosts } from '../../../posts';
-import type { Lang } from '../../../i18n';
+import { TRANSLATED, postUrl, type Lang } from '../../../i18n';
 
 export async function getStaticPaths() {
   const { posts, translationsOf } = await loadPosts();
   return posts.flatMap((post) => {
     const tr = translationsOf(post.id);
     const available = ['vi', ...Object.keys(tr)] as Lang[];
-    return Object.entries(tr).map(([lang, t]) => ({ params: { lang, slug: post.id }, props: { post, t: t!, available } }));
+    // Mọi bài đều có URL ở mọi ngôn ngữ; bài chưa dịch chuyển hướng về bản tiếng Việt,
+    // để link giữa các bản dịch không bao giờ bị 404.
+    return TRANSLATED.map((lang) => ({ params: { lang, slug: post.id }, props: { post, t: tr[lang], available } }));
   });
 }
 
 const { post, t, available } = Astro.props;
 const lang = Astro.params.lang as Lang;
+if (!t) return Astro.redirect(postUrl('vi', post.id));
 const { Content } = await render(t);
 ---
 

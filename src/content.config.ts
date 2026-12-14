@@ -13,10 +13,10 @@ const posts = defineCollection({
   }),
 });
 
-// Bản dịch: src/content/translations/<lang>/<slug>.md → id "<lang>/<slug>".
+// Bản dịch tiếng Anh: src/content/translations/en/<slug>.md → id "en/<slug>".
 // Ngày, tag, draft lấy từ bản gốc tiếng Việt.
 const translations = defineCollection({
-  loader: glob({ pattern: '{en,zh}/*.md', base: './src/content/translations' }),
+  loader: glob({ pattern: 'en/*.md', base: './src/content/translations' }),
   schema: z.object({
     title: z.string(),
     description: z.string(),

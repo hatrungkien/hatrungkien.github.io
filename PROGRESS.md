@@ -6,18 +6,18 @@ Paused at the user's request. Resume from "Remaining" below.
 
 1. 25 new posts with diagrams: **done**.
 2. Diagrams/charts in all posts (Mermaid): **done** (106 diagrams, all render).
-3. Read posts in Vietnamese / English / Chinese: infrastructure **done**; translations **in progress**.
+3. Read posts in Vietnamese / English (Chinese dropped at the owner's request): infrastructure **done**; translations **in progress**.
 4. My brain VI/EN toggle: infrastructure **done**; English text **not started**.
 5. Final test of all new features: **not started**.
 
 ## How translations work
 
-- One file per language: `src/content/translations/en/<slug>.md` and `src/content/translations/zh/<slug>.md`, frontmatter with only `title` and `description`.
+- One file per post: `src/content/translations/en/<slug>.md`, frontmatter with only `title` and `description`.
 - Translate everything, including diagram labels and code comments; keep code unchanged.
-- Internal links point to the same language: `/en/posts/<slug>/`, `/zh/posts/<slug>/`.
+- Internal links point to the English version: `/en/posts/<slug>/` (untranslated ones redirect to Vietnamese).
 - After each batch: `npm run build`, then render-check diagrams (see CLAUDE.md, "Diagrams in posts").
 
-## Translated (EN + ZH)
+## Translated to English
 
 - can-bus-co-ban-cho-firmware
 - i2c-bus-lockup-va-clock-stretching
@@ -30,7 +30,7 @@ Paused at the user's request. Resume from "Remaining" below.
 - thiet-ke-giao-thuc-uart
 - yocto-layer-recipe-co-ban
 
-## Remaining posts to translate (EN + ZH)
+## Remaining posts to translate to English
 
 - bai-hoc-on-site-han-quoc
 - ble-gatt-co-ban
@@ -76,5 +76,5 @@ Paused at the user's request. Resume from "Remaining" below.
 ## Remaining after translations
 
 - My brain English: create `src/data/brain/en/<branch>.ts` for each of the 12 branch files in `src/data/brain/` (hardware, peripherals, rtos, linux, storage, security, code, connectivity, architecture, debug, tooling, career), each exporting `Record<id, { label, summary, details }>`. The build warns about nodes still missing English.
-- Final test: Newfeed language picker (VI/EN/中文, remembered), post language switcher, every diagram renders in light/dark and in all 3 styles, My brain VI/EN toggle (labels, panel, search, related-post links), no broken internal links, no console errors, no horizontal overflow on mobile.
+- Final test: Newfeed language picker (VI/EN, remembered), post language switcher, every diagram renders in light/dark and in all 3 styles, My brain VI/EN toggle (labels, panel, search, related-post links), no broken internal links, no console errors, no horizontal overflow on mobile.
 - Delete this file when everything is done.

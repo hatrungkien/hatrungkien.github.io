@@ -37,11 +37,6 @@ const intro: Record<Lang, { h1: string; lead: string; all: string }> = {
     lead: `I'm ${PROFILE.name}, a ${PROFILE.role.toLowerCase()} working on embedded software, C/C++ and Linux-based systems. This is where I write down practical lessons from the products I have built: MCUs, RTOS, Embedded Linux, OTA, IoT, storage and security, and how to debug with a logic analyzer and an oscilloscope when software meets hardware.`,
     all: 'All',
   },
-  zh: {
-    h1: '写在真实硬件上运行的代码旁的笔记',
-    lead: `我是 ${PROFILE.name}，一名从事嵌入式软件、C/C++ 和 Linux 系统开发的${PROFILE.role === 'Senior Software Engineer' ? '高级软件工程师' : PROFILE.role}。这里记录我在实际产品中积累的经验：从 MCU、RTOS、嵌入式 Linux、OTA、IoT、存储与安全，到软件遇到硬件问题时如何用逻辑分析仪和示波器调试。`,
-    all: '全部',
-  },
 };
 ---
 
@@ -87,7 +82,7 @@ const intro: Record<Lang, { h1: string; lead: string; all: string }> = {
 <script is:inline define:vars={{ intro }}>
   // Đổi ngôn ngữ hiển thị của Newfeed (tiêu đề, mô tả, link tới bản dịch)
   (function () {
-    var HTML_LANG = { vi: 'vi', en: 'en', zh: 'zh-CN' };
+    var HTML_LANG = { vi: 'vi', en: 'en' };
     var picks = document.querySelectorAll('.lang-pick .lang');
     function apply(lang) {
       if (!intro[lang]) lang = 'vi';
