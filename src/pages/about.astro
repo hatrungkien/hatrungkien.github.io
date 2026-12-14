@@ -14,17 +14,17 @@ const socials = [
 ].filter((s) => s.href);
 
 const stats = [
-  { value: '5+', label: 'năm embedded software' },
-  { value: '~2000', label: 'endpoint · 450+ thiết bị trên một smart home hub' },
-  { value: '11', label: 'thành viên team mình dẫn dắt (PM & Lead Dev)' },
-  { value: 'MP', label: 'firmware cho máy giặt & máy sấy sản xuất hàng loạt' },
+  { value: '5+', label: 'years in embedded software' },
+  { value: '~2000', label: 'endpoints · 450+ devices on one smart home hub' },
+  { value: '11', label: 'team members led as PM & Lead Dev' },
+  { value: 'MP', label: 'mass-production firmware for washing machines & dryers' },
 ];
 ---
 
-<Base title="About me" active="about" description="Portfolio của Ha Trung Kien — Senior Software Engineer, embedded Linux & C/C++.">
+<Base title="About me" active="about" description="Portfolio of Ha Trung Kien — Senior Software Engineer, embedded Linux & C/C++.">
   <section class="container hero">
     {hasAvatar
-      ? <img class="avatar photo" src={PROFILE.avatar} alt={`Ảnh của ${PROFILE.name}`} width="224" height="224" />
+      ? <img class="avatar photo" src={PROFILE.avatar} alt={`Photo of ${PROFILE.name}`} width="224" height="224" />
       : <div class="avatar mono" aria-hidden="true">HK</div>}
     <div>
       <p class="eyebrow mono">~/about-me</p>
@@ -78,7 +78,7 @@ const stats = [
                 {p.role && <span class="chip">{p.role}</span>}
               </div>
               <ul>{p.points.map((pt) => <li>{pt}</li>)}</ul>
-              {p.link && <a href={p.link} target="_blank" rel="noopener" class="mono small">Xem sản phẩm ↗</a>}
+              {p.link && <a href={p.link} target="_blank" rel="noopener" class="mono small">View product ↗</a>}
             </div>
           ))}
         </li>
@@ -89,7 +89,7 @@ const stats = [
   <section class="container block">
     <div class="section-head">
       <h2>Skills</h2>
-      {LINKS.linkedinSkills && <a href={LINKS.linkedinSkills} target="_blank" rel="noopener" class="mono small">Xem đầy đủ trên LinkedIn ↗</a>}
+      {LINKS.linkedinSkills && <a href={LINKS.linkedinSkills} target="_blank" rel="noopener" class="mono small">See all on LinkedIn ↗</a>}
     </div>
     <div class="skills">
       {SKILLS.map((g) => (
