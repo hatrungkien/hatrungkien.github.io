@@ -20,7 +20,7 @@ sequenceDiagram
   S->>S: Verify the device certificate chain + signature
   D->>S: Finished
   S-->>D: Finished
-  Note over D,S: Encrypted channel; both sides know each other's identity for sure
+  Note over D,S: Encrypted channel, and both sides are sure of each other's identity
 ```
 
 The device's private key **never leaves the device**; it is only used to sign in the CertificateVerify step.
