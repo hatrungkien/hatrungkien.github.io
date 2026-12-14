@@ -551,6 +551,11 @@ const { data, en, posts } = Astro.props;
   layout();
   fit();
   select(fromHash ?? root, !!fromHash);
+  // Hash đổi khi đã ở trang (dán link, back/forward): chọn node tương ứng
+  window.addEventListener('hashchange', () => {
+    const n = byId.get(decodeURIComponent(location.hash.slice(1)));
+    if (n) select(n, true);
+  });
   let rt = 0;
   window.addEventListener('resize', () => { clearTimeout(rt); rt = window.setTimeout(fit, 150); });
 </script>
