@@ -43,7 +43,7 @@ const intro: Record<Lang, { h1: string; lead: string; all: string }> = {
 <Base active="feed">
   <section class="container intro">
     <div class="intro-top">
-      <p class="eyebrow mono">~/newfeed</p>
+      <p class="eyebrow mono">~/newsfeed</p>
       <div class="lang-pick" role="group" aria-label="Ngôn ngữ bài viết / Language">
         {LANGS.map((l) => (
           <button type="button" class="lang" data-lang={l} aria-pressed={l === 'vi' ? 'true' : 'false'} title={LANG_LABEL[l]}>{LANG_SHORT[l]}</button>
@@ -80,7 +80,7 @@ const intro: Record<Lang, { h1: string; lead: string; all: string }> = {
 </Base>
 
 <script is:inline define:vars={{ intro }}>
-  // Đổi ngôn ngữ hiển thị của Newfeed (tiêu đề, mô tả, link tới bản dịch)
+  // Đổi ngôn ngữ hiển thị của Newsfeed (tiêu đề, mô tả, link tới bản dịch)
   (function () {
     var HTML_LANG = { vi: 'vi', en: 'en' };
     var picks = document.querySelectorAll('.lang-pick .lang');

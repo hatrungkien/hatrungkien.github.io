@@ -6,9 +6,10 @@ Blog cá nhân xây bằng [Astro](https://astro.build), tự deploy lên GitHub
 
 | Tab | Trang | Nội dung lấy từ |
 |-----|-------|-----------------|
-| **Newfeed** | `/` | `src/content/posts/*.md` |
+| **Newsfeed** | `/` | `src/content/posts/*.md` |
 | **About me** | `/about/` | `src/config.ts` (tên, link) + `src/data/resume.ts` (kinh nghiệm, kỹ năng) |
 | **My brain** | `/brain/` | `src/data/brain.ts` (cây kiến thức của mind map) |
+| **Ideas** | `/ideas/` | `src/data/games.ts` (danh sách game: tên, link, icon ảnh trong `public/` hoặc emoji) |
 
 ## Chạy local
 
@@ -25,7 +26,7 @@ Tạo file `src/content/posts/ten-bai-viet.md`:
 ```markdown
 ---
 title: 'Tiêu đề bài viết'
-description: 'Mô tả ngắn hiện trên Newfeed'
+description: 'Mô tả ngắn hiện trên Newsfeed'
 date: 2026-12-01
 tags: ['embedded-linux', 'cpp']
 draft: false   # true = chưa đăng

@@ -5,7 +5,7 @@ import { SITE, LINKS } from '../config';
 interface Props {
   title?: string;
   description?: string;
-  active?: 'feed' | 'about' | 'brain';
+  active?: 'feed' | 'about' | 'brain' | 'ideas';
   wide?: boolean;
   /** Giá trị cho <html lang>, mặc định tiếng Việt */
   lang?: string;
@@ -17,9 +17,10 @@ const { title, description = SITE.description, active, lang = 'vi', alternates =
 const pageTitle = title ? `${title} · ${SITE.title}` : `${SITE.title} — Embedded Software Engineer`;
 
 const tabs = [
-  { id: 'feed', label: 'Newfeed', href: '/' },
+  { id: 'feed', label: 'Newsfeed', href: '/' },
   { id: 'about', label: 'About me', href: '/about/' },
   { id: 'brain', label: 'My brain', href: '/brain/' },
+  { id: 'ideas', label: 'Ideas', href: '/ideas/' },
 ] as const;
 ---
 
@@ -204,13 +205,19 @@ const tabs = [
     .tabs { gap: 2px; padding: 4px 2px; margin-right: 0; }
     .tab { padding: 6px 7px; font-size: 0.86rem; }
   }
-  /* Màn hẹp: bỏ logo để 3 tab vừa đủ, không phải cuộn ngang */
+  /* Màn hẹp: bỏ logo để 4 tab vừa đủ, không phải cuộn ngang */
   @media (max-width: 420px) {
     .brand { display: none; }
   }
-  @media (max-width: 340px) {
-    .header-inner { gap: 6px; }
-    .tab { padding: 6px 4px; font-size: 0.8rem; }
+  @media (max-width: 400px) {
+    .header-inner { gap: 4px; }
+    .tabs { gap: 0; }
+    .tab { padding: 6px 4px; font-size: 0.78rem; }
     .theme-btn { width: 32px; height: 32px; }
+  }
+  @media (max-width: 340px) {
+    .tabs { padding: 4px 0; }
+    .tab { padding: 6px 3px; font-size: 0.72rem; }
+    .theme-btn { width: 30px; height: 30px; }
   }
 </style>

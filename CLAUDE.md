@@ -21,13 +21,14 @@ Deploy: every push to `main` runs `.github/workflows/deploy.yml` (npm ci → bui
 
 ## Architecture
 
-The site has three tabs, all rendered through `src/layouts/Base.astro`. The `active` prop highlights the current tab. The header and footer always use `.container.wide` (1280px) so they don't shift when switching tabs; `html { scrollbar-gutter: stable }` in `global.css` serves the same purpose. Keep both when editing the layout.
+The site has four tabs, all rendered through `src/layouts/Base.astro`. The `active` prop highlights the current tab. The header and footer always use `.container.wide` (1280px) so they don't shift when switching tabs; `html { scrollbar-gutter: stable }` in `global.css` serves the same purpose. Keep both when editing the layout.
 
 | Tab | Page | Data source |
 |---|---|---|
-| Newfeed | `src/pages/index.astro` (list + client-side tag filter), `src/pages/posts/[...slug].astro` | `src/content/posts/*.md` via the content collection in `src/content.config.ts` |
+| Newsfeed | `src/pages/index.astro` (list + client-side tag filter), `src/pages/posts/[...slug].astro` | `src/content/posts/*.md` via the content collection in `src/content.config.ts` |
 | About me | `src/pages/about.astro` | `src/config.ts` (`PROFILE`, `LINKS`; an empty link is hidden; `PROFILE.avatar` points into `public/`, and if the file is missing the page falls back to the "HK" initials) and `src/data/resume.ts` (experience, skills, education) |
 | My brain | `src/pages/brain.astro` + `src/components/MindMap.astro` | `src/data/brain/*.ts` |
+| Ideas | `src/pages/ideas.astro` (app-style icon grid linking to game projects; an empty list shows a placeholder) | `src/data/games.ts` (`GAMES`: name, href, optional `icon` image in `public/`, else `emoji` on a `color` gradient) |
 
 ### Posts
 
@@ -40,7 +41,7 @@ The site has three tabs, all rendered through `src/layouts/Base.astro`. The `act
 
 - Posts are written in Vietnamese in `src/content/posts/<slug>.md`. English translations live in `src/content/translations/en/<slug>.md` (the owner decided against Chinese) with the same slug and only `title` and `description` in frontmatter; date, tags and draft come from the Vietnamese original. `src/posts.ts` (`loadPosts`) pairs them and throws if a translation has no original.
 - URLs: `/posts/<slug>/` (vi) and `/en/posts/<slug>/`. Both routes render `src/components/PostView.astro`, which shows a VI/EN switcher (a missing translation is greyed out). Every post gets an `/en/` URL; an untranslated one is a redirect to the Vietnamese page, so links between English posts never 404. UI strings and helpers are in `src/i18n.ts`.
-- Newfeed has its own language picker; it swaps card text and links client-side from each card's `data-i18n` JSON and remembers the choice in `localStorage('postLang')`.
+- Newsfeed has its own language picker; it swaps card text and links client-side from each card's `data-i18n` JSON and remembers the choice in `localStorage('postLang')`.
 - My brain has a VI/EN toggle (`localStorage('brainLang')`). English text lives in `src/data/brain/en/<branch>.ts` as `Record<id, { label, summary, details }>`; `en/index.ts` merges every file with `import.meta.glob`. A node without an entry falls back to Vietnamese. The build throws on an English entry whose id is not in the tree and warns about nodes still missing English.
 
 ### Diagrams in posts

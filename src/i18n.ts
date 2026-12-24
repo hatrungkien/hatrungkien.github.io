@@ -9,8 +9,8 @@ export const LANG_SHORT: Record<Lang, string> = { vi: 'VI', en: 'EN' };
 export const HTML_LANG: Record<Lang, string> = { vi: 'vi', en: 'en' };
 
 export const UI: Record<Lang, { back: string; minRead: (n: number) => string; readIn: string; missing: string }> = {
-  vi: { back: '← newfeed', minRead: (n) => `${n} phút đọc`, readIn: 'Đọc bằng', missing: 'Chưa có bản dịch' },
-  en: { back: '← newfeed', minRead: (n) => `${n} min read`, readIn: 'Read in', missing: 'Translation not available yet' },
+  vi: { back: '← newsfeed', minRead: (n) => `${n} phút đọc`, readIn: 'Đọc bằng', missing: 'Chưa có bản dịch' },
+  en: { back: '← newsfeed', minRead: (n) => `${n} min read`, readIn: 'Read in', missing: 'Translation not available yet' },
 };
 
 export function postUrl(lang: Lang, slug: string): string {

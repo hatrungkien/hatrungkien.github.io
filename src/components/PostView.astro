@@ -58,7 +58,7 @@ const ui = UI[lang];
 </Base>
 
 <script>
-  // Nhớ ngôn ngữ người đọc chọn để Newfeed hiển thị đúng ngôn ngữ đó
+  // Nhớ ngôn ngữ người đọc chọn để Newsfeed hiển thị đúng ngôn ngữ đó
   document.querySelectorAll<HTMLAnchorElement>('.lang-switch a[data-lang]').forEach((a) =>
     a.addEventListener('click', () => {
       try { localStorage.setItem('postLang', a.dataset.lang!); } catch (e) {}
