@@ -28,7 +28,7 @@ The site has four tabs, all rendered through `src/layouts/Base.astro`. The `acti
 | Newsfeed | `src/pages/index.astro` (list + client-side tag filter), `src/pages/posts/[...slug].astro` | `src/content/posts/*.md` via the content collection in `src/content.config.ts` |
 | About me | `src/pages/about.astro` | `src/config.ts` (`PROFILE`, `LINKS`; an empty link is hidden; `PROFILE.avatar` points into `public/`, and if the file is missing the page falls back to the "HK" initials) and `src/data/resume.ts` (experience, skills, education) |
 | My brain | `src/pages/brain.astro` + `src/components/MindMap.astro` | `src/data/brain/*.ts` |
-| Ideas | `src/pages/ideas.astro` (app-style icon grid linking to game projects; an empty list shows a placeholder) | `src/data/games.ts` (`GAMES`: name, href, optional `icon` image in `public/`, else `emoji` on a `color` gradient) |
+| Ideas | `src/pages/ideas.astro` (app-style icon grid linking to projects in progress: games, tools, demos; an empty list shows a placeholder) | `src/data/projects.ts` (`PROJECTS`: name, href, optional `icon` image in `public/`, else `emoji` on a `color` gradient) |
 
 ### Posts
 

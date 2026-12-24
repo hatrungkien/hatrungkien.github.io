@@ -1,10 +1,10 @@
-/** Các dự án game hiển thị ở tab Ideas, dạng lưới icon như màn hình ứng dụng. */
-export interface Game {
+/** Các dự án đang thử (game, công cụ, demo...) hiển thị ở tab Ideas, dạng lưới icon như màn hình ứng dụng. */
+export interface Project {
   /** Tên hiện dưới icon */
   name: string;
-  /** Link tới game (trang chơi, repo, store...) */
+  /** Link tới dự án (trang chạy thử, repo, store...) */
   href: string;
-  /** Ảnh icon trong public/, ví dụ '/games/snake.png' (vuông, ≥ 256px). Bỏ trống thì dùng emoji. */
+  /** Ảnh icon trong public/, ví dụ '/projects/snake.png' (vuông, ≥ 256px). Bỏ trống thì dùng emoji. */
   icon?: string;
   /** Emoji thay cho ảnh khi chưa có icon */
   emoji?: string;
@@ -14,6 +14,6 @@ export interface Game {
   description?: string;
 }
 
-// Thêm game vào đây, ví dụ:
+// Thêm dự án vào đây, ví dụ:
 // { name: 'Snake', href: 'https://hatrungkien.github.io/snake/', emoji: '🐍', color: 'linear-gradient(135deg,#34d399,#059669)', description: 'Rắn săn mồi' },
-export const GAMES: Game[] = [];
+export const PROJECTS: Project[] = [];

@@ -1,6 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
-import { GAMES } from '../data/games';
+import { PROJECTS } from '../data/projects';
 
 const palette = [
   'linear-gradient(135deg,#f472b6,#db2777)',
@@ -13,15 +13,15 @@ const palette = [
 const external = (href: string) => /^https?:\/\//.test(href);
 ---
 
-<Base title="Ideas" active="ideas" description="Các dự án game và ý tưởng của Ha Kien.">
+<Base title="Ideas" active="ideas" description="Những dự án Ha Kien đang thử.">
   <section class="container">
     <p class="eyebrow mono">~/ideas</p>
     <h1>Ideas</h1>
-    <p class="muted lead">Những dự án game mình làm cho vui. Chạm vào icon để mở.</p>
+    <p class="muted lead">Những dự án mình đang thử. Chạm vào icon để mở.</p>
 
-    {GAMES.length > 0 ? (
+    {PROJECTS.length > 0 ? (
       <ul class="apps">
-        {GAMES.map((g, i) => (
+        {PROJECTS.map((g, i) => (
           <li>
             <a class="app" href={g.href} title={g.description ?? g.name}
                {...(external(g.href) ? { target: '_blank', rel: 'noopener' } : {})}>
@@ -37,8 +37,8 @@ const external = (href: string) => /^https?:\/\//.test(href);
       </ul>
     ) : (
       <div class="empty card">
-        <span class="app-icon placeholder" aria-hidden="true">🎮</span>
-        <p>Các game sẽ sớm xuất hiện ở đây.</p>
+        <span class="app-icon placeholder" aria-hidden="true">💡</span>
+        <p>Các dự án sẽ sớm xuất hiện ở đây.</p>
       </div>
     )}
   </section>

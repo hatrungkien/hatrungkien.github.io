@@ -9,7 +9,7 @@ Blog cá nhân xây bằng [Astro](https://astro.build), tự deploy lên GitHub
 | **Newsfeed** | `/` | `src/content/posts/*.md` |
 | **About me** | `/about/` | `src/config.ts` (tên, link) + `src/data/resume.ts` (kinh nghiệm, kỹ năng) |
 | **My brain** | `/brain/` | `src/data/brain.ts` (cây kiến thức của mind map) |
-| **Ideas** | `/ideas/` | `src/data/games.ts` (danh sách game: tên, link, icon ảnh trong `public/` hoặc emoji) |
+| **Ideas** | `/ideas/` | `src/data/projects.ts` (các dự án đang thử: tên, link, icon ảnh trong `public/` hoặc emoji) |
 
 ## Chạy local
 
