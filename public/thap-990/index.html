@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tháp 990</title>
+<meta name="description" content="Game học từ vựng TOEIC Listening và Reading cho người Việt. Người chơi leo tòa tháp văn phòng 12 tầng, mỗi tầng một chủ đề với 36 từ, học theo lặp lại ngắt quãng, phỏng vấn để lên tầng, luyện nghe Part 2, ngữ pháp Part 5 và ghép paraphrase. Có sổ từ và kế hoạch học. Hình tòa nhà cắt lớp trên nền trời cam san hô. Tên khác: TOEIC vocabulary game, flashcard, spaced repetition.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E%F0%9F%8F%A2%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700&family=Paytone+One&display=swap">
+<style>
+:root{color-scheme:light dark;--sky:light-dark(#ff7a59,#3a1238);--sky2:light-dark(#ffb27a,#7a2748);--bg:light-dark(#fff,#1d0a1e);--ink:light-dark(#35102f,#fdeee6);--soft:light-dark(#76506c,#cfaec2);--line:light-dark(#eed9d6,#4b2747);--panel:light-dark(#fff1ea,#2e1430);--plum:light-dark(#4a1942,#5d2354);--sun:#ffd23f;--bar:#ff7a59;--ok:light-dark(#0b7285,#5fd0e0);--okbg:light-dark(#d9f2f5,#123f49);--bad:light-dark(#b3123b,#ff9bb0);--badbg:light-dark(#ffe0e6,#5a1730)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p{margin:0}
+h1,h2,.brand,.num{font-family:"Paytone One","Be Vietnam Pro",sans-serif;font-weight:400;line-height:1.12}
+h1{font-size:clamp(30px,4.4vw,46px);text-wrap:balance}h2{font-size:24px}h3{font-size:17px}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;min-height:44px;border:0;border-radius:10px;background:none}
+:focus-visible{outline:3px solid var(--ok);outline-offset:2px}
+.soft{color:var(--soft)}.small{font-size:14px}
+header{display:flex;align-items:center;gap:6px 14px;padding:8px max(16px,3vw);background:var(--plum);color:#fff}
+.brand{font-size:21px;margin-right:auto;white-space:nowrap}
+nav{display:flex;gap:2px}
+nav a{color:#fff;text-decoration:none;padding:10px 12px;border-radius:9px;font-weight:600;font-size:15px;white-space:nowrap}
+nav a[aria-current]{background:var(--sun);color:#35102f}
+.btn{padding:11px 18px;font-weight:700;background:var(--panel);text-align:center}
+.btn:hover{filter:brightness(.96)}
+.go{background:var(--sun);color:#35102f;box-shadow:0 4px 0 #d79f0a}
+.go:active{transform:translateY(3px);box-shadow:0 1px 0 #d79f0a}
+.btn:disabled{opacity:.5;cursor:default}
+/* tháp */
+.home{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);height:calc(100dvh - 60px);min-height:560px}
+.sky{position:relative;overflow:hidden;background:linear-gradient(var(--sky),var(--sky2))}
+.sky>svg.far{position:absolute;inset:0;width:100%;height:100%}
+.scrl{position:absolute;inset:0;overflow-y:auto;padding:26px 16px 0}
+.tower{width:min(100%,520px);margin:auto;position:relative}
+.roof{display:block;width:100%}
+.fl{display:grid;grid-template-columns:54px minmax(0,1fr);width:100%;padding:0;border-radius:0;background:var(--plum);text-align:left;border:solid #4a1942;border-width:0 6px}
+.fl:focus-visible{outline-offset:-4px}
+.shaft{background:#2b0d27;position:relative;border-right:5px solid #4a1942}
+.shaft::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:2px;background:#6d3a62}
+.car{position:absolute;left:4px;right:4px;bottom:4px;height:92px;background:#ffd23f;border-radius:5px;border:3px solid #d79f0a;overflow:hidden}
+.car svg{position:absolute;bottom:0;left:50%;transform:translateX(-50%);height:74px}
+.rm{position:relative;display:block}.rm svg{display:block;width:100%}
+.lab{display:flex;align-items:center;gap:10px;padding:5px 10px;background:#4a1942;color:#fff;font-size:14px;font-weight:600;min-height:32px}
+.lab i{flex:1;height:7px;border-radius:4px;background:#7a3f6d;overflow:hidden}.lab i b{display:block;height:100%;background:var(--sun)}
+.fl[aria-pressed=true] .lab{background:var(--sun);color:#35102f}.fl[aria-pressed=true] .lab i{background:#b98a10}.fl[aria-pressed=true] .lab i b{background:#4a1942}
+.lock .rm::after{content:"";position:absolute;inset:0;background:#2b0d27;opacity:.66}
+.lock .pad{position:absolute;z-index:1;left:50%;top:50%;width:30px;transform:translate(-50%,-50%)}
+.side{padding:clamp(18px,2.6vw,36px);overflow-y:auto;display:flex;flex-direction:column;gap:18px}
+.acts{display:grid;gap:12px}
+.today{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-block:2px solid var(--line);padding:12px 0;gap:10px}
+.num{font-size:27px;display:block}
+.drill{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+.drill button{background:var(--panel);padding:12px 14px;text-align:left;line-height:1.35}
+.drill button:hover{background:var(--sun);color:#35102f}.drill button:hover .soft{color:#35102f}
+.drill b{display:block}
+@media(max-width:640px){.home{display:block;height:auto}.sky{height:46vh;min-height:300px}header{flex-wrap:wrap;padding-block:6px}nav a{padding:10px 9px;font-size:14px}.brand{font-size:19px}.side{overflow:visible}}
+/* chơi */
+.play{min-height:calc(100dvh - 60px);background:linear-gradient(var(--sky),var(--sky2));padding:18px 16px 40px}
+.box{max-width:720px;margin:auto;background:var(--bg);border-radius:16px;overflow:hidden}
+.scene{position:relative;background:#4a1942;border-bottom:8px solid #4a1942}
+.scene>svg{display:block;width:100%}
+.me{position:absolute;bottom:0;height:50%;transition:left .5s}.me svg{height:100%;display:block}
+.boss{position:absolute;right:4%;bottom:0;height:56%}.boss svg{height:100%;display:block;transform:scaleX(-1)}
+.hud{display:flex;align-items:center;gap:12px;padding:8px 10px 0 18px;font-weight:600}
+.hud .btn{margin-left:auto;padding:8px 14px}
+.hp{display:flex;gap:4px}.hp svg{width:22px}
+.q{padding:8px 18px 22px;display:grid;gap:14px}
+.ask{font-size:clamp(20px,3.4vw,26px);font-weight:600;line-height:1.35;overflow-wrap:anywhere}
+.ask.big{font-family:"Paytone One",sans-serif;font-weight:400;font-size:clamp(30px,6vw,44px)}
+.gap{display:inline-block;min-width:3.2em;border-bottom:3px solid var(--soft)}
+mark{background:var(--sun);color:#35102f;border-radius:4px;padding:0 .2em}
+.opts{display:grid;gap:9px}
+.opt{display:flex;gap:12px;align-items:center;text-align:left;padding:11px 14px;background:var(--panel);font-weight:600;overflow-wrap:anywhere}
+.opt kbd{font:inherit;flex:none;width:26px;height:26px;border-radius:7px;background:var(--plum);color:#fff;text-align:center;line-height:26px;font-size:14px}
+.opt:not(:disabled):hover{background:var(--sun);color:#35102f}.opt:disabled{cursor:default}
+.opt.r{background:var(--okbg);outline:2px solid var(--ok)}.opt.x{background:var(--badbg);outline:2px solid var(--bad)}
+.fb{border-radius:12px;padding:14px 16px;background:var(--okbg);display:grid;gap:5px}.fb.no{background:var(--badbg)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.spk{background:var(--plum);color:#fff;padding:8px 16px;font-weight:700;display:inline-flex;gap:9px;align-items:center}.spk svg{width:20px}
+.spk.ic{align-self:start;padding:0;width:44px;justify-content:center;flex:none}
+input,select,textarea{font-size:16px;padding:10px 12px;border:2px solid var(--line);border-radius:10px;background:var(--bg);min-height:46px;max-width:100%}
+.pairs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.pairs .opt{min-height:56px}.pairs .sel{background:var(--sun);color:#35102f}.pairs .done{opacity:.3}
+.time{height:10px;background:var(--line);border-radius:5px;overflow:hidden}.time b{display:block;height:100%;background:var(--bar)}
+/* trang */
+.page{max-width:1080px;margin:auto;padding:30px max(16px,3vw) 60px;display:grid;gap:26px}
+.tools{display:flex;flex-wrap:wrap;gap:10px}.tools input{flex:1 1 220px}
+.w{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:4px 14px;padding:13px 0;border-top:1px solid var(--line)}
+.w b{font-size:18px}.dots{display:flex;gap:3px;padding-top:8px}.dots i{width:9px;height:18px;border-radius:3px;background:var(--line)}.dots i.on{background:var(--bar)}
+.gantt{display:grid;gap:7px}.gantt div{display:grid;grid-template-columns:minmax(0,170px) minmax(0,1fr) 96px;gap:12px;align-items:center;font-size:15px}
+.gantt span:nth-child(2){height:24px;background:var(--panel);border-radius:6px;overflow:hidden;position:relative}.gantt b{position:absolute;inset-block:0;background:var(--bar);border-radius:6px}.gantt .ok b{background:var(--sun)}
+.gantt span:last-child{text-align:right;font-size:14px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:26px}
+.cols ol{margin:8px 0 0;padding-left:22px}.cols li{margin-bottom:7px}
+label{font-weight:600;display:grid;gap:5px}
+.band{background:var(--sky);color:#35102f;padding:24px;border-radius:16px}
+:root[data-theme=dark] .band{color:#fdeee6}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .band{color:#fdeee6}}
+#toast{pointer-events:none;position:fixed;left:50%;top:70px;transform:translateX(-50%);background:#35102f;color:#fff;border-radius:10px;padding:11px 18px;max-width:92vw;z-index:9}
+@media(max-width:600px){.gantt div{grid-template-columns:minmax(0,120px) minmax(0,1fr) 52px;font-size:14px;gap:8px}.w{grid-template-columns:44px minmax(0,1fr)}.w .dots{grid-column:2}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.back{color:#fff;text-decoration:none;font-size:22px;line-height:1;padding:8px 10px;border-radius:9px}.back:hover{background:rgb(255 255 255/.12)}
+</style>
+</head>
+<body>
+<header><a class="back" href="/ideas/" aria-label="Quay về Ideas" title="Quay về Ideas">←</a><span class="brand">Tháp 990</span>
+<nav aria-label="Trang"><a href="#thap">Tòa tháp</a><a href="#so-tu">Sổ từ</a><a href="#ke-hoach">Kế hoạch</a></nav>
+</header>
+<main id="app"></main>
+<div id="toast" role="status" hidden></div>
+<script src="words.js"></script>
+<script src="art.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

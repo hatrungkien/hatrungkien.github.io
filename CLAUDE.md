@@ -30,6 +30,8 @@ The site has four tabs, all rendered through `src/layouts/Base.astro`. The `acti
 | My brain | `src/pages/brain.astro` + `src/components/MindMap.astro` | `src/data/brain/*.ts` |
 | Ideas | `src/pages/ideas.astro` (app-style icon grid linking to projects in progress: games, tools, demos; an empty list shows a placeholder) | `src/data/projects.ts` (`PROJECTS`: name, href, optional `icon` image in `public/`, else `emoji` on a `color` gradient) |
 
+Projects hosted on this site are standalone static apps copied into `public/<slug>/` (for example `public/thap-990/`, a TOEIC vocabulary game exported from a claude.ai artifact). They don't use `Base.astro`; Astro copies them to `dist/` as-is. The game saves progress in `localStorage('thap990')` and reads aloud with the browser's `speechSynthesis`; its `window.claude` calls are optional and do nothing outside claude.ai.
+
 ### Posts
 
 - Each post's frontmatter needs `title`, `description` and `date`; `tags` and `draft` are optional.

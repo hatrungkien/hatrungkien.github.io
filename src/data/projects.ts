@@ -16,4 +16,12 @@ export interface Project {
 
 // Thêm dự án vào đây, ví dụ:
 // { name: 'Snake', href: 'https://hatrungkien.github.io/snake/', emoji: '🐍', color: 'linear-gradient(135deg,#34d399,#059669)', description: 'Rắn săn mồi' },
-export const PROJECTS: Project[] = [];
+export const PROJECTS: Project[] = [
+  {
+    name: 'Tháp 990',
+    href: '/thap-990/',
+    emoji: '🏢',
+    color: 'linear-gradient(160deg,#ffb27a,#ff7a59 55%,#4a1942)',
+    description: 'Game học từ vựng TOEIC: leo tòa tháp văn phòng 12 tầng',
+  },
+];
