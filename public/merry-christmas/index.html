@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Merry Christmas, Nha Han</title>
+<meta name="description" content="An interactive 3D Christmas tree greeting card made of thousands of glowing gold particles, gifts and red baubles on black, with a shining star on top. Drag to spin it, or make it explode, turn into a heart, or form the tree again with buttons, keys or hand gestures on camera, and switch on falling snow. Also: particle Christmas tree, Merry Christmas card, Noel.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,800&display=swap">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E%F0%9F%8E%84%3C/text%3E%3C/svg%3E">
+<style>.back{position:fixed;top:10px;left:10px;z-index:2;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;color:#ffd257;text-decoration:none;font-size:20px;background:#0008;border:1px solid #4a4030;opacity:.75}.back:hover,.back:focus-visible{opacity:1;outline:none;border-color:#ffd257}@media(max-width:480px){h1{padding:0 34px}}</style>
+</head>
+<body>
+<a class="back" href="/ideas/" aria-label="Back to Ideas" title="Back to Ideas">←</a>
+<canvas id="scene" aria-label="3D Christmas tree made of golden lights. Drag to rotate."></canvas>
+<h1>Merry Christmas, Nha Han</h1>
+<div id="cam" hidden><video id="video" playsinline muted></video><span id="seen">Show your hand</span></div>
+<footer>
+  <p id="msg" role="status"></p>
+  <nav aria-label="Shapes">
+    <button id="b-boom" data-mode="boom" aria-pressed="false"><i aria-hidden="true">✋</i><b>Open:</b> Explode</button>
+    <button id="b-heart" data-mode="heart" aria-pressed="false"><i aria-hidden="true">🫶</i><b>Heart:</b> Love</button>
+    <button id="b-tree" data-mode="tree" aria-pressed="true"><i aria-hidden="true">✊</i><b>Fist:</b> Tree</button>
+  </nav>
+  <div>
+    <button id="b-snow" aria-pressed="false"><i aria-hidden="true">❄️</i>Let it snow</button>
+    <button id="hand">Use hand gestures</button>
+  </div>
+</footer>
+<script src="vendor/three.min.js"></script>
+<script src="tree.js"></script>
+<script src="hands.js"></script>
+</body>
+</html>

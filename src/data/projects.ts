@@ -24,4 +24,11 @@ export const PROJECTS: Project[] = [
     color: 'linear-gradient(160deg,#ffb27a,#ff7a59 55%,#4a1942)',
     description: 'Game học từ vựng TOEIC: leo tòa tháp văn phòng 12 tầng',
   },
+  {
+    name: 'Merry Christmas, Nha Han',
+    href: '/merry-christmas/',
+    emoji: '🎄',
+    color: 'radial-gradient(circle at 50% 35%,#5a3a00,#120800 75%)',
+    description: 'Thiệp Giáng sinh 3D: cây thông bằng hạt sáng, điều khiển bằng cử chỉ tay',
+  },
 ];
