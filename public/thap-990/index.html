@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Tháp 990</title>
-<meta name="description" content="Game học từ vựng TOEIC Listening và Reading cho người Việt. Người chơi leo tòa tháp văn phòng 12 tầng, mỗi tầng một chủ đề với 36 từ, học theo lặp lại ngắt quãng, phỏng vấn để lên tầng, luyện nghe Part 2, ngữ pháp Part 5 và ghép paraphrase. Có sổ từ và kế hoạch học. Hình tòa nhà cắt lớp trên nền trời cam san hô. Tên khác: TOEIC vocabulary game, flashcard, spaced repetition.">
+<meta name="description" content="Game học từ vựng TOEIC Listening và Reading cho người Việt. Người chơi leo tòa tháp văn phòng 21 tầng với 648 từ có tranh, câu ví dụ kèm bản dịch, từ đồng nghĩa và trái nghĩa; học theo lặp lại ngắt quãng, phỏng vấn để lên tầng, làm bài kiểm tra sau mỗi 3 tầng, luyện nghe Part 2, ngữ pháp Part 5 và ghép paraphrase. Có bảng xếp hạng, sổ từ và kế hoạch học. Hình tòa nhà cắt lớp trên nền trời cam san hô. Tên khác: TOEIC vocabulary game, flashcard, spaced repetition.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E%F0%9F%8F%A2%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700&family=Paytone+One&display=swap">
 <style>
@@ -87,10 +87,34 @@ input,select,textarea{font-size:16px;padding:10px 12px;border:2px solid var(--li
 .pairs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
 .pairs .opt{min-height:56px}.pairs .sel{background:var(--sun);color:#35102f}.pairs .done{opacity:.3}
 .time{height:10px;background:var(--line);border-radius:5px;overflow:hidden}.time b{display:block;height:100%;background:var(--bar)}
+.pic{position:relative;display:block;width:64px;height:64px;border-radius:14px;flex:none;background:var(--panel)}.pic img{position:absolute;width:62%;left:10%;top:14%}.pic img+img{width:38%;left:56%;top:54%}
+.pic.big{width:clamp(120px,30vw,190px);height:clamp(120px,30vw,190px);border-radius:22px}
+.card{display:flex;flex-wrap:wrap;gap:12px 22px;align-items:center}.card>div{flex:1 1 220px;display:grid;gap:6px}
+.rel{margin:0;display:flex;flex-wrap:wrap;gap:4px 22px}.rel div{display:flex;gap:8px;flex-wrap:wrap}.rel dt{color:var(--soft)}.rel dd{margin:0;font-weight:700}
+.exs{display:grid;gap:10px}.exm{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;align-items:start;margin-top:8px}
+.fb .pic{margin-bottom:4px}
+.spk{position:relative}.spk.hit{animation:hit .35s}.spk.on{background:var(--sun);color:#35102f}.spk.on svg path{fill:#4a1942}.spk.on svg path+path{fill:none;stroke:#4a1942;animation:wave .6s infinite alternate}
+.spk.on::after{content:"";position:absolute;inset:0;border-radius:inherit;border:3px solid var(--bar);animation:ring .9s infinite;pointer-events:none}
+@keyframes hit{0%{transform:scale(.86);filter:brightness(1.6)}60%{transform:scale(1.07)}100%{transform:none}}
+@keyframes wave{from{opacity:.25}to{opacity:1}}
+@keyframes ring{from{opacity:.9;transform:none}to{opacity:0;transform:scale(1.16,1.3)}}
+.ck{display:flex;gap:10px;align-items:center;width:100%;padding:6px 14px;border-radius:0;background:var(--bar);color:#35102f;font-weight:700;font-size:14px;text-align:left;border:solid #4a1942;border-width:0 6px}.ck span{margin-left:auto;font-weight:600;text-align:right}
+.ck.shut{background:#6b4163;color:#f3dceb}.ck.win{background:var(--sun)}.ck:focus-visible{outline-offset:-4px}
+.slim{padding:16px;display:grid;gap:10px}.slim .btn{justify-self:start}.slim input{flex:1 1 160px}
+.opt.sel{background:var(--sun);color:#35102f}
+.para{font-size:18px;line-height:2.25}.hole{display:inline-block;min-width:74px;min-height:34px;padding:1px 10px;margin:0 2px;border-radius:8px;background:var(--panel);border:2px dashed var(--soft);font-weight:700;line-height:1.5}.hole.sel{background:var(--sun);color:#35102f;border:2px solid #d79f0a}
+.bank{display:flex;flex-wrap:wrap;gap:8px}
+.rev{display:grid;gap:10px;border-top:2px solid var(--line);padding-top:14px}
+.prize{position:relative;overflow:hidden;background:#3a1238;color:#fffaf3;border-radius:14px;padding:34px 22px;text-align:center;display:grid;gap:14px;justify-items:center}
+.prize>*{position:relative}.prize canvas{position:absolute;inset:0;width:100%;height:100%}.prize h1{font-size:clamp(23px,3.9vw,33px);line-height:1.3;color:var(--sun)}.prize .hero{background:#ff7a59;border-radius:50%;width:132px;height:132px;overflow:hidden;display:grid;place-items:end center}.prize .hero svg{height:112px;display:block}.prize h1,.prize p{text-shadow:0 0 6px #3a1238,0 0 6px #3a1238,0 0 3px #3a1238}
 /* trang */
+.seg{display:flex;gap:4px;background:var(--panel);border-radius:12px;padding:4px;margin-left:auto}.seg button{padding:6px 14px;font-weight:700}.seg [aria-pressed=true]{background:var(--sun);color:#35102f}
+.rank{list-style:none;margin:0;padding:0;display:grid;gap:8px}.rank li{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:14px;align-items:center;padding:12px 16px;border-radius:12px;background:var(--panel)}.rank li>div{display:grid;gap:2px;overflow-wrap:anywhere}.rank li i{height:8px;border-radius:4px;background:var(--line);overflow:hidden}.rank li i b{display:block;height:100%;background:var(--bar)}
+.rank .t0{background:var(--sun);color:#35102f}.rank .t0 .soft{color:#5b3a12}.rank .mine{outline:3px solid var(--bar)}
+summary{cursor:pointer;padding:8px 0;font-weight:600}
 .page{max-width:1080px;margin:auto;padding:30px max(16px,3vw) 60px;display:grid;gap:26px}
 .tools{display:flex;flex-wrap:wrap;gap:10px}.tools input{flex:1 1 220px}
-.w{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:4px 14px;padding:13px 0;border-top:1px solid var(--line)}
+.w{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:4px 14px;padding:13px 0;border-top:1px solid var(--line)}
 .w b{font-size:18px}.dots{display:flex;gap:3px;padding-top:8px}.dots i{width:9px;height:18px;border-radius:3px;background:var(--line)}.dots i.on{background:var(--bar)}
 .gantt{display:grid;gap:7px}.gantt div{display:grid;grid-template-columns:minmax(0,170px) minmax(0,1fr) 96px;gap:12px;align-items:center;font-size:15px}
 .gantt span:nth-child(2){height:24px;background:var(--panel);border-radius:6px;overflow:hidden;position:relative}.gantt b{position:absolute;inset-block:0;background:var(--bar);border-radius:6px}.gantt .ok b{background:var(--sun)}
@@ -102,14 +126,16 @@ label{font-weight:600;display:grid;gap:5px}
 :root[data-theme=dark] .band{color:#fdeee6}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]) .band{color:#fdeee6}}
 #toast{pointer-events:none;position:fixed;left:50%;top:70px;transform:translateX(-50%);background:#35102f;color:#fff;border-radius:10px;padding:11px 18px;max-width:92vw;z-index:9}
-@media(max-width:600px){.gantt div{grid-template-columns:minmax(0,120px) minmax(0,1fr) 52px;font-size:14px;gap:8px}.w{grid-template-columns:44px minmax(0,1fr)}.w .dots{grid-column:2}}
-@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media(max-width:600px){.gantt div{grid-template-columns:minmax(0,120px) minmax(0,1fr) 52px;font-size:14px;gap:8px}.w{grid-template-columns:64px minmax(0,1fr)}.w .dots{grid-column:2}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+/* Bảng xếp hạng chung cần tài khoản claude.ai, ngoài đó không chạy nên ẩn đi */
+nav a[href="#xep-hang"]{display:none}
 .back{color:#fff;text-decoration:none;font-size:22px;line-height:1;padding:8px 10px;border-radius:9px}.back:hover{background:rgb(255 255 255/.12)}
 </style>
 </head>
 <body>
 <header><a class="back" href="/ideas/" aria-label="Quay về Ideas" title="Quay về Ideas">←</a><span class="brand">Tháp 990</span>
-<nav aria-label="Trang"><a href="#thap">Tòa tháp</a><a href="#so-tu">Sổ từ</a><a href="#ke-hoach">Kế hoạch</a></nav>
+<nav aria-label="Trang"><a href="#thap">Tòa tháp</a><a href="#so-tu">Sổ từ</a><a href="#xep-hang">Xếp hạng</a><a href="#ke-hoach">Kế hoạch</a></nav>
 </header>
 <main id="app"></main>
 <div id="toast" role="status" hidden></div>

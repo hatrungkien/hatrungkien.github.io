@@ -22,7 +22,7 @@ export const PROJECTS: Project[] = [
     href: '/thap-990/',
     emoji: '🏢',
     color: 'linear-gradient(160deg,#ffb27a,#ff7a59 55%,#4a1942)',
-    description: 'Game học từ vựng TOEIC: leo tòa tháp văn phòng 12 tầng',
+    description: 'Game học từ vựng TOEIC: leo tòa tháp văn phòng 21 tầng',
   },
   {
     name: 'Merry Christmas, Nha Han',
