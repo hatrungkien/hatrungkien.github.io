@@ -1,0 +1,1095 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tiệm Bánh Mây · Bánh kem, croissant, bánh Âu ở Mũi Né</title>
+<meta name="description" content="Tiệm bánh vintage ở Mũi Né, Lâm Đồng. 54 loại bánh làm tay mỗi sáng: bánh kem sinh nhật, croissant, tart trứng, bánh mì chà bông. Giao trong ngày quanh Mũi Né và Phan Thiết, miễn phí từ 300.000 ₫.">
+<meta name="theme-color" content="#ece7dd" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1e1e1b" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Tiệm Bánh Mây">
+<meta property="og:title" content="Tiệm Bánh Mây · Bánh mềm như mây, ngọt vừa đủ">
+<meta property="og:description" content="Bánh kem, croissant, tart trứng làm tay mỗi sáng ở Mũi Né. Đặt online, giao trong ngày.">
+<meta property="og:image" content="images/kem-dau.jpg">
+<meta property="og:locale" content="vi_VN">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='19' fill='%23ece7dd' stroke='%237f5233' stroke-width='2'/%3E%3Ccircle cx='15' cy='22' r='5' fill='%237f5233'/%3E%3Ccircle cx='21' cy='18.5' r='6.5' fill='%237f5233'/%3E%3Ccircle cx='26' cy='23' r='4' fill='%237f5233'/%3E%3Crect x='10' y='22.5' width='20' height='4.5' rx='2.25' fill='%237f5233'/%3E%3C/svg%3E">
+<script type="application/ld+json">
+{ "@context": "https://schema.org", "@type": "Bakery", "name": "Tiệm Bánh Mây",
+  "description": "Tiệm bánh vintage ở Mũi Né: bánh kem, bánh Âu, bánh mì làm tay mỗi sáng.",
+  "image": "images/kem-dau.jpg", "telephone": "+84900000000", "priceRange": "10.000 ₫ – 620.000 ₫", "servesCuisine": ["Bánh ngọt", "Bánh Âu", "Bánh Việt"],
+  "address": { "@type": "PostalAddress", "streetAddress": "Đường Nguyễn Đình Chiểu", "addressLocality": "Phường Mũi Né", "addressRegion": "Lâm Đồng", "addressCountry": "VN" },
+  "openingHoursSpecification": [{ "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"], "opens": "06:00", "closes": "20:00" }],
+  "acceptsReservations": false }
+</script>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600;1,700&family=Lora:wght@400;500;600&family=Patrick+Hand&display=swap">
+<style>
+/* Layout: tiệm bánh cổ điển — tường xám xanh, tủ gỗ sơn kem, bảng phấn đen, sàn gỗ ấm, đèn thả.
+   Hero là tấm bảng phấn ghi món trong ngày; mục Bán chạy nằm trên dải màu tường; thẻ bánh như nhãn giấy cũ. */
+:root {
+  --bg: #ece7dd;          /* tủ gỗ sơn kem */
+  --surface: #f7f3eb;     /* giấy nhãn */
+  --ink: #272724;         /* bảng phấn */
+  --muted: #66635b;
+  --line: #d3cab9;
+  --wall: #8b918b;        /* tường xám xanh */
+  --wall-ink: #1e1f1c;
+  --board: #2b2c29;       /* bảng phấn */
+  --chalk: #efeadf;       /* phấn trắng */
+  --accent: #7f5233;      /* sàn gỗ */
+  --accent-soft: #e6d8c6;
+  --on-accent: #fbf7ef;
+  --brass: #a6814a;       /* đồng thau */
+  --sage: #5e6b55;
+  --shadow: 0 12px 28px -16px rgba(40, 30, 20, .45);
+  --f-display: "Playfair Display", Georgia, "Times New Roman", serif;
+  --f-body: "Lora", Georgia, "Times New Roman", serif;
+  --f-chalk: "Patrick Hand", "Comic Sans MS", "Segoe Print", cursive;
+  --r: 6px;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #1e1e1b; --surface: #292925; --ink: #ece6da; --muted: #aaa497; --line: #3d3c35;
+    --wall: #3f4440; --wall-ink: #ece6da; --board: #151614; --chalk: #ece6da;
+    --accent: #c8935f; --accent-soft: #3a2c20; --on-accent: #1e1e1b; --brass: #c9a46a; --sage: #a3b28f;
+    --shadow: 0 12px 28px -16px rgba(0, 0, 0, .7);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #1e1e1b; --surface: #292925; --ink: #ece6da; --muted: #aaa497; --line: #3d3c35;
+  --wall: #3f4440; --wall-ink: #ece6da; --board: #151614; --chalk: #ece6da;
+  --accent: #c8935f; --accent-soft: #3a2c20; --on-accent: #1e1e1b; --brass: #c9a46a; --sage: #a3b28f;
+  --shadow: 0 12px 28px -16px rgba(0, 0, 0, .7);
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+img { max-width: 100%; }
+html { scroll-padding-top: calc(env(safe-area-inset-top, 0px) + var(--hdr, 64px) + 8px); }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--f-body); font-size: 16px; line-height: 1.6; }
+.wrap { max-width: 1120px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+h1, h2, h3 { font-family: var(--f-display); line-height: 1.1; text-wrap: balance; margin: 0; }
+button { font: inherit; cursor: pointer; }
+:focus-visible { outline: 3px solid var(--brass); outline-offset: 2px; border-radius: 4px; }
+.price { font-variant-numeric: tabular-nums lining-nums; }
+
+/* Header */
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--bg); }
+header.top { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 9; background: color-mix(in srgb, var(--bg) 92%, transparent); backdrop-filter: blur(8px); border-bottom: 3px double var(--line); }
+header.top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: 12px; }
+.logo { display: flex; align-items: center; gap: 10px; font-family: var(--f-display); font-weight: 800; font-size: 1.4rem; letter-spacing: .01em; color: var(--ink); text-decoration: none; }
+.logo svg { width: 34px; height: 34px; }
+nav.links { display: flex; gap: 24px; }
+nav.links a { position: relative; display: inline-block; padding: 6px 2px; color: var(--muted); text-decoration: none; font-weight: 500; font-size: .82rem; letter-spacing: .14em; text-transform: uppercase; transition: color .2s, transform .2s; }
+nav.links a::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; border-radius: 2px; background: var(--brass); transform: scaleX(0); transition: transform .25s ease; }
+nav.links a::before { content: "✦"; position: absolute; left: 50%; top: -10px; font-size: .6rem; color: var(--brass); opacity: 0; transform: translate(-50%, 4px); transition: opacity .2s, transform .25s; }
+nav.links a:hover, nav.links a:focus-visible { color: var(--accent); transform: translateY(-2px); }
+nav.links a:hover::after, nav.links a:focus-visible::after { transform: scaleX(1); }
+nav.links a:hover::before, nav.links a:focus-visible::before { opacity: 1; transform: translate(-50%, 0); }
+@media (prefers-reduced-motion: reduce) { nav.links a, nav.links a::after, nav.links a::before { transition: none; } }
+.cart-btn { display: inline-flex; align-items: center; gap: 8px; background: var(--board); color: var(--chalk); border: 0; border-radius: 4px; padding: 9px 14px; font-weight: 500; letter-spacing: .02em; }
+.cart-btn .count { background: var(--brass); color: var(--board); border-radius: 999px; min-width: 22px; padding: 0 6px; font-size: .8rem; font-weight: 600; line-height: 22px; text-align: center; font-family: var(--f-body); }
+.logo, .cart-btn { white-space: nowrap; }
+
+/* Nút giỏ hàng: nhích lên, đổi màu gỗ, số nảy; hai chú mèo cao bằng nút nhảy múa hai bên */
+html, body { overflow-x: clip; }
+.cart-wrap { position: relative; display: inline-flex; align-items: center; flex: none; }
+.cart-btn { position: relative; z-index: 1; height: 40px; transition: background-color .2s ease, color .2s ease, transform .2s ease, box-shadow .2s ease; }
+.cart-btn .count { transition: transform .25s cubic-bezier(.3, 1.8, .5, 1); }
+.cart-btn:hover, .cart-btn:focus-visible { background: var(--accent); color: var(--on-accent); box-shadow: 0 10px 18px -10px rgba(40, 28, 16, .7); }
+.cart-btn:hover .count, .cart-btn:focus-visible .count { transform: scale(1.18); }
+.dance-cat { position: absolute; top: 50%; width: 38px; height: 40px; margin-top: -20px; opacity: 0; pointer-events: none; transform: scale(.3); transition: opacity .2s ease, transform .3s cubic-bezier(.3, 1.6, .5, 1); }
+.dance-cat.left { right: calc(100% + 4px); transform-origin: 100% 100%; }
+.dance-cat.right { left: calc(100% + 4px); transform-origin: 0 100%; }
+/* Máy có chuột: khi sát mép màn hình thì chừa chỗ bên phải nút cho mèo, để mèo không bị cắt hay che số */
+@media (hover: hover) { .cart-wrap { margin-right: max(0px, 46px - (100vw - min(1120px, 100vw)) / 2 - 16px); } }
+.cart-wrap:has(.cart-btn:hover) .dance-cat, .cart-wrap:has(.cart-btn:focus-visible) .dance-cat { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .cart-btn:hover { transform: translateY(-2px); }
+  .cart-wrap:has(.cart-btn:hover) .dance-cat.left { animation: dance-l .5s ease-in-out infinite alternate; }
+  .cart-wrap:has(.cart-btn:hover) .dance-cat.right { animation: dance-r .5s ease-in-out infinite alternate; }
+  @keyframes dance-l { from { transform: translateY(0) rotate(-12deg); } to { transform: translateY(-6px) rotate(10deg); } }
+  @keyframes dance-r { from { transform: translateY(-6px) rotate(-10deg); } to { transform: translateY(0) rotate(12deg); } }
+}
+@media (hover: none) { .dance-cat { display: none; } }
+@media (max-width: 720px) { nav.links { display: none; } }
+@media (max-width: 400px) { .logo { font-size: 1.2rem; } .logo svg { width: 28px; height: 28px; } .cart-btn { padding: 8px 12px; } }
+
+/* Hero */
+.hero { padding-block: 48px 48px; }
+.hero .wrap { display: grid; grid-template-columns: 1.05fr 1fr; gap: 48px; align-items: center; }
+.hero .eyebrow { display: inline-flex; gap: 10px; align-items: center; font-size: .78rem; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; color: var(--accent); }
+.hero .eyebrow::before, .hero .eyebrow::after { content: ""; width: 28px; height: 1px; background: currentColor; }
+.hero h1 { font-size: clamp(2.5rem, 6vw, 4.5rem); font-weight: 800; letter-spacing: -.01em; margin-top: 16px; line-height: 1.04; }
+.hero h1 em { font-style: italic; font-weight: 700; color: var(--accent); }
+.hero p.lead { color: var(--muted); font-size: 1.08rem; max-width: 46ch; margin: 18px 0 26px; }
+.hero .ctas { display: flex; flex-wrap: wrap; gap: 12px; }
+.btn { border: 0; border-radius: 4px; padding: 13px 22px; font-weight: 600; text-decoration: none; display: inline-flex; align-items: center; gap: 8px; letter-spacing: .02em; }
+.btn.primary { background: var(--board); color: var(--chalk); box-shadow: inset 0 0 0 1px var(--board), inset 0 0 0 3px var(--chalk), inset 0 0 0 4px var(--board); }
+.btn.ghost { background: transparent; color: var(--ink); border: 1.5px solid var(--ink); }
+.btn.primary:hover { background: var(--accent); box-shadow: inset 0 0 0 1px var(--accent), inset 0 0 0 3px var(--on-accent), inset 0 0 0 4px var(--accent); color: var(--on-accent); }
+.btn.ghost:hover { background: var(--accent-soft); }
+.facts { display: flex; flex-wrap: wrap; gap: 0; margin-top: 36px; border-block: 1px solid var(--line); }
+.facts div { display: grid; padding: 12px 24px 12px 0; margin-right: 24px; border-right: 1px solid var(--line); }
+.facts div:last-child { border-right: 0; margin-right: 0; }
+.facts b { font-family: var(--f-display); font-size: 1.6rem; font-weight: 700; font-variant-numeric: lining-nums; }
+.facts span { color: var(--muted); font-size: .85rem; }
+
+/* Bảng phấn trong hero, treo dưới đèn thả */
+.vitrine { position: relative; display: grid; justify-items: center; max-width: 100%; }
+.vitrine .lamp { width: 120px; height: auto; display: block; margin-bottom: -6px; }
+.board { position: relative; width: 100%; background: var(--board); color: var(--chalk); border: 12px solid var(--accent); border-radius: 4px; box-shadow: var(--shadow), inset 0 0 60px rgba(0,0,0,.45);
+  padding: 26px 26px 22px; font-family: var(--f-chalk); font-size: 1.2rem; line-height: 1.4;
+  background-image: radial-gradient(ellipse at 30% 20%, rgba(255,255,255,.06), transparent 55%), radial-gradient(ellipse at 80% 85%, rgba(255,255,255,.04), transparent 50%); }
+.board h2 { font-family: var(--f-chalk); font-weight: 400; font-size: 2rem; text-align: center; letter-spacing: .02em; margin-bottom: 4px; }
+.board .sub { text-align: center; font-size: 1rem; opacity: .75; margin: 0 0 14px; }
+.board ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.board li { display: flex; align-items: center; gap: 8px; min-height: 32px; }
+.board li .nm { min-width: 0; }
+.board li .dots { flex: 1; align-self: flex-end; margin-bottom: 9px; border-bottom: 2px dotted color-mix(in srgb, var(--chalk) 45%, transparent); min-width: 12px; }
+.board li .price { white-space: nowrap; }
+/* Nút thêm phụ kiện kiểu phấn trên bảng */
+.bctl { flex: none; display: inline-flex; align-items: center; justify-content: flex-end; width: 84px; }
+.bctl button { width: 28px; height: 28px; border-radius: 50%; border: 1.5px solid color-mix(in srgb, var(--chalk) 70%, transparent); background: transparent; color: var(--chalk); font-family: var(--f-body); font-size: 1.05rem; line-height: 1; padding: 0; display: grid; place-items: center; }
+.bctl button:hover { background: color-mix(in srgb, var(--chalk) 18%, transparent); }
+.bctl .q { min-width: 26px; text-align: center; font-family: var(--f-chalk); font-size: 1.15rem; }
+.board li.on .nm, .board li.on .price { color: var(--brass); }
+@media (max-width: 400px) { .bctl { width: 76px; } .bctl button { width: 26px; height: 26px; } }
+.board .note { margin: 14px 0 0; text-align: center; font-size: 1rem; opacity: .75; }
+@media (max-width: 820px) { .hero .wrap { grid-template-columns: 1fr; gap: 32px; } .hero { padding-block: 32px; } }
+@media (max-width: 400px) { .board { padding: 20px 16px 18px; font-size: 1.08rem; border-width: 9px; } }
+@media (prefers-reduced-motion: no-preference) {
+  .lamp .glow { animation: glow 4s ease-in-out infinite; }
+  @keyframes glow { 0%,100% { opacity: .55; } 50% { opacity: .8; } }
+}
+
+/* Menu */
+section.menu { padding-block: 48px 64px; }
+.section-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 16px; margin-bottom: 24px; }
+.section-head h2 { font-size: clamp(1.9rem, 4vw, 2.7rem); font-weight: 800; letter-spacing: -.01em; }
+.section-head h2::after { content: ""; display: block; width: 56px; height: 3px; margin-top: 10px; border-block: 1px solid currentColor; opacity: .5; }
+.section-head p { color: var(--muted); margin: 6px 0 0; max-width: 52ch; font-style: italic; }
+.filters { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 2px; scrollbar-width: thin; }
+/* Thanh lọc loại bánh ghim ngay dưới header khi cuộn trong Thực đơn hôm nay */
+.filter-bar { position: sticky; top: calc(env(safe-area-inset-top, 0px) + var(--hdr, 64px)); z-index: 5; background: var(--bg); padding-block: 10px; margin-bottom: 18px; border-bottom: 1px solid transparent; transition: border-color .2s, box-shadow .2s; }
+.filter-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; }
+.filter-bar .filters { flex: 1 1 auto; min-width: 0; }
+.sort { display: inline-flex; align-items: center; gap: 8px; font-size: .82rem; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); white-space: nowrap; }
+.sort select { font: inherit; font-size: .9rem; letter-spacing: 0; text-transform: none; color: var(--ink); background: var(--surface); border: 1px solid var(--ink); border-radius: 4px; height: 36px; padding: 0 10px; }
+.filter-bar.stuck { border-bottom-color: var(--line); box-shadow: 0 10px 14px -14px rgba(40, 28, 16, .5); }
+.chip { scroll-margin-inline: 16px; }
+.chip { white-space: nowrap; border: 1px solid var(--ink); background: transparent; color: var(--ink); border-radius: 4px; padding: 7px 14px; font-weight: 500; font-size: .9rem; }
+.chip[aria-pressed="true"] { background: var(--board); color: var(--chalk); border-color: var(--board); }
+
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 20px; }
+section.menu.best { padding-block: 44px 48px; background: var(--wall); color: var(--wall-ink); }
+section.menu.best .section-head p { color: var(--wall-ink); opacity: .85; }
+.best-grid { grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); }
+.card { background: var(--surface); color: var(--ink); border: 1px solid var(--line); border-radius: var(--r); display: flex; flex-direction: column; overflow: hidden; box-shadow: 0 1px 0 var(--line); }
+.best .card { border-color: transparent; box-shadow: var(--shadow); }
+/* Mọi khung ảnh cùng tỉ lệ 3:4 (như ảnh Croissant); ảnh đặt tuyệt đối nên không thể kéo khung cao thêm */
+.card .art { aspect-ratio: 3 / 4; width: 100%; display: grid; place-items: center; position: relative; overflow: hidden; border-bottom: 1px solid var(--line); }
+.card .art svg { width: 64%; height: auto; }
+.card .art img { position: absolute; inset: 0; filter: sepia(.14) saturate(.9) contrast(1.03); }
+.card .badge { z-index: 1; position: absolute; top: 12px; left: 12px; font-family: var(--f-chalk); font-size: 1rem; line-height: 1.2; padding: 3px 10px; border-radius: 3px; background: var(--board); color: var(--chalk); }
+.card .badge.rank { background: var(--board); color: var(--chalk); }
+.card .body { padding: 16px 18px 18px; display: flex; flex-direction: column; gap: 8px; flex: 1; min-width: 0; }
+.card h3 { font-size: 1.22rem; font-weight: 700; }
+.card .desc { color: var(--muted); font-size: .92rem; margin: 0; flex: 1; }
+.card .meta { font-size: .86rem; color: var(--ink); }
+.card .meta b, .size-label { font-weight: 600; color: var(--sage); font-size: .86rem; }
+.size-label { display: block; margin-bottom: -2px; }
+.sizes { display: flex; flex-wrap: wrap; gap: 6px; }
+.size { border: 1px solid var(--line); background: transparent; color: var(--ink); border-radius: 3px; padding: 3px 10px; font-size: .82rem; }
+.size[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
+.card .row { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 4px; padding-top: 10px; border-top: 1px dashed var(--line); }
+.card .price { font-family: var(--f-display); font-weight: 700; font-size: 1.25rem; }
+.add { background: var(--board); color: var(--chalk); border: 0; border-radius: 4px; padding: 8px 18px; font-weight: 600; height: 38px; }
+.add:hover { background: var(--accent); color: var(--on-accent); }
+
+/* Ô bánh nổi lên khi trỏ chuột */
+.card { transition: transform .22s ease, box-shadow .22s ease; }
+.card:hover, .card:focus-within { box-shadow: 0 22px 36px -18px rgba(40, 28, 16, .55), 0 2px 6px rgba(40, 28, 16, .12); }
+@media (prefers-reduced-motion: no-preference) { .card:hover { transform: translateY(-6px); } }
+
+/* Chú mèo mắt to chỉ vào nút Thêm: giữ sẵn chỗ (không đẩy bố cục), chỉ hiện khi trỏ vào ô bánh */
+.card .row { flex-wrap: wrap; }
+.card .price { white-space: nowrap; }
+.cta { display: inline-flex; align-items: center; gap: 2px; margin-left: auto; }
+.cat { width: 40px; height: 38px; flex: none; opacity: 0; transform: translateY(8px) scale(.5); transform-origin: 80% 100%; transition: opacity .2s ease, transform .3s cubic-bezier(.3, 1.6, .5, 1); pointer-events: none; }
+.card:hover .cat, .card:focus-within .cat { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .card:hover .cat .arm { animation: point .7s ease-in-out .25s infinite alternate; transform-origin: 30px 33px; }
+  .card:hover .cat .eyes { animation: blink 3.2s 1s infinite; transform-origin: 20px 24px; }
+  @keyframes point { from { transform: rotate(-6deg) translateX(-1px); } to { transform: rotate(4deg) translateX(2px); } }
+  @keyframes blink { 0%, 92%, 100% { transform: scaleY(1); } 95% { transform: scaleY(.15); } }
+}
+@media (prefers-reduced-motion: reduce) { .cat { transform: none; } }
+@media (hover: none) { .cat { display: none; } }
+.stepper { display: inline-flex; align-items: center; background: var(--board); color: var(--chalk); border-radius: 4px; padding: 2px; }
+.stepper button { background: transparent; border: 0; color: inherit; width: 34px; height: 34px; border-radius: 3px; font-size: 1.15rem; font-weight: 600; line-height: 1; }
+.stepper button:hover { background: color-mix(in srgb, var(--chalk) 16%, transparent); }
+.stepper span { min-width: 24px; text-align: center; font-weight: 700; font-variant-numeric: tabular-nums lining-nums; }
+
+/* Story + info */
+section.story { padding-block: 56px; background: var(--surface); border-block: 3px double var(--line); }
+.story .wrap { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+.story .item { display: grid; gap: 8px; align-content: start; }
+.story .time { font-family: var(--f-display); font-style: italic; font-size: 2.2rem; font-weight: 700; color: var(--accent); font-variant-numeric: tabular-nums lining-nums; }
+.story h3 { font-size: 1.2rem; }
+.story p { margin: 0; color: var(--muted); }
+@media (max-width: 760px) { .story .wrap { grid-template-columns: 1fr; } }
+
+/* Đánh giá + ảnh khách */
+section.reviews { padding-block: 56px; }
+.score { display: grid; justify-items: end; gap: 2px; text-align: right; }
+.score b { font-family: var(--f-display); font-size: 2.6rem; line-height: 1; font-variant-numeric: lining-nums; }
+.score span { color: var(--muted); font-size: .85rem; }
+.stars { color: var(--brass); letter-spacing: .12em; font-size: 1rem; }
+.gallery { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-bottom: 24px; }
+.gallery figure { margin: 0; position: relative; aspect-ratio: 3 / 4; overflow: hidden; border-radius: var(--r); background: var(--accent-soft); }
+.gallery img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: sepia(.14) saturate(.9); }
+.gallery figcaption { position: absolute; left: 8px; bottom: 8px; right: 8px; font-family: var(--f-chalk); font-size: .95rem; line-height: 1.25; background: var(--board); color: var(--chalk); padding: 3px 8px; border-radius: 3px; width: fit-content; max-width: calc(100% - 16px); }
+.review-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; }
+.review { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 18px 20px; display: grid; gap: 10px; align-content: start; min-width: 0; }
+.review header { display: flex; align-items: center; gap: 12px; }
+.avatar { width: 42px; height: 42px; flex: none; border-radius: 50%; display: grid; place-items: center; background: var(--board); color: var(--chalk); font-family: var(--f-display); font-weight: 700; }
+.review .who { display: grid; line-height: 1.3; min-width: 0; }
+.review .who b { font-weight: 600; }
+.review .who span { color: var(--muted); font-size: .8rem; }
+.review p { margin: 0; font-style: italic; }
+.review .ordered { font-size: .8rem; color: var(--sage); }
+@media (max-width: 720px) { .gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); } .score { justify-items: start; text-align: left; } }
+
+/* Vị trí + bản đồ */
+section.location { padding-block: 56px; background: var(--wall); color: var(--wall-ink); }
+.location .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 32px; align-items: stretch; }
+.location .section-head p { color: var(--wall-ink); opacity: .85; }
+.location dl { display: grid; grid-template-columns: auto 1fr; gap: 8px 18px; margin: 0 0 24px; }
+.location dt { font-weight: 600; font-size: .78rem; letter-spacing: .14em; text-transform: uppercase; padding-top: 3px; }
+.location dd { margin: 0; min-width: 0; }
+.map { position: relative; min-height: 360px; border: 10px solid var(--accent); border-radius: 4px; overflow: hidden; background: var(--surface); box-shadow: var(--shadow); }
+.map iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.map-fallback { position: absolute; inset: 0; display: grid; place-content: center; gap: 6px; text-align: center; padding: 24px; color: var(--muted);
+  background: repeating-linear-gradient(0deg, transparent 0 39px, var(--line) 39px 40px), repeating-linear-gradient(90deg, transparent 0 39px, var(--line) 39px 40px), var(--surface); }
+.map-fallback b { font-family: var(--f-display); font-size: 1.4rem; color: var(--ink); }
+@media (max-width: 820px) { .location .wrap { grid-template-columns: 1fr; } .map { min-height: 300px; } }
+@media (max-width: 400px) { .location dl { grid-template-columns: 1fr; gap: 2px; } .location dd { margin-bottom: 8px; } }
+
+footer .cook-link { color: var(--accent); font-family: var(--f-display); font-weight: 700; font-size: 1.05rem; text-decoration: none; }
+footer .cook-link:hover { text-decoration: underline; }
+footer { padding-block: 40px 96px; color: var(--muted); font-size: .9rem; }
+footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 24px; }
+footer b { color: var(--ink); font-family: var(--f-display); }
+footer .sel { user-select: all; color: var(--ink); }
+footer .credits { display: block; margin-top: 28px; padding-top: 20px; border-top: 1px solid var(--line); font-size: .8rem; }
+footer .credits ul { margin: 8px 0 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 2px 20px; }
+footer .credits a { color: var(--accent); }
+.card .art img, .line .thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.line .thumb { overflow: hidden; }
+
+/* Drawer */
+.scrim { position: fixed; inset: 0; background: rgba(20, 18, 14, .5); z-index: 20; }
+aside.drawer { position: fixed; top: 0; right: 0; bottom: 0; width: min(440px, 100%); background: var(--bg); z-index: 21; display: flex; flex-direction: column; box-shadow: var(--shadow);
+  padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); padding-right: env(safe-area-inset-right, 0px); }
+aside.drawer { overflow-y: auto; overscroll-behavior: contain; }
+.drawer .dh { display: flex; justify-content: space-between; align-items: center; padding: 18px 20px; border-bottom: 3px double var(--line); position: sticky; top: 0; z-index: 1; background: var(--bg); }
+.drawer .dh h2 { font-size: 1.5rem; }
+.x { background: transparent; border: 0; color: var(--ink); font-size: 1.6rem; line-height: 1; padding: 4px 8px; }
+.drawer .db { flex: none; padding: 16px 20px; display: grid; gap: 14px; align-content: start; }
+.line { display: grid; grid-template-columns: 56px 1fr auto; gap: 12px; align-items: center; }
+.line .thumb { width: 56px; height: 56px; border-radius: 4px; display: grid; place-items: center; }
+.line .thumb svg { width: 78%; }
+.line .name { font-weight: 600; line-height: 1.3; }
+.line .sub { color: var(--muted); font-size: .82rem; }
+.qty { display: inline-flex; align-items: center; border: 1px solid var(--ink); border-radius: 4px; }
+.qty button { background: transparent; border: 0; color: var(--ink); width: 30px; height: 30px; font-size: 1.05rem; }
+.qty span { min-width: 22px; text-align: center; font-variant-numeric: tabular-nums lining-nums; }
+.empty { text-align: center; color: var(--muted); padding: 40px 10px; font-style: italic; }
+.drawer .df { border-top: 1px solid var(--line); padding: 16px 20px 20px; display: grid; gap: 12px; }
+.sum { display: grid; gap: 4px; font-size: .92rem; }
+.sum div { display: flex; justify-content: space-between; }
+.sum .total { font-family: var(--f-display); font-size: 1.3rem; font-weight: 700; margin-top: 4px; }
+form.order { display: grid; gap: 10px; }
+form.order label { display: grid; gap: 4px; font-size: .82rem; font-weight: 600; color: var(--muted); min-width: 0; }
+form.order input, form.order textarea, form.order select { font: inherit; font-size: 16px; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 4px; padding: 0 12px; width: 100%; min-width: 0; max-width: 100%; margin: 0; }
+form.order input, form.order select { height: 44px; line-height: 44px; }
+form.order input[type="date"] { -webkit-appearance: none; appearance: none; display: block; text-align: left; }
+form.order input[type="date"]::-webkit-date-and-time-value { text-align: left; }
+form.order textarea { resize: vertical; min-height: 64px; padding: 10px 12px; line-height: 1.5; }
+.two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+@media (max-width: 340px) { .two { grid-template-columns: minmax(0, 1fr); } }
+.err { color: #a3352a; font-size: .85rem; margin: 0; }
+.ok { background: var(--accent-soft); color: var(--ink); border-radius: 4px; padding: 16px; display: grid; gap: 6px; border: 1px solid var(--line); }
+.ok b { font-family: var(--f-display); font-size: 1.2rem; }
+/* Nút nổi: Facebook, Zalo, lên đầu trang — tròn, một hàng ngang ở góc dưới phải */
+.fab { position: fixed; z-index: 15; display: flex; gap: 10px; align-items: center;
+  right: calc(16px + env(safe-area-inset-right, 0px)); bottom: calc(16px + env(safe-area-inset-bottom, 0px)); }
+.fab-btn { width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; border: 2px solid var(--surface); box-shadow: var(--shadow), 0 2px 6px rgba(0,0,0,.18); text-decoration: none; padding: 0; transition: transform .18s ease, opacity .2s ease, visibility .2s; }
+.fab-btn svg { width: 24px; height: 24px; }
+.fab-btn:hover { transform: translateY(-3px); }
+.fab-btn.fb { background: #1877f2; color: #fff; }
+.fab-btn.zalo { background: #0068ff; color: #fff; }
+.fab-btn.zalo svg { width: 30px; height: 30px; }
+.fab-btn.top { background: var(--board); color: var(--chalk); }
+.fab-btn.top.away { opacity: 0; visibility: hidden; transform: translateY(8px); }
+.toast { position: fixed; left: 50%; bottom: calc(84px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); background: var(--board); color: var(--chalk); padding: 8px 8px 8px 16px; border-radius: 4px; z-index: 30; font-weight: 500; box-shadow: var(--shadow); display: flex; align-items: center; gap: 12px; width: max-content; max-width: calc(100vw - 32px); }
+.toast span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.toast button { flex: none; background: var(--brass); color: var(--board); border: 0; border-radius: 3px; padding: 6px 12px; font-weight: 600; }
+
+/* Dải thông báo đầu trang: trạng thái mở cửa + ưu đãi */
+.promo { background: var(--board); color: var(--chalk); font-size: .85rem; }
+.promo .wrap { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 18px; padding-block: 7px; text-align: center; }
+.promo b { color: var(--brass); letter-spacing: .06em; }
+.open-status { display: inline-flex; align-items: center; gap: 7px; white-space: nowrap; }
+.open-status::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #c0574a; box-shadow: 0 0 0 3px color-mix(in srgb, #c0574a 30%, transparent); }
+.open-status.is-open::before { background: #6fae5b; box-shadow: 0 0 0 3px color-mix(in srgb, #6fae5b 30%, transparent); }
+.location dd .open-status { margin-left: 8px; font-size: .85rem; font-weight: 600; }
+a.tel { color: inherit; text-decoration: underline; text-decoration-color: color-mix(in srgb, currentColor 40%, transparent); text-underline-offset: 3px; }
+
+/* Ô tìm bánh trong thanh lọc */
+.search { flex: 0 1 220px; min-width: 150px; position: relative; }
+.search input { width: 100%; height: 36px; font: inherit; font-size: .92rem; color: var(--ink); background: var(--surface); border: 1px solid var(--ink); border-radius: 4px; padding: 0 10px 0 32px; }
+.search svg { position: absolute; left: 10px; top: 50%; width: 15px; height: 15px; margin-top: -7.5px; color: var(--muted); pointer-events: none; }
+.no-result { grid-column: 1 / -1; text-align: center; color: var(--muted); font-style: italic; padding: 32px 10px; }
+@media (max-width: 720px) {
+  .filter-bar .filters { flex-basis: 100%; }
+  .search { flex: 1 1 0; }
+  .sort .sort-label { display: none; }
+  .sort select { max-width: 150px; }
+}
+
+/* Số trên nút giỏ nảy khi thêm bánh; ô bánh được dẫn tới từ sổ công thức thì sáng lên */
+@media (prefers-reduced-motion: no-preference) {
+  .count.bump { animation: bump .45s cubic-bezier(.3, 1.8, .5, 1); }
+  @keyframes bump { 40% { transform: scale(1.5); } }
+  .card.hl { animation: hl 2.4s ease-out; }
+  @keyframes hl { 0%, 60% { box-shadow: 0 0 0 4px var(--brass), var(--shadow); } }
+}
+.card.hl { outline: 2px solid var(--brass); outline-offset: 2px; }
+#grid .card { scroll-margin-top: calc(env(safe-area-inset-top, 0px) + var(--hdr, 64px) + 76px); }
+@media (max-width: 720px) { #grid .card { scroll-margin-top: calc(env(safe-area-inset-top, 0px) + var(--hdr, 64px) + 124px); } }
+
+/* Thanh giỏ hàng ghim đáy màn hình trên điện thoại */
+.mbar { display: none; }
+@media (max-width: 720px) {
+  .mbar:not([hidden]) { position: fixed; z-index: 14; left: 0; right: 0; bottom: 0; display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%;
+    border: 0; border-top: 3px double var(--line); background: var(--board); color: var(--chalk); font: inherit; text-align: left;
+    padding: 12px max(16px, env(safe-area-inset-right, 0px)) calc(12px + env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px)); }
+  .mbar .m-total { font-family: var(--f-display); font-weight: 700; font-size: 1.1rem; }
+  .mbar .m-go { background: var(--brass); color: var(--board); border-radius: 4px; padding: 8px 14px; font-weight: 600; white-space: nowrap; }
+  body.has-mbar .fab { bottom: calc(80px + env(safe-area-inset-bottom, 0px)); }
+  body.has-mbar footer { padding-bottom: 160px; }
+  body.has-mbar .toast { bottom: calc(144px + env(safe-area-inset-bottom, 0px)); }
+}
+html.lock { overflow: hidden; }
+
+/* Giỏ hàng: thanh miễn phí giao, gợi ý mua kèm, mã giảm giá, gửi đơn qua Zalo */
+.ship-meter { display: grid; gap: 6px; font-size: .82rem; color: var(--muted); }
+.ship-meter .bar { height: 8px; border-radius: 99px; background: var(--accent-soft); overflow: hidden; }
+.ship-meter .bar i { display: block; height: 100%; background: var(--sage); border-radius: inherit; transition: width .3s ease; }
+.ship-meter.done { color: var(--sage); font-weight: 600; }
+.upsell { border: 1px dashed var(--line); border-radius: var(--r); padding: 12px; display: grid; gap: 8px; background: var(--surface); }
+.upsell b { font-family: var(--f-display); }
+.upsell .opts { display: flex; flex-wrap: wrap; gap: 6px; }
+.upsell button { border: 1px solid var(--ink); background: transparent; color: var(--ink); border-radius: 99px; padding: 4px 12px; font-size: .84rem; }
+.upsell button:hover { background: var(--accent-soft); }
+.promo-row { display: flex; gap: 8px; }
+.promo-row input { flex: 1; min-width: 0; height: 40px; font: inherit; font-size: 16px; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 4px; padding: 0 12px; text-transform: uppercase; }
+.promo-row button { flex: none; height: 40px; border: 1px solid var(--ink); background: transparent; color: var(--ink); border-radius: 4px; padding: 0 14px; font-weight: 600; }
+.promo-msg { font-size: .82rem; margin: -4px 0 0; }
+.promo-msg.bad { color: #a3352a; }
+.promo-msg.good { color: var(--sage); }
+.sum .disc { color: var(--sage); }
+.linkish { background: none; border: 0; padding: 0; color: var(--accent); text-decoration: underline; font-size: inherit; }
+.ok textarea { width: 100%; min-height: 120px; font: inherit; font-size: .85rem; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 4px; padding: 8px 10px; resize: vertical; }
+.ok .acts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+.ok .acts .btn { padding: 10px 16px; }
+.btn.zalo { background: #0068ff; color: #fff; }
+header.top .to-ideas{flex:none;display:grid;place-items:center;width:36px;height:36px;border-radius:50%;color:var(--accent);text-decoration:none;font-size:20px;line-height:1;border:1px solid var(--line)}header.top .to-ideas:hover{background:color-mix(in srgb,var(--accent) 12%,transparent)}
+@media(max-width:420px){header.top .to-ideas{width:30px;height:30px;font-size:17px}header.top .logo svg{display:none}}
+</style>
+
+<div class="promo" role="region" aria-label="Thông báo">
+  <div class="wrap">
+    <span class="open-status" data-open-status>Giờ mở cửa 6:00 – 20:00</span>
+    <span>Miễn phí giao đơn từ 300.000 ₫</span>
+    <span>Khách mới nhập <b>BANHMAY10</b> giảm 10%</span>
+  </div>
+</div>
+
+<header class="top">
+  <div class="wrap">
+    <a class="to-ideas" href="/ideas/" aria-label="Quay về Ideas" title="Quay về Ideas">←</a>
+    <a class="logo" style="margin-right:auto" href="#top" aria-label="Tiệm Bánh Mây">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18.5" fill="none" stroke="var(--accent)" stroke-width="1.5"/><circle cx="20" cy="20" r="15.5" fill="none" stroke="var(--accent)" stroke-width=".8"/><circle cx="15" cy="22" r="5" fill="var(--accent)"/><circle cx="21" cy="18.5" r="6.5" fill="var(--accent)"/><circle cx="26" cy="23" r="4" fill="var(--accent)"/><rect x="10" y="22.5" width="20" height="4.5" rx="2.25" fill="var(--accent)"/></svg>
+      Tiệm Bánh Mây
+    </a>
+    <nav class="links">
+      <a href="#ban-chay">Bán chạy</a>
+      <a href="#menu">Thực đơn</a>
+      <a href="#danh-gia">Đánh giá</a>
+      <a href="#vi-tri">Vị trí</a>
+      <a href="cook-banh-may.html">Cook Bánh Mây</a>
+    </nav>
+    <span class="cart-wrap">
+      <svg class="dance-cat left" aria-hidden="true"><use href="#catDance"/></svg>
+      <button class="cart-btn" id="openCart" type="button">Giỏ hàng <span class="count" id="cartCount">0</span></button>
+      <svg class="dance-cat right" aria-hidden="true"><use href="#catDance"/></svg>
+    </span>
+    <!-- Mèo nhảy múa (hình vẽ riêng của tiệm), dùng chung cho hai bên nút giỏ hàng -->
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+      <symbol id="catDance" viewBox="0 0 48 52">
+        <path d="M10 14 q-6 -6 -4 -13 M38 14 q6 -6 4 -13" stroke="#7a4a24" stroke-width="5.6" fill="none" stroke-linecap="round"/>
+        <path d="M10 14 q-6 -6 -4 -13 M38 14 q6 -6 4 -13" stroke="#e3a25b" stroke-width="3.6" fill="none" stroke-linecap="round"/>
+        <circle cx="6" cy="2.4" r="2.8" fill="#fbe7d3" stroke="#7a4a24" stroke-width="1"/><circle cx="42" cy="2.4" r="2.8" fill="#fbe7d3" stroke="#7a4a24" stroke-width="1"/>
+        <path d="M34 45 q11 -1 9 -11" stroke="#7a4a24" stroke-width="5" fill="none" stroke-linecap="round"/>
+        <path d="M34 45 q11 -1 9 -11" stroke="#e3a25b" stroke-width="3" fill="none" stroke-linecap="round"/>
+        <ellipse cx="24" cy="41" rx="11" ry="9" fill="#e3a25b" stroke="#7a4a24" stroke-width="1.2"/>
+        <ellipse cx="24" cy="43" rx="6" ry="5" fill="#fbe7d3"/>
+        <ellipse cx="17" cy="50" rx="4" ry="2.4" fill="#fbe7d3" stroke="#7a4a24" stroke-width="1"/><ellipse cx="31" cy="50" rx="4" ry="2.4" fill="#fbe7d3" stroke="#7a4a24" stroke-width="1"/>
+        <path d="M11 13 L12.5 3 L19 9 Z M29 9 L35.5 3 L37 13 Z" fill="#e3a25b" stroke="#7a4a24" stroke-width="1.1" stroke-linejoin="round"/>
+        <ellipse cx="24" cy="20" rx="14.5" ry="12" fill="#e3a25b" stroke="#7a4a24" stroke-width="1.2"/>
+        <path d="M21 9 q1 2.5 0 4.5 M24 8.6 q1 2.8 0 5 M27 9 q1 2.5 0 4.5" stroke="#b5703a" stroke-width="1.3" fill="none" stroke-linecap="round"/>
+        <path d="M14.5 19.5 q3 -3.4 6 0 M27.5 19.5 q3 -3.4 6 0" stroke="#1d1a17" stroke-width="2" fill="none" stroke-linecap="round"/>
+        <ellipse cx="14.5" cy="24" rx="2.6" ry="1.5" fill="#f2a0a0" opacity=".8"/><ellipse cx="33.5" cy="24" rx="2.6" ry="1.5" fill="#f2a0a0" opacity=".8"/>
+        <path d="M22.8 22.2 h2.4 l-1.2 1.3 z" fill="#d46a6a"/>
+        <path d="M20.5 25 q3.5 4.6 7 0 z" fill="#9b3b3b" stroke="#7a4a24" stroke-width=".9" stroke-linejoin="round"/>
+      </symbol>
+    </svg>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <span class="eyebrow">Ra lò lúc 6:00 sáng</span>
+        <h1>Bánh mềm như <em>mây</em>, ngọt vừa đủ.</h1>
+        <p class="lead">Tiệm bánh nhỏ bên biển Mũi Né, Lâm Đồng. Bánh mì chà bông, croissant, tart trứng và bánh kem làm tay từng mẻ, giao trong ngày quanh Mũi Né và Phan Thiết.</p>
+        <div class="ctas">
+          <a class="btn primary" href="#menu">Xem thực đơn</a>
+          <a class="btn ghost" href="#banh-kem" id="ctaCake">Đặt bánh sinh nhật</a>
+        </div>
+        <div class="facts">
+          <div><b id="countAll">29</b><span>loại bánh mỗi ngày</span></div>
+          <div><b>24 giờ</b><span>đặt trước bánh kem</span></div>
+          <div><b>30–60′</b><span>giao quanh Mũi Né</span></div>
+        </div>
+      </div>
+      <div class="vitrine">
+        <svg class="lamp" viewBox="0 0 120 92" aria-hidden="true">
+          <line x1="60" y1="0" x2="60" y2="34" stroke="var(--muted)" stroke-width="1.5"/>
+          <rect x="55" y="32" width="10" height="8" rx="1" fill="var(--brass)"/>
+          <path d="M60 40 C40 40 34 56 22 70 H98 C86 56 80 40 60 40 Z" fill="var(--surface)" stroke="var(--line)"/>
+          <ellipse cx="60" cy="70" rx="38" ry="5" fill="var(--surface)" stroke="var(--line)"/>
+          <ellipse class="glow" cx="60" cy="80" rx="46" ry="10" fill="#f4d58a" opacity=".6"/>
+        </svg>
+        <div class="board" aria-labelledby="boardTitle">
+          <h2 id="boardTitle">Phụ kiện tiệc tùng</h2>
+          <p class="sub">~ mua kèm bánh kem, giao cùng một chuyến ~</p>
+          <ul id="boardList"></ul>
+          <p class="note">Bấm + để thêm vào giỏ. Nến số: ghi số cần lấy vào ô Ghi chú.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="menu best" id="ban-chay">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <h2>Bán chạy nhất</h2>
+          <p>Bốn món khách đặt nhiều nhất tuần này.</p>
+        </div>
+      </div>
+      <div class="grid best-grid" id="bestGrid"></div>
+    </div>
+  </section>
+
+  <section class="menu" id="menu">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <h2>Thực đơn hôm nay</h2>
+          <p>Giá đã gồm hộp. Bánh kem cần đặt trước 24 giờ, các loại còn lại có sẵn đến khi hết mẻ.</p>
+        </div>
+      </div>
+      <div class="filter-bar" id="filterBar">
+        <div class="filters" role="toolbar" aria-label="Lọc theo loại bánh" id="filters"></div>
+        <label class="search">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M16.5 16.5 21 21" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+          <input type="search" id="q" placeholder="Tìm bánh, VD: tiramisu" aria-label="Tìm bánh trong thực đơn" autocomplete="off">
+        </label>
+        <label class="sort" for="sortBy"><span class="sort-label">Sắp xếp</span>
+          <select id="sortBy">
+            <option value="default">Mặc định</option>
+            <option value="price-asc">Giá thấp → cao</option>
+            <option value="price-desc">Giá cao → thấp</option>
+            <option value="name">Tên A → Z</option>
+            <option value="new">Mới thêm</option>
+          </select>
+        </label>
+      </div>
+      <div class="grid" id="grid"></div>
+    </div>
+  </section>
+
+  <section class="story" id="quy-trinh">
+    <div class="wrap">
+      <div class="item"><span class="time">04:30</span><h3>Nhồi bột và ủ</h3><p>Bột mì Nhật, bơ lạt Pháp và trứng gà ta từ trang trại ở Hàm Thuận Bắc, nhận mỗi sáng.</p></div>
+      <div class="item"><span class="time">06:00</span><h3>Mẻ đầu ra lò</h3><p>Bánh mì hoa cúc và croissant lên kệ trước, su kem được bơm nhân ngay trước khi mở cửa.</p></div>
+      <div class="item"><span class="time">20:00</span><h3>Hết mẻ là nghỉ</h3><p>Không bán bánh qua đêm. Bánh còn lại được tặng cho bếp ăn từ thiện trong phường.</p></div>
+    </div>
+  </section>
+
+  <section class="reviews" id="danh-gia">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <h2>Thượng đế said</h2>
+          <p>Ảnh và đánh giá bên dưới là nội dung mẫu để minh họa bố cục. Hãy thay bằng ảnh và lời đánh giá thật của khách.</p>
+        </div>
+        <div class="score" aria-label="Điểm trung bình">
+          <b id="avgScore">4,8</b>
+          <span class="stars" id="avgStars" aria-hidden="true">★★★★★</span>
+          <span id="reviewCount">6 đánh giá mẫu</span>
+        </div>
+      </div>
+      <div class="gallery" id="gallery"></div>
+      <div class="review-grid" id="reviewGrid"></div>
+    </div>
+  </section>
+
+  <section class="location" id="vi-tri">
+    <div class="wrap">
+      <div class="loc-info">
+        <div class="section-head"><div><h2>Ghé tiệm</h2><p>Cách bãi biển Mũi Né vài phút đi bộ.</p></div></div>
+        <dl>
+          <dt>Địa chỉ</dt><dd class="sel">Đường Nguyễn Đình Chiểu, phường Mũi Né, tỉnh Lâm Đồng</dd>
+          <dt>Giờ mở cửa</dt><dd>6:00 – 20:00, thứ Hai đến Chủ nhật <span class="open-status" data-open-status></span></dd>
+          <dt>Hotline</dt><dd><a class="tel" href="tel:0900000000">0900 000 000</a> · bấm để gọi</dd>
+          <dt>Giao hàng</dt><dd>Mũi Né, Hàm Tiến, Phan Thiết. Phí 25.000 ₫, miễn phí cho đơn từ 300.000 ₫.</dd>
+          <dt>Đỗ xe</dt><dd>Có chỗ để xe máy trước tiệm. Ô tô đỗ dọc đường Nguyễn Đình Chiểu.</dd>
+        </dl>
+        <a class="btn primary" href="https://www.google.com/maps/search/?api=1&amp;query=M%C5%A9i%20N%C3%A9%2C%20L%C3%A2m%20%C4%90%E1%BB%93ng" target="_blank" rel="noopener">Chỉ đường trên Google Maps</a>
+      </div>
+      <div class="map">
+        <div class="map-fallback" aria-hidden="true">
+          <b>Mũi Né, Lâm Đồng</b>
+          <span>Bản đồ chưa tải được. Bấm “Chỉ đường trên Google Maps” để mở bản đồ.</span>
+        </div>
+        <iframe title="Bản đồ Google: Mũi Né, Lâm Đồng" src="https://maps.google.com/maps?q=M%C5%A9i%20N%C3%A9%2C%20L%C3%A2m%20%C4%90%E1%BB%93ng&amp;z=14&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer id="lien-he">
+  <div class="wrap">
+    <div><b>Tiệm Bánh Mây</b><br>Mở cửa 6:00 – 20:00, thứ Hai đến Chủ nhật</div>
+    <div>Địa chỉ: <span class="sel">Đường Nguyễn Đình Chiểu, phường Mũi Né, tỉnh Lâm Đồng</span><br>Hotline: <a class="tel" href="tel:0900000000">0900 000 000</a></div>
+    <div><a class="cook-link" href="cook-banh-may.html">Cook Bánh Mây →</a><br>50 công thức bánh ngọt, bánh Âu</div>
+    <div>Đây là trang mẫu. Địa chỉ, số điện thoại<br>và đơn hàng là dữ liệu minh họa.</div>
+  </div>
+  <div class="wrap credits">
+    <b>Nguồn ảnh</b> · Wikimedia Commons, dùng theo giấy phép ghi bên cạnh. Ảnh chỉ minh họa món, không phải bánh của tiệm.
+    <ul id="credits"></ul>
+  </div>
+</footer>
+
+<div class="scrim" id="scrim" hidden></div>
+<aside class="drawer" id="drawer" hidden aria-label="Giỏ hàng" role="dialog" aria-modal="true">
+  <div class="dh"><h2>Giỏ hàng</h2><button class="x" id="closeCart" type="button" aria-label="Đóng giỏ hàng">×</button></div>
+  <div class="db" id="lines"></div>
+  <div class="df" id="foot"></div>
+</aside>
+<div class="toast" id="toast" role="status" hidden><span id="toastMsg"></span><button type="button" id="toastCart">Xem giỏ</button></div>
+<button class="mbar" id="mbar" type="button" hidden aria-label="Mở giỏ hàng">
+  <span><span id="mCount">0 món</span><br><span class="m-total price" id="mTotal">0 ₫</span></span>
+  <span class="m-go">Xem giỏ & đặt</span>
+</button>
+
+<!-- Nút nổi góc dưới phải. Thay 2 đường link Facebook/Zalo bằng trang thật của tiệm. -->
+<nav class="fab" aria-label="Liên hệ nhanh">
+  <a class="fab-btn fb" href="https://www.facebook.com/" target="_blank" rel="noopener" aria-label="Facebook của tiệm" title="Facebook">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.6-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.2H8v3h2.5V21h3z"/></svg>
+  </a>
+  <a class="fab-btn zalo" href="https://zalo.me/0900000000" target="_blank" rel="noopener" aria-label="Nhắn Zalo cho tiệm" title="Zalo">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3.5c-5 0-9 3.3-9 7.4 0 2.3 1.3 4.4 3.3 5.8l-.6 2.6c-.1.4.3.7.7.5l3-1.6c.8.2 1.7.3 2.6.3 5 0 9-3.3 9-7.5S17 3.5 12 3.5z"/><text x="12" y="13.4" text-anchor="middle" font-family="Arial, sans-serif" font-weight="700" font-size="5.6" fill="#0068ff">Zalo</text></svg>
+  </a>
+  <button class="fab-btn top" id="toTop" type="button" aria-label="Lên đầu trang" title="Lên đầu trang">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </button>
+</nav>
+
+<script>
+const C = (title, author, lic) => ({ title, author, lic, url: "https://commons.wikimedia.org/wiki/File:" + encodeURIComponent(title.replace(/ /g, "_")) });
+const PRODUCTS = [
+  { id: "su-kem", best: 3, cat: "banh-ngot", name: "Su kem vani", desc: "Vỏ choux giòn, nhân kem trứng vani Madagascar bơm khi khách đến.", price: 45000, unit: "6 cái × 50 g", art: "puff", c: ["#e8b878", "#fff3df"], img: "images/su-kem.jpg", credit: C("Cream puffs.jpg", "Fumikas Sagisavas", "CC0") },
+  { id: "tiramisu", cat: "banh-ngot", name: "Tiramisu cà phê Đà Lạt", desc: "Mascarpone, sa-bô-chê nhúng cà phê phin Cầu Đất, rắc cacao.", price: 55000, unit: "1 ly × 180 ml", art: "cup", c: ["#8a5a3c", "#f3e2c7"], img: "images/tiramisu.jpg", credit: C("Tiramisu in glass.jpg", "Natox", "CC BY-SA 3.0") },
+  { id: "bo-nuong", cat: "banh-viet", name: "Bánh bò nướng lá dứa", desc: "Nước cốt dừa Bến Tre, lá dứa tươi, nướng than cho rỗ tổ ong đều.", price: 40000, unit: "1 khuôn 15 cm × 350 g", art: "round", c: ["#8fbf5a", "#5f7d3a"], img: "images/bo-nuong.jpg", credit: C("Banh Bo Nuong.jpg", "Andrea Nguyen", "CC BY 2.0") },
+  { id: "cha-bong", best: 1, cat: "banh-mi", name: "Bánh mì chà bông", desc: "Bánh mì sữa mềm, phết sốt bơ trứng, phủ chà bông gà xé tay.", price: 25000, unit: "1 cái × 90 g", art: "loaf", c: ["#e8a85c", "#f7d9a8"], badge: "Bán chạy", img: "images/cha-bong.jpg", credit: C("Meat floss bread.jpg", "Fumikas Sagisavas", "CC0") },
+  { id: "hoa-cuc", cat: "banh-mi", name: "Bánh mì hoa cúc", desc: "Bột brioche ủ lạnh 12 giờ, thêm vỏ cam và mật ong hoa cà phê.", price: 85000, unit: "1 ổ × 400 g", art: "loaf", c: ["#d9913f", "#f7d9a8"], img: "images/hoa-cuc.jpg", credit: C("Brioche.jpg", "David Monniaux", "CC BY-SA 3.0") },
+  { id: "croissant", best: 4, cat: "banh-mi", name: "Croissant bơ", desc: "27 lớp bơ lạt, cán tay. Ngon nhất khi ăn trong 2 giờ sau khi ra lò.", price: 38000, unit: "1 cái × 70 g", art: "croissant", c: ["#d58a3a", "#f2c14e"], img: "images/croissant.jpg", credit: C("Croissants au beurre (18953292873).jpg", "Herry Wibisono", "CC0") },
+  { id: "kem-dau", best: 2, cat: "banh-kem", name: "Bánh kem dâu Đà Lạt", desc: "Cốt vani, kem tươi ít ngọt, dâu tây Đà Lạt tươi. Ghi chữ miễn phí.", sizes: [["16 cm · 1 kg · 6–8 người", 320000], ["20 cm · 1,5 kg · 10–12 người", 450000], ["24 cm · 2,2 kg · 15–18 người", 620000]], art: "cake", c: ["#f3b6c8", "#c2185b"], badge: "Đặt trước 24h", img: "images/kem-dau.jpg", credit: C("Strawberry Cake I.jpg", "Karl Thomas Moore", "CC BY-SA 4.0") },
+  { id: "kem-xoai", cat: "banh-kem", name: "Bánh kem xoài cát Hòa Lộc", desc: "Cốt chiffon vani, kem tươi, phủ đầy xoài cát Hòa Lộc chín cây.", sizes: [["16 cm · 1 kg · 6–8 người", 340000], ["20 cm · 1,5 kg · 10–12 người", 470000]], art: "cake", c: ["#f6c26b", "#e8892b"], badge: "Đặt trước 24h", img: "images/kem-xoai.jpg", credit: C("Mango Chiffon Cake.jpg", "Fatfoodie", "CC BY-SA 4.0") },
+  { id: "kem-matcha", cat: "banh-kem", name: "Bánh kem matcha đậu đỏ", desc: "Matcha Uji, đậu đỏ Hokkaido sên tại tiệm, kem tươi vị nhẹ.", sizes: [["16 cm · 1 kg · 6–8 người", 350000], ["20 cm · 1,5 kg · 10–12 người", 490000]], art: "cake", c: ["#a5c27a", "#7a4b3a"], badge: "Đặt trước 24h", img: "images/kem-matcha.jpg", credit: C("Matcha and Redbean Cake.jpg", "Parkerman & Christie", "CC BY 2.0") },
+  // Bánh Âu
+  { id: "tart-trung", cat: "banh-au", name: "Tart trứng Bồ Đào Nha", desc: "Vỏ ngàn lớp giòn rụm, nhân custard trứng sữa nướng xém mặt, rắc quế.", price: 22000, unit: "1 cái × 70 g", art: "round", c: ["#f2c14e", "#b5651d"], badge: "Mới", img: "images/tart-trung.jpg", credit: C("Pastel de nata septembre 2015.jpg", "Claude Truong-Ngoc", "CC BY-SA 3.0") },
+  { id: "macaron", cat: "banh-au", name: "Macaron Pháp", desc: "Vỏ hạnh nhân mịn, nhân ganache vani, sô-cô-la, chanh dây, dâu, matcha và cà phê.", price: 120000, unit: "hộp 6 cái × 15 g", art: "round", c: ["#f3b6c8", "#a5c27a"], img: "images/macaron.jpg", credit: C("Colorful Macarons (Unsplash).jpg", "Tatiana Lapina", "CC0") },
+  { id: "eclair", cat: "banh-au", name: "Éclair sô-cô-la", desc: "Vỏ choux thuôn dài, nhân kem sô-cô-la đen 70%, phủ lớp glaze bóng.", price: 42000, unit: "1 cái × 80 g", art: "loaf", c: ["#d9a066", "#3b2416"], img: "images/eclair.jpg", credit: C("Éclairs au chocolat (13190996733).jpg", "Marawder from Geneva, Switzerland", "CC BY 2.0") },
+  { id: "cheesecake", cat: "banh-au", name: "Cheesecake New York", desc: "Kem phô mai nướng chậm trên đế bánh quy bơ, phủ sốt việt quất.", price: 65000, unit: "1 miếng × 130 g", art: "slice", c: ["#f5e6c4", "#4b3a7a"], img: "images/cheesecake.jpg", credit: C("New York Cheesecake - 12387176913.jpg", "Thriving Vegetarian", "CC BY 2.0") },
+  { id: "tart-chanh", cat: "banh-au", name: "Tart chanh meringue", desc: "Đế tart bơ giòn, nhân kem chanh chua thanh, phủ meringue khò lửa.", price: 55000, unit: "1 cái 10 cm × 120 g", art: "round", c: ["#f6e27a", "#fff3df"], img: "images/tart-chanh.jpg", credit: C("Bread Fairy- Lemon Tarts 03.jpg", "claralieu", "CC BY 2.0") },
+  { id: "pain-choco", cat: "banh-au", name: "Pain au chocolat", desc: "Bột ngàn lớp như croissant, cuộn hai thanh sô-cô-la đen bên trong.", price: 42000, unit: "1 cái × 75 g", art: "loaf", c: ["#d58a3a", "#3b2416"], img: "images/pain-choco.jpg", credit: C("Pain au chocolat Luc Viatour.jpg", "Luc Viatour", "CC BY-SA 3.0") },
+  { id: "madeleine", cat: "banh-au", name: "Madeleine bơ mật ong", desc: "Bánh vỏ sò kiểu Pháp, viền giòn, ruột ẩm, thơm bơ nâu và mật ong.", price: 60000, unit: "hộp 6 cái × 25 g", art: "puff", c: ["#e8b878", "#b5651d"], img: "images/madeleine.jpg", credit: C("Madeleines de Commercy.jpg", "Bernard Leprêtre", "CC BY-SA 2.5") },
+  { id: "mille-feuille", cat: "banh-au", name: "Mille-feuille vani", desc: "Ba lớp bột ngàn lớp nướng giòn xen kem vani, mặt phủ đường fondant.", price: 58000, unit: "1 miếng × 110 g", art: "layer", c: ["#fff3df", "#d9a066"], img: "images/mille-feuille.jpg", credit: C("Millefoglie from the Cossetta patisserie.jpg", "Gobonobo", "CC BY-SA 4.0") },
+  { id: "opera", cat: "banh-au", name: "Bánh Opera", desc: "Bông lan hạnh nhân thấm cà phê, xen kem bơ cà phê và ganache sô-cô-la.", price: 60000, unit: "1 miếng × 100 g", art: "layer", c: ["#6b4226", "#2b1a10"], img: "images/opera.jpg", credit: C("Tartine bakery opera cake in 2007.jpg", "Arnold Gatilao", "CC BY 2.0") },
+  { id: "black-forest", cat: "banh-au", name: "Black Forest", desc: "Cốt sô-cô-la, kem tươi, anh đào ngâm, phủ vụn sô-cô-la bào.", price: 62000, unit: "1 miếng × 140 g", art: "cake", c: ["#4a2c1d", "#9b1b30"], img: "images/black-forest.jpg", credit: C("3 Slices Black Forest Cake from Bryan's Grocery (41039152472).jpg", "Willis Lam", "CC BY-SA 2.0") },
+  { id: "sacher", cat: "banh-au", name: "Sachertorte", desc: "Bánh sô-cô-la kiểu Vienna, kẹp mứt mơ mỏng, phủ sô-cô-la đặc, ăn kèm kem tươi.", price: 65000, unit: "1 miếng × 120 g", art: "slice", c: ["#3b2416", "#f2a541"], img: "images/sacher.jpg", credit: C("Sachertorte cake at Café Sperl, Vienna (2026).jpg", "Max263", "CC BY-SA 4.0") },
+  { id: "strudel", cat: "banh-au", name: "Strudel táo", desc: "Vỏ bột kéo mỏng, nhân táo, nho khô và quế, rắc đường bột, dùng ấm.", price: 52000, unit: "1 miếng × 150 g", art: "loaf", c: ["#e0b06a", "#8a5a3c"], img: "images/strudel.jpg", credit: C("Wiener Apfelstrudel.jpg", "Burkhard Mücke", "CC BY-SA 4.0") },
+  { id: "canele", cat: "banh-au", name: "Canelé Bordeaux", desc: "Vỏ caramel giòn sậm màu, ruột mềm ẩm vị rum và vani.", price: 75000, unit: "hộp 4 cái × 45 g", art: "cup", c: ["#7a3e1d", "#f3e2c7"], img: "images/canele.jpg", credit: C("Cannele (12559).jpg", "Rhododendrites", "CC BY-SA 4.0") },
+  { id: "financier", cat: "banh-au", name: "Financier hạnh nhân", desc: "Bánh bơ nâu và bột hạnh nhân, ngoài giòn nhẹ, trong ẩm mềm.", price: 70000, unit: "hộp 6 cái × 30 g", art: "slice", c: ["#d9a066", "#f3e2c7"], img: "images/financier.jpg", credit: C("Two rectangular financiers.jpg", "Kikaineko", "CC BY-SA 3.0") },
+  { id: "tatin", cat: "banh-au", name: "Tarte Tatin táo", desc: "Táo áp chảo caramel bơ, úp ngược trên đế bột giòn, ăn kèm kem tươi.", price: 58000, unit: "1 miếng × 140 g", art: "round", c: ["#c0742e", "#7a3e1d"], img: "images/tatin.jpg", credit: C("Tarte Tatin a la Michalak.jpg", "Shani Evenstein", "CC BY-SA 4.0") },
+  { id: "cannoli", cat: "banh-au", name: "Cannoli Sicily", desc: "Ống vỏ chiên giòn, nhân phô mai ricotta, vỏ cam và sô-cô-la chip.", price: 45000, unit: "1 cái × 85 g", art: "loaf", c: ["#d9a066", "#fff3df"], img: "images/cannoli.jpg", credit: C("Cannoli siciliani (7472226896).jpg", "mat's eye", "CC BY 2.0") },
+  { id: "danish", cat: "banh-au", name: "Danish táo", desc: "Bột ngàn lớp kiểu Đan Mạch, nhân táo nướng quế và kem trứng, phủ glaze.", price: 40000, unit: "1 cái × 90 g", art: "puff", c: ["#e0a85c", "#f2a541"], img: "images/danish.jpg", credit: C("Glazed apple Danish.jpg", "Peter Isotalo", "CC BY-SA 3.0") },
+  { id: "paris-brest", cat: "banh-au", name: "Paris-Brest praline hạt phỉ", desc: "Vòng choux rắc hạnh nhân lát, nhân kem praline hạt phỉ rang.", price: 65000, unit: "1 cái × 120 g", art: "round", c: ["#d9a066", "#8a5a3c"], img: "images/paris-brest.jpg", credit: C("Paris-Brest IMG 0876.JPG", "Deror_avi", "CC BY-SA 4.0") },
+  { id: "kouign", cat: "banh-au", name: "Kouign-amann", desc: "Bánh bơ đường kiểu Bretagne, nhiều lớp, caramel hóa giòn bên ngoài.", price: 45000, unit: "1 cái × 80 g", art: "croissant", c: ["#c0742e", "#f2c14e"], img: "images/kouign.jpg", credit: C("Kouignamann.JPG", "Haltopub", "Public domain") },
+  { id: "victoria", cat: "banh-au", name: "Victoria sponge", desc: "Bông lan bơ kiểu Anh, kẹp mứt dâu và kem tươi, rắc đường bột.", price: 55000, unit: "1 miếng × 120 g", art: "cake", c: ["#f5e6c4", "#c2185b"], img: "images/victoria.jpg", credit: C("Victoria Sponge Cake.jpg", "Victoria Spongebob", "CC BY-SA 4.0") },
+  // Thêm từ sổ công thức Cook Bánh Mây (ảnh dùng chung images/cook/)
+  { id: "red-velvet", cat: "banh-kem", name: "Bánh kem red velvet", desc: "Cốt bánh đỏ nhung vị cacao nhẹ, phủ kem cream cheese béo mịn.", sizes: [["16 cm · 1 kg · 6–8 người", 360000], ["20 cm · 1,5 kg · 10–12 người", 500000]], art: "cake", c: ["#b0283a", "#fff3df"], badge: "Đặt trước 24h", img: "images/cook/red-velvet.jpg", credit: C("Red velvet cake slice.jpg", "~Twon~ (Flickr)", "CC BY 2.0") },
+  { id: "carrot-cake", cat: "banh-kem", name: "Bánh cà rốt óc chó", desc: "Cốt cà rốt, quế và óc chó rang, phủ kem cream cheese.", sizes: [["16 cm · 1 kg · 6–8 người", 340000], ["20 cm · 1,5 kg · 10–12 người", 480000]], art: "cake", c: ["#d9823a", "#fff3df"], badge: "Đặt trước 24h", img: "images/cook/carrot-cake.jpg", credit: C("Carrot cake slice and latte - Saltmarsh Farmhouse & Cafe 2024-12-19.jpg", "Andy Li", "CC0") },
+  { id: "pavlova", cat: "banh-kem", name: "Pavlova trái cây", desc: "Đế meringue giòn ngoài dẻo trong, kem tươi và trái cây theo mùa.", sizes: [["18 cm · 6 người", 320000], ["22 cm · 8–10 người", 420000]], art: "cake", c: ["#fff3df", "#c2185b"], badge: "Đặt trước 24h", img: "images/cook/pavlova.jpg", credit: C("Pavlova dessert.JPG", "Hazel Fowler", "Public domain") },
+  { id: "cinnamon-roll", cat: "banh-mi", name: "Bánh cuộn quế", desc: "Bột men mềm cuộn bơ, đường nâu và quế, phết kem cream cheese.", price: 39000, unit: "1 cái × 110 g", art: "loaf", c: ["#d9a066", "#8a5a3c"], img: "images/cook/cinnamon-roll.jpg", credit: C("Homemade Cinnamon rolls 01.jpg", "Pannet", "CC BY 4.0") },
+  { id: "panettone", cat: "banh-mi", name: "Panettone Ý", desc: "Bánh mì ngọt ủ men hai ngày, nho khô và vỏ cam, xốp như bông.", price: 260000, unit: "1 ổ × 1 kg", art: "loaf", c: ["#e0a85c", "#8a5a3c"], img: "images/cook/panettone.jpg", credit: C("Panettone - Nicolettone 2017 - IMG 7085 (31752542285).jpg", "N i c o l a", "CC BY 2.0") },
+  { id: "banana-bread", cat: "banh-mi", name: "Bánh mì chuối óc chó", desc: "Chuối chín nghiền, đường nâu và óc chó, nướng trong khuôn dài.", price: 95000, unit: "1 ổ × 600 g", art: "loaf", c: ["#b5793e", "#f2c14e"], img: "images/cook/banana-bread.jpg", credit: C("Banana bread slices.jpg", "Shisma", "CC BY 4.0") },
+  { id: "apple-pie", cat: "banh-au", name: "Bánh táo kiểu Mỹ", desc: "Vỏ bơ giòn hai lớp, nhân táo quế, dùng ấm ngon nhất.", price: 58000, unit: "1 miếng × 150 g", art: "slice", c: ["#d9a066", "#c0742e"], img: "images/cook/apple-pie.jpg", credit: C("Apple pie slice.jpg", "stu_spivack", "CC BY-SA 2.0") },
+  { id: "pecan-pie", cat: "banh-au", name: "Bánh hồ đào", desc: "Đế bơ giòn, nhân hồ đào rang và caramel đường nâu.", price: 65000, unit: "1 miếng × 130 g", art: "slice", c: ["#8a5a3c", "#d9a066"], img: "images/cook/pecan-pie.jpg", credit: C("Pecan pie, November 2010.jpg", "Joe Hakim", "CC BY 2.0") },
+  { id: "baklava", cat: "banh-au", name: "Baklava Thổ Nhĩ Kỳ", desc: "Nhiều lớp phyllo quét bơ, hạt dẻ cười, óc chó và siro mật ong.", price: 95000, unit: "hộp 6 miếng × 25 g", art: "layer", c: ["#e0b06a", "#7a9a4a"], img: "images/cook/baklava.jpg", credit: C("Baklava - Turkish special, 80-ply.JPEG", "Kultigin", "Public domain") },
+  { id: "scone", cat: "banh-au", name: "Scone mứt dâu", desc: "Bánh bơ kiểu Anh, ăn kèm mứt dâu và kem tươi đánh đặc.", price: 45000, unit: "2 cái × 70 g", art: "puff", c: ["#e0b06a", "#c2185b"], img: "images/cook/scone.jpg", credit: C("Scone with clotted cream and jam - Dyke Road Park Cafe 2025-08-10.jpg", "Andy Li", "CC0") },
+  { id: "clafoutis", cat: "banh-au", name: "Clafoutis anh đào", desc: "Bánh trứng sữa nướng mềm như flan, nhiều anh đào.", price: 52000, unit: "1 miếng × 140 g", art: "round", c: ["#f2d27a", "#9b1b30"], img: "images/cook/clafoutis.jpg", credit: C("Clafoutis cerises.jpg", "Popo le Chien", "CC BY-SA 4.0") },
+  { id: "crepe", cat: "banh-au", name: "Crêpe mứt dâu", desc: "Bánh crêpe mỏng kiểu Pháp gấp tư, mứt dâu và đường bột.", price: 45000, unit: "2 cái × 60 g", art: "round", c: ["#f2d27a", "#c2185b"], img: "images/cook/crepe.jpg", credit: C("Crepes dsc07085.jpg", "David Monniaux", "CC BY-SA 3.0") },
+  { id: "waffle", cat: "banh-au", name: "Waffle Bỉ dâu kem", desc: "Waffle giòn ngoài mềm trong, dâu tươi và kem tươi.", price: 65000, unit: "1 phần × 180 g", art: "layer", c: ["#e0a85c", "#c2185b"], img: "images/cook/waffle.jpg", credit: C("Waffle with Strawberries and Whipped Cream @ Ti Amo Café (6652239081).jpg", "andrewarchy", "CC BY 2.0") },
+  { id: "basque", cat: "banh-au", name: "Basque cheesecake", desc: "Cheesecake nướng nhiệt cao, mặt cháy sậm, ruột mềm sánh.", price: 68000, unit: "1 miếng × 130 g", art: "slice", c: ["#f5e6c4", "#4a2c1d"], img: "images/cook/basque.jpg", credit: C("San Sebastian Cheesecake.jpg", "Stolbovsky", "CC BY-SA 3.0") },
+  { id: "swiss-roll", cat: "banh-au", name: "Bánh cuộn kem dâu", desc: "Bông lan mềm cuộn kem tươi và dâu tây Đà Lạt.", price: 48000, unit: "1 lát × 110 g", art: "round", c: ["#f5e6c4", "#c2185b"], img: "images/cook/swiss-roll.jpg", credit: C("Fresh strawberry roll cake - Ikigai Coffee 2024-03-31.jpg", "Andy Li", "CC0") },
+  { id: "brownie", cat: "banh-ngot", name: "Brownie óc chó", desc: "Sô-cô-la đen đậm vị, ruột ẩm, mặt bóng giòn, thêm óc chó.", price: 35000, unit: "1 miếng × 70 g", art: "layer", c: ["#4a2c1d", "#8a5a3c"], img: "images/cook/brownie.jpg", credit: C("Chocolate brownies without table.jpg", "Lyzzy", "CC BY-SA 3.0") },
+  { id: "cookie", cat: "banh-ngot", name: "Cookie sô-cô-la chip", desc: "Bánh quy bơ nâu giòn rìa, dẻo giữa, nhiều sô-cô-la cắt khúc.", price: 60000, unit: "hộp 4 cái × 45 g", art: "round", c: ["#d9a066", "#3b2416"], img: "images/cook/cookie.jpg", credit: C("Choc-Chip-Cookie.jpg", "Evan-Amos", "Public domain") },
+  { id: "cupcake", cat: "banh-ngot", name: "Cupcake việt quất", desc: "Bông lan vani, kem bơ mềm và việt quất tươi.", price: 35000, unit: "1 cái × 80 g", art: "cup", c: ["#f5e6c4", "#4b3a7a"], img: "images/cook/cupcake.jpg", credit: C("Blueberry cupcakes w maple frosting (5757044402).jpg", "Jessica Fiess-Hill", "CC BY 2.0") },
+  { id: "muffin", cat: "banh-ngot", name: "Muffin việt quất", desc: "Mặt nứt giòn, ruột ẩm, nhiều việt quất và vỏ chanh.", price: 32000, unit: "1 cái × 100 g", art: "cup", c: ["#e0b06a", "#4b3a7a"], img: "images/cook/muffin.jpg", credit: C("Blueberry muffins, whole and partial.jpg", "SKopp", "CC BY-SA 3.0") },
+  { id: "creme-brulee", cat: "banh-ngot", name: "Crème brûlée", desc: "Kem trứng vani mịn, mặt caramel giòn khò lửa.", price: 45000, unit: "1 hũ × 120 g", art: "round", c: ["#f2c14e", "#b5651d"], img: "images/cook/creme-brulee.jpg", credit: C("Crème brûlée w. whipped cream.jpg", "Lindsey40186", "CC BY-SA 4.0") },
+  { id: "lava-cake", cat: "banh-ngot", name: "Bánh sô-cô-la tan chảy", desc: "Vỏ bánh chín, lõi sô-cô-la chảy; hâm nóng 20 giây trước khi ăn.", price: 55000, unit: "1 cái × 110 g", art: "cup", c: ["#4a2c1d", "#2b1a10"], img: "images/cook/lava-cake.jpg", credit: C("Chocolate lava cake.jpg", "sanctumsolitude", "CC BY 2.0") },
+  { id: "pound-cake", cat: "banh-ngot", name: "Bánh bơ (pound cake)", desc: "Bánh bơ kiểu Anh, chặt và mịn, thơm vỏ chanh.", price: 85000, unit: "1 ổ × 500 g", art: "loaf", c: ["#e0b06a", "#f2c14e"], img: "images/cook/pound-cake.jpg", credit: C("Almond pound cake, angled profile.jpg", "Kimberly Vardeman", "CC BY 2.0") },
+  { id: "angel-food", cat: "banh-ngot", name: "Angel food cake", desc: "Bông lan lòng trắng trứng nhẹ như mây, không dùng bơ.", price: 220000, unit: "1 bánh 20 cm × 450 g", art: "round", c: ["#fff3df", "#e0b06a"], img: "images/cook/angel-food.jpg", credit: C("Angel food cake texture.jpg", "boviate", "CC BY-SA 2.0") },
+  { id: "churros", cat: "banh-ngot", name: "Churros sốt sô-cô-la", desc: "Que bột chiên giòn lăn đường quế, kèm sốt sô-cô-la nóng.", price: 45000, unit: "5 que + 1 hũ sốt", art: "loaf", c: ["#d9a066", "#3b2416"], img: "images/cook/churros.jpg", credit: C("Churros en vasos en Londres - A Taste of Spain.jpg", "Garry Knight", "CC BY-SA 2.0") },
+  { id: "donut", cat: "banh-ngot", name: "Donut sô-cô-la", desc: "Bánh men chiên mềm xốp, phủ sô-cô-la đen.", price: 28000, unit: "1 cái × 75 g", art: "round", c: ["#e0a85c", "#3b2416"], img: "images/cook/donut.jpg", credit: C("Glazed doughnut (1387333).jpg", "Không rõ tác giả", "CC0") },
+  // Phụ kiện tiệc tùng: extra = hiện trên bảng phấn, không hiện trong lưới thực đơn
+  { id: "mu-sinh-nhat", extra: true, cat: "phu-kien", name: "Mũ sinh nhật", price: 25000, unit: "5 cái", art: "hat", c: ["#f2c14e", "#c2185b"] },
+  { id: "nen-so", extra: true, cat: "phu-kien", name: "Nến số 0–9", price: 10000, unit: "1 cây", art: "candle", c: ["#f3b6c8", "#f2c14e"] },
+  { id: "nen-xoan", extra: true, cat: "phu-kien", name: "Nến xoắn", price: 15000, unit: "hộp 24", art: "candle", c: ["#a5c8e8", "#f2c14e"] },
+  { id: "phao-bong", extra: true, cat: "phu-kien", name: "Pháo bông que", price: 20000, unit: "5 que", art: "sparkler", c: ["#f2c14e", "#8a8f8c"] },
+  { id: "bong-bay", extra: true, cat: "phu-kien", name: "Bóng bay nhũ", price: 30000, unit: "10 quả", art: "balloon", c: ["#d9a066", "#c2185b"] },
+  { id: "day-chu", extra: true, cat: "phu-kien", name: "Dây chữ Happy Birthday", price: 35000, unit: "1 bộ", art: "banner", c: ["#c2185b", "#f2c14e"] },
+  { id: "dia-giay", extra: true, cat: "phu-kien", name: "Đĩa, dĩa giấy", price: 20000, unit: "10 bộ", art: "plate", c: ["#fffaf2", "#a6814a"] },
+  { id: "thiep", extra: true, cat: "phu-kien", name: "Thiệp viết tay", price: 15000, unit: "1 thiệp", art: "card", c: ["#f7f3eb", "#7f5233"] }
+];
+const CATS = [["all", "Tất cả"], ["banh-au", "Bánh Âu"], ["banh-ngot", "Bánh ngọt"], ["banh-viet", "Bánh Việt"], ["banh-mi", "Bánh mì"], ["banh-kem", "Bánh kem"]];
+// Nội dung mẫu: thay bằng ảnh và đánh giá thật của khách trước khi đưa trang lên mạng
+const GALLERY = [
+  { img: "images/khach-1.jpg", cap: "Góc cà phê buổi sáng", credit: C("Sachertorte, Österreichisches Hospiz zur Heiligen Familie, 2019 (01).jpg", "Bahnfrend", "CC BY-SA 4.0") },
+  { img: "images/khach-2.jpg", cap: "Bánh kem sinh nhật", credit: C("Celebrating a 50th birthday with a cake featuring lit candles and chocolate frosting.jpg", "Shixart1985", "CC BY 2.0") },
+  { img: "images/khach-3.jpg", cap: "Tủ bánh lúc 6 giờ", credit: C("Display case in a Chinese bakery.jpg", "stuart_spivack", "CC BY-SA 2.0") },
+  { img: "images/khach-4.jpg", cap: "Bánh với cà phê", credit: C("Coffee lemon drizzle cake Gibberd Garden Harlow Essex England 01.jpg", "Acabashi", "CC BY-SA 4.0") }
+];
+const REVIEWS = [
+  { name: "Minh Anh", from: "Phan Thiết", stars: 5, date: "11/2026", item: "Bánh kem dâu Đà Lạt 20 cm", text: "Đặt bánh sinh nhật cho mẹ, kem tươi ít ngọt, dâu tươi và nhiều. Giao đúng giờ, chữ viết trên bánh rất đẹp." },
+  { name: "Quốc Huy", from: "Mũi Né", stars: 5, date: "11/2026", item: "Croissant bơ", text: "Croissant giòn, nhiều lớp, thơm bơ. Sáng nào đi biển về cũng ghé mua hai cái." },
+  { name: "Thu Hà", from: "TP.HCM", stars: 5, date: "10/2026", item: "Tart trứng Bồ Đào Nha", text: "Đi du lịch Mũi Né thì ghé tiệm. Tart trứng còn nóng, vỏ giòn, nhân béo vừa phải." },
+  { name: "Gia Bảo", from: "Hàm Tiến", stars: 4, date: "10/2026", item: "Bánh mì chà bông", text: "Bánh mềm, chà bông nhiều. Buổi sáng hơi đông, nên đặt trước qua điện thoại." },
+  { name: "Lan Chi", from: "Đà Lạt", stars: 5, date: "09/2026", item: "Macaron Pháp", text: "Macaron vỏ mịn, không bị quá ngọt. Hộp đựng đẹp, mua làm quà rất hợp." },
+  { name: "Đức Thịnh", from: "Phan Thiết", stars: 5, date: "09/2026", item: "Tiramisu cà phê Đà Lạt", text: "Tiramisu đậm vị cà phê, kem mềm. Nhân viên tư vấn nhiệt tình." }
+];
+const SHIP = 25000, FREE_SHIP = 300000;
+const $ = (s) => document.querySelector(s);
+const vnd = (n) => n.toLocaleString("vi-VN") + " ₫";
+// Bỏ dấu để tìm "banh kem" vẫn ra "Bánh kem"
+const fold = (s) => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/đ/g, "d");
+// Mã giảm giá mẫu (thay bằng chương trình thật của tiệm)
+const PROMOS = { BANHMAY10: { label: "Giảm 10% cho khách mới (tối đa 50.000 ₫)", calc: (items) => Math.min(Math.round(items * 0.1 / 1000) * 1000, 50000) } };
+let promo = null;
+try { const s = localStorage.getItem("may-promo"); if (s && PROMOS[s]) promo = s; } catch (e) {}
+const ZALO = "https://zalo.me/0900000000", TEL = "0900000000";
+
+function art(p) {
+  const [a, b] = p.c, cream = "#fffaf2";
+  const g = {
+    slice: `<path d="M20 70 L100 40 L100 86 L20 100Z" fill="${a}"/><path d="M20 70 L100 40 L100 50 L20 80Z" fill="${cream}"/><circle cx="50" cy="62" r="6" fill="${b}"/><circle cx="76" cy="52" r="6" fill="${b}"/>`,
+    puff: `<ellipse cx="45" cy="72" rx="26" ry="20" fill="${a}"/><ellipse cx="78" cy="70" rx="24" ry="19" fill="${a}"/><ellipse cx="62" cy="52" rx="24" ry="19" fill="${a}"/><path d="M40 60 q22 10 44 0" stroke="${b}" stroke-width="5" fill="none" stroke-linecap="round"/>`,
+    cup: `<path d="M34 34 h52 l-6 66 h-40z" fill="${b}" opacity=".55"/><rect x="38" y="44" width="44" height="16" fill="${a}"/><rect x="39" y="60" width="42" height="14" fill="${b}"/><rect x="40" y="74" width="40" height="14" fill="${a}"/><rect x="34" y="30" width="52" height="8" rx="3" fill="#5a3a28"/>`,
+    round: `<ellipse cx="60" cy="80" rx="42" ry="14" fill="${b}"/><rect x="18" y="52" width="84" height="28" fill="${a}"/><ellipse cx="60" cy="52" rx="42" ry="14" fill="${a}"/><circle cx="46" cy="50" r="2.5" fill="${b}"/><circle cx="62" cy="54" r="2.5" fill="${b}"/><circle cx="74" cy="48" r="2.5" fill="${b}"/>`,
+    layer: `<rect x="24" y="36" width="72" height="64" rx="6" fill="${b}"/>${[0,1,2,3].map(i => `<rect x="24" y="${40 + i*15}" width="72" height="7" fill="${a}"/>`).join("")}`,
+    loaf: `<path d="M18 86 q0 -48 42 -48 q42 0 42 48z" fill="${a}"/><path d="M36 58 l10 10 M56 50 l10 10 M76 58 l10 10" stroke="${b}" stroke-width="5" stroke-linecap="round"/><rect x="18" y="84" width="84" height="8" rx="4" fill="${a}"/>`,
+    croissant: `<path d="M16 80 q14 -44 44 -44 q30 0 44 44 q-14 -10 -22 -8 q-6 -20 -22 -20 q-16 0 -22 20 q-8 -2 -22 8z" fill="${a}"/><path d="M44 52 q16 -6 32 0 M38 64 q22 -8 44 0" stroke="${b}" stroke-width="4" fill="none" stroke-linecap="round"/>`,
+    hat: `<path d="M60 18 L92 98 H28 Z" fill="${a}"/><path d="M44 58 L76 58 M36 78 L84 78" stroke="${b}" stroke-width="6"/><circle cx="60" cy="16" r="8" fill="${b}"/>`,
+    candle: `<rect x="50" y="44" width="20" height="56" rx="3" fill="${a}"/><path d="M50 56 l20 -8 M50 72 l20 -8 M50 88 l20 -8" stroke="#fff" stroke-width="4" opacity=".7"/><path d="M60 20 q10 12 0 20 q-10 -8 0 -20z" fill="${b}"/>`,
+    sparkler: `<line x1="40" y1="100" x2="68" y2="44" stroke="${b}" stroke-width="5" stroke-linecap="round"/><path d="M72 36 l4 -16 l4 16 l16 4 l-16 4 l-4 16 l-4 -16 l-16 -4z" fill="${a}"/>`,
+    balloon: `<ellipse cx="48" cy="46" rx="20" ry="25" fill="${a}"/><ellipse cx="76" cy="52" rx="18" ry="22" fill="${b}"/><path d="M48 71 q4 16 10 30 M76 74 q-6 14 -16 27" stroke="#8a8f8c" stroke-width="2" fill="none"/>`,
+    banner: `<path d="M14 34 q46 22 92 0" stroke="#8a8f8c" stroke-width="2" fill="none"/><path d="M22 38 l16 6 l-6 24z M50 46 l18 2 l-8 24z M80 44 l18 -6 l-4 25z" fill="${a}"/><path d="M36 44 l14 3 l-8 22z M66 47 l15 -1 l-6 23z" fill="${b}"/>`,
+    plate: `<ellipse cx="54" cy="70" rx="38" ry="18" fill="${a}" stroke="${b}" stroke-width="3"/><ellipse cx="54" cy="68" rx="24" ry="10" fill="none" stroke="${b}" stroke-width="2"/><path d="M96 30 v52 M90 30 v14 q6 6 12 0 v-14" stroke="${b}" stroke-width="4" fill="none" stroke-linecap="round"/>`,
+    card: `<rect x="26" y="30" width="68" height="60" rx="4" fill="${a}" stroke="${b}" stroke-width="3"/><path d="M26 30 l34 30 l34 -30" fill="none" stroke="${b}" stroke-width="3"/><path d="M60 82 q-12 -10 -6 -16 q6 -4 6 4 q0 -8 6 -4 q6 6 -6 16z" fill="#c2185b"/>`,
+    cake: `<rect x="20" y="56" width="80" height="40" rx="8" fill="${a}"/><path d="M20 66 q10 10 20 0 q10 10 20 0 q10 10 20 0 q10 10 20 0 v-4 a8 8 0 0 0 -8 -8 h-64 a8 8 0 0 0 -8 8z" fill="${cream}"/><circle cx="40" cy="52" r="7" fill="${b}"/><circle cx="60" cy="48" r="7" fill="${b}"/><circle cx="80" cy="52" r="7" fill="${b}"/><rect x="58" y="28" width="4" height="14" rx="2" fill="#f2c14e"/>`
+  };
+  return `<svg viewBox="0 0 120 120" aria-hidden="true">${g[p.art]}</svg>`;
+}
+const pic = (p) => p.img ? `<img src="${p.img}" alt="${p.name}" width="560" height="420" decoding="async">` : art(p);
+PRODUCTS.forEach(p => { if (p.img) { const im = new Image(); im.src = p.img; } });
+const tint = (p) => `background: color-mix(in srgb, ${p.c[0]} 22%, var(--surface))`;
+
+let filter = "all";
+const chosenSize = {};
+let cart = [];
+try { cart = JSON.parse(localStorage.getItem("may-cart") || "[]"); } catch (e) { cart = []; }
+cart = Array.isArray(cart) ? cart.filter(l => { const p = PRODUCTS.find(x => x.id === l.id); return p && (l.s == null || (p.sizes && p.sizes[l.s])); }) : [];
+const save = () => { try { localStorage.setItem("may-cart", JSON.stringify(cart)); } catch (e) {} };
+
+function renderFilters() {
+  $("#filters").innerHTML = CATS.map(([k, l]) => `<button class="chip" type="button" data-f="${k}" aria-pressed="${k === filter}">${l}</button>`).join("");
+}
+// Chú mèo mướp mắt to, giơ chân chỉ sang nút Thêm (hình vẽ riêng của tiệm)
+const CAT_SVG = `<svg class="cat" viewBox="0 0 48 46" aria-hidden="true">
+  <path d="M6 15 L8 2 L17 11 Z M34 11 L40 2 L41 16 Z" fill="#e3a25b" stroke="#7a4a24" stroke-width="1.2" stroke-linejoin="round"/>
+  <path d="M9 12 L9.5 6 L14 10.5 Z M36 10.5 L39 6 L39.2 13 Z" fill="#f4c2b5"/>
+  <ellipse cx="22" cy="40" rx="13" ry="6" fill="#e3a25b" stroke="#7a4a24" stroke-width="1.2"/>
+  <ellipse cx="23" cy="24" rx="18" ry="15" fill="#e3a25b" stroke="#7a4a24" stroke-width="1.2"/>
+  <path d="M19 10.5 q1.5 3 0 5 M23 10 q1.5 3.5 0 5.5 M27 10.5 q1.5 3 0 5" stroke="#b5703a" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+  <ellipse cx="23" cy="31" rx="7.5" ry="5" fill="#fbe7d3"/>
+  <g class="eyes">
+    <ellipse cx="15" cy="24" rx="6.4" ry="7.2" fill="#1d1a17"/><ellipse cx="31" cy="24" rx="6.4" ry="7.2" fill="#1d1a17"/>
+    <ellipse cx="15" cy="27.6" rx="4.2" ry="2.2" fill="#5a4636"/><ellipse cx="31" cy="27.6" rx="4.2" ry="2.2" fill="#5a4636"/>
+    <circle cx="12.8" cy="21" r="2.6" fill="#fff"/><circle cx="28.8" cy="21" r="2.6" fill="#fff"/>
+    <circle cx="16.8" cy="23.6" r="1" fill="#fff"/><circle cx="32.8" cy="23.6" r="1" fill="#fff"/>
+    <path d="M12.5 29.2 q2.5 1.4 5 0 M28.5 29.2 q2.5 1.4 5 0" stroke="#fff" stroke-width=".9" fill="none" stroke-linecap="round" opacity=".85"/>
+    <path d="M9 16.2 L17.6 12.6 M28.4 12.6 L37 16.2" stroke="#7a4a24" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+  </g>
+  <path d="M21.8 29.2 h2.4 l-1.2 1.4 z" fill="#d46a6a"/>
+  <path d="M20 32 q1.5 1.4 3 0 q1.5 1.4 3 0" stroke="#7a4a24" stroke-width="1" fill="none" stroke-linecap="round"/>
+  <g class="arm">
+    <path d="M30 35 q8 -1 13 -4" stroke="#7a4a24" stroke-width="6.4" fill="none" stroke-linecap="round"/>
+    <path d="M30 35 q8 -1 13 -4" stroke="#e3a25b" stroke-width="4.2" fill="none" stroke-linecap="round"/>
+    <circle cx="44" cy="30.6" r="3.2" fill="#fbe7d3" stroke="#7a4a24" stroke-width="1.1"/>
+  </g>
+</svg>`;
+const basePrice = (p) => p.sizes ? p.sizes[0][1] : p.price;
+function priceOf(p) { return p.sizes ? p.sizes[chosenSize[p.id] || 0][1] : p.price; }
+function qtyOf(p) { const l = cart.find(x => x.k === keyOf(p)); return l ? l.q : 0; }
+function control(p) {
+  const q = qtyOf(p);
+  if (!q) return `<span class="cta">${CAT_SVG}<button type="button" class="add" data-add="${p.id}">Thêm</button></span>`;
+  return `<div class="stepper" role="group" aria-label="Số lượng ${p.name}">
+    <button type="button" data-pdec="${p.id}" aria-label="Bớt 1 ${p.name}">−</button>
+    <span aria-live="polite">${q}</span>
+    <button type="button" data-pinc="${p.id}" aria-label="Thêm 1 ${p.name}">+</button></div>`;
+}
+function card(p, inBest) {
+  const badge = inBest ? `<span class="badge rank">#${p.best} bán chạy</span>` : (p.badge ? `<span class="badge">${p.badge}</span>` : "");
+  return `
+    <article class="card"${inBest ? "" : ` id="p-${p.id}"`}>
+      <div class="art" style="${tint(p)}">${badge}${pic(p)}</div>
+      <div class="body">
+        <h3>${p.name}</h3>
+        <p class="desc">${p.desc}</p>
+        ${p.sizes ? `<span class="size-label">Kích cỡ:</span><div class="sizes" role="group" aria-label="Chọn cỡ bánh">${p.sizes.map((s, i) => `<button type="button" class="size" data-p="${p.id}" data-s="${i}" aria-pressed="${(chosenSize[p.id] || 0) === i}">${s[0]}</button>`).join("")}</div>` : `<span class="meta"><b>Kích cỡ:</b> ${p.unit}</span>`}
+        <div class="row"><span class="price">${vnd(priceOf(p))}</span>${control(p)}</div>
+      </div>
+    </article>`;
+}
+function renderGrid() {
+  // Giữ vị trí focus bàn phím khi vẽ lại thẻ (VD: Thêm → nút +, − về 0 → Thêm)
+  const a = document.activeElement, d = (a && a.dataset) || {};
+  const pid = d.add || d.pinc || d.pdec || d.p;
+  const box = a && a.closest && a.closest("#bestGrid, #grid, #boardList");
+  $("#bestGrid").innerHTML = PRODUCTS.filter(p => p.best).sort((a, b) => a.best - b.best).map(p => card(p, true)).join("");
+  const sortBy = $("#sortBy").value;
+  const sorters = {
+    // bánh kem xếp theo giá cỡ nhỏ nhất, để đổi cỡ không làm ô bánh nhảy chỗ
+    "price-asc": (a, b) => basePrice(a) - basePrice(b),
+    "price-desc": (a, b) => basePrice(b) - basePrice(a),
+    "name": (a, b) => a.name.localeCompare(b.name, "vi"),
+    "new": (a, b) => PRODUCTS.indexOf(b) - PRODUCTS.indexOf(a)
+  };
+  const q = fold($("#q").value.trim());
+  const shown = PRODUCTS.filter(p => !p.extra && (filter === "all" || p.cat === filter) && (!q || fold(p.name + " " + p.desc).includes(q)));
+  if (sorters[sortBy]) shown.sort(sorters[sortBy]);
+  $("#grid").innerHTML = shown.length ? shown.map(p => card(p, false)).join("")
+    : `<p class="no-result">Chưa có món “${esc($("#q").value.trim())}”${filter !== "all" ? " trong mục này" : ""}. Thử từ khác, hoặc gọi <a class="tel" href="tel:0900000000">0900 000 000</a> để đặt làm riêng.</p>`;
+  $("#boardList").innerHTML = PRODUCTS.filter(p => p.extra).map(p => {
+    const q = qtyOf(p);
+    const ctl = q
+      ? `<button type="button" data-pdec="${p.id}" aria-label="Bớt 1 ${p.name}">−</button><span class="q" aria-live="polite">${q}</span><button type="button" data-pinc="${p.id}" aria-label="Thêm 1 ${p.name}">+</button>`
+      : `<button type="button" data-add="${p.id}" aria-label="Thêm ${p.name} vào giỏ">+</button>`;
+    return `<li${q ? ` class="on"` : ""}><span class="nm">${p.name} (${p.unit})</span><span class="dots"></span><span class="price">${p.price.toLocaleString("vi-VN")}</span><span class="bctl">${ctl}</span></li>`;
+  }).join("");
+  if (pid && box) {
+    const g = document.getElementById(box.id);
+    const t = d.s != null ? g.querySelector(`[data-p="${pid}"][data-s="${d.s}"]`)
+      : g.querySelector(d.pdec ? `[data-pdec="${pid}"]` : `[data-pinc="${pid}"]`) || g.querySelector(`[data-add="${pid}"]`);
+    if (t) t.focus();
+  }
+}
+function changeQty(id, delta) {
+  const p = PRODUCTS.find(x => x.id === id), k = keyOf(p);
+  const i = cart.findIndex(l => l.k === k);
+  if (delta > 0) return add(id);
+  if (i < 0) return;
+  if (--cart[i].q <= 0) cart.splice(i, 1);
+  save(); renderCart();
+}
+
+function keyOf(p) { return p.sizes ? p.id + ":" + (chosenSize[p.id] || 0) : p.id; }
+function add(id) {
+  const p = PRODUCTS.find(x => x.id === id), k = keyOf(p);
+  const ex = cart.find(l => l.k === k);
+  if (ex) ex.q++; else cart.push({ k, id, s: p.sizes ? (chosenSize[id] || 0) : null, q: 1 });
+  save(); renderCart();
+  const c = $("#cartCount"); c.classList.remove("bump"); void c.offsetWidth; c.classList.add("bump");
+  if ($("#drawer").hidden) toast(`Đã thêm ${p.name}${p.sizes ? " · " + p.sizes[chosenSize[id] || 0][0].split(" · ")[0] : ""}`);
+}
+function lineInfo(l) {
+  const p = PRODUCTS.find(x => x.id === l.id);
+  const price = l.s != null ? p.sizes[l.s][1] : p.price;
+  return { p, price, sub: l.s != null ? p.sizes[l.s][0] : p.unit };
+}
+const totals = () => {
+  const items = cart.reduce((s, l) => s + lineInfo(l).price * l.q, 0);
+  const ship = items === 0 || items >= FREE_SHIP ? 0 : SHIP;
+  const disc = promo && items ? PROMOS[promo].calc(items) : 0;
+  return { items, ship, disc, all: items - disc + ship };
+};
+const hasCake = () => cart.some(l => PRODUCTS.find(p => p.id === l.id).cat === "banh-kem");
+
+function minDate() {
+  const d = new Date(); d.setDate(d.getDate() + (hasCake() ? 1 : 0));
+  const pad = (n) => String(n).padStart(2, "0");
+  return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+}
+
+let placed = null;
+function renderCart() {
+  const n = cart.reduce((s, l) => s + l.q, 0);
+  $("#cartCount").textContent = n;
+  $("#mCount").textContent = `${n} món trong giỏ`;
+  $("#mTotal").textContent = vnd(totals().all);
+  syncMbar();
+  renderGrid();
+  if (placed) {
+    $("#lines").innerHTML = `<div class="ok"><b>Đã ghi nhận đơn ${placed.code}</b><span>Cảm ơn ${esc(placed.name)}. Tổng cộng ${vnd(placed.total)}, giao ngày ${placed.date} tới ${esc(placed.addr)}.</span>
+      <span>Để tiệm xác nhận nhanh nhất, gửi đơn này cho tiệm qua Zalo hoặc gọi điện:</span>
+      <textarea id="orderText" readonly aria-label="Nội dung đơn hàng">${esc(placed.text)}</textarea>
+      <div class="acts"><button class="btn zalo" type="button" id="sendZalo">Chép đơn & mở Zalo</button><a class="btn ghost" href="tel:${TEL}">Gọi tiệm</a></div>
+      <span id="copyMsg" style="font-size:.85rem;color:var(--sage)" hidden>Đã chép đơn. Dán vào khung chat Zalo của tiệm rồi bấm gửi.</span>
+      <span style="color:var(--muted);font-size:.85rem">Đây là trang mẫu nên đơn chưa được gửi đi đâu cả.</span></div>`;
+    $("#foot").innerHTML = `<button class="btn primary" type="button" id="again">Tiếp tục mua bánh</button>`;
+    return;
+  }
+  if (!cart.length) {
+    $("#lines").innerHTML = `<div class="empty">Giỏ hàng đang trống.<br>Chọn vài chiếc bánh ở thực đơn nhé.</div>`;
+    $("#foot").innerHTML = "";
+    return;
+  }
+  $("#lines").innerHTML = cart.map((l, i) => {
+    const { p, price, sub } = lineInfo(l);
+    return `<div class="line"><div class="thumb" style="${tint(p)}">${pic(p)}</div>
+      <div style="min-width:0"><div class="name">${p.name}</div><div class="sub">${sub} · <span class="price">${vnd(price)}</span></div></div>
+      <div class="qty"><button type="button" data-dec="${i}" aria-label="Bớt 1">−</button><span>${l.q}</span><button type="button" data-inc="${i}" aria-label="Thêm 1">+</button></div></div>`;
+  }).join("");
+  const t = totals();
+  // Có bánh kem thì gợi ý phụ kiện tiệc chưa có trong giỏ
+  const extras = hasCake() ? PRODUCTS.filter(p => p.extra && !qtyOf(p)).slice(0, 5) : [];
+  if (extras.length) $("#lines").insertAdjacentHTML("beforeend", `<div class="upsell"><b>Đủ bộ cho bữa tiệc?</b><span style="font-size:.85rem;color:var(--muted)">Giao cùng chuyến với bánh kem, không tính thêm phí giao.</span>
+    <div class="opts">${extras.map(p => `<button type="button" data-add="${p.id}">+ ${p.name} · ${vnd(p.price)}</button>`).join("")}</div></div>`);
+  const prev = {};
+  document.querySelectorAll("#foot [id]").forEach(el => { if ("value" in el) prev[el.id] = el.value; });
+  const pct = Math.min(100, Math.round(t.items / FREE_SHIP * 100));
+  const pmsg = promoMsg; promoMsg = null;
+  $("#foot").innerHTML = `
+    <div class="ship-meter${t.ship ? "" : " done"}">
+      <span>${t.ship ? `Mua thêm <b class="price">${vnd(FREE_SHIP - t.items)}</b> để được miễn phí giao` : "Đơn của bạn được miễn phí giao hàng"}</span>
+      <span class="bar" aria-hidden="true"><i style="width:${pct}%"></i></span>
+    </div>
+    ${promo ? `<p class="promo-msg good">Đã áp dụng mã ${promo}: ${PROMOS[promo].label}. <button type="button" class="linkish" id="dropPromo">Bỏ mã</button></p>`
+      : `<div class="promo-row"><input id="fPromo" placeholder="Mã giảm giá" aria-label="Mã giảm giá" autocomplete="off"><button type="button" id="applyPromo">Áp dụng</button></div>`}
+    ${pmsg ? `<p class="promo-msg bad" role="alert">${pmsg}</p>` : ""}
+    <div class="sum">
+      <div><span>Tạm tính</span><span class="price">${vnd(t.items)}</span></div>
+      ${t.disc ? `<div class="disc"><span>Giảm giá (${promo})</span><span class="price">−${vnd(t.disc)}</span></div>` : ""}
+      <div><span>Phí giao hàng</span><span class="price">${t.ship ? vnd(t.ship) : "Miễn phí"}</span></div>
+      <div class="total"><span>Tổng cộng</span><span class="price">${vnd(t.all)}</span></div>
+    </div>
+    <form class="order" id="orderForm" novalidate>
+      <div class="two">
+        <label for="fName">Họ tên<input id="fName" autocomplete="name" placeholder="Nguyễn Thị Lan"></label>
+        <label for="fPhone">Số điện thoại<input id="fPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="09xx xxx xxx"></label>
+      </div>
+      <label for="fAddr">Địa chỉ giao<input id="fAddr" autocomplete="street-address" placeholder="Số nhà, đường, phường, quận"></label>
+      <div class="two">
+        <label for="fDate">Ngày nhận<input id="fDate" type="date" min="${minDate()}"></label>
+        <label for="fSlot">Khung giờ<select id="fSlot"><option>8:00 – 11:00</option><option>11:00 – 14:00</option><option>14:00 – 17:00</option><option>17:00 – 20:00</option></select></label>
+      </div>
+      <label for="fNote">Ghi chú (chữ trên bánh, nến…)<textarea id="fNote" placeholder="VD: Chúc mừng sinh nhật mẹ Hoa"></textarea></label>
+      <p class="err" id="fErr" hidden></p>
+      <button class="btn primary" type="submit" style="justify-content:center">Đặt hàng · ${vnd(t.all)}</button>
+    </form>`;
+  Object.entries(prev).forEach(([id, v]) => { const el = document.getElementById(id); if (el && v) el.value = v; });
+  if (!$("#fDate").value) $("#fDate").value = minDate();
+}
+
+function submitOrder(e) {
+  e.preventDefault();
+  const v = (id) => document.getElementById(id).value.trim();
+  const errs = [];
+  if (!v("fName")) errs.push("họ tên");
+  if (!/^0\d{9}$/.test(v("fPhone").replace(/[\s.]/g, ""))) errs.push("số điện thoại 10 chữ số bắt đầu bằng 0");
+  if (!v("fAddr")) errs.push("địa chỉ giao");
+  if (!v("fDate") || v("fDate") < minDate()) errs.push(hasCake() ? "ngày nhận từ ngày mai trở đi (bánh kem cần đặt trước 24 giờ)" : "ngày nhận từ hôm nay trở đi");
+  const err = $("#fErr");
+  if (errs.length) { err.textContent = "Vui lòng điền " + errs.join(", ") + "."; err.hidden = false; return; }
+  const [y, m, d] = v("fDate").split("-");
+  const t = totals(), code = "MAY-" + Math.floor(1000 + Math.random() * 9000), date = `${d}/${m}/${y} (${v("fSlot")})`;
+  const text = [`Đơn ${code} · Tiệm Bánh Mây`,
+    ...cart.map(l => { const { p, price, sub } = lineInfo(l); return `- ${l.q} × ${p.name} (${sub}): ${vnd(price * l.q)}`; }),
+    `Tạm tính: ${vnd(t.items)}`, ...(t.disc ? [`Giảm giá ${promo}: −${vnd(t.disc)}`] : []), `Phí giao: ${t.ship ? vnd(t.ship) : "Miễn phí"}`, `Tổng cộng: ${vnd(t.all)}`,
+    `Người nhận: ${v("fName")} · ${v("fPhone")}`, `Địa chỉ: ${v("fAddr")}`, `Nhận: ${date}`, ...(v("fNote") ? [`Ghi chú: ${v("fNote")}`] : [])].join("\n");
+  placed = { code, name: v("fName"), total: t.all, date, addr: v("fAddr"), text };
+  cart = []; promo = null; save(); try { localStorage.removeItem("may-promo"); } catch (e) {}
+  renderCart();
+  $("#drawer").scrollTop = 0;
+}
+let promoMsg = null;
+function applyPromo() {
+  const code = ($("#fPromo").value || "").trim().toUpperCase().replace(/\s/g, "");
+  if (PROMOS[code]) { promo = code; try { localStorage.setItem("may-promo", code); } catch (e) {} }
+  else promoMsg = code ? `Mã “${esc(code)}” không đúng hoặc đã hết hạn.` : "Nhập mã giảm giá trước khi bấm Áp dụng.";
+  renderCart();
+  (promo ? $("#dropPromo") : $("#fPromo"))?.focus();
+}
+// Thanh giỏ dưới đáy (điện thoại): chỉ hiện khi giỏ có món và ngăn giỏ đang đóng
+function syncMbar() {
+  const show = cart.length > 0 && $("#drawer").hidden;
+  $("#mbar").hidden = !show;
+  document.body.classList.toggle("has-mbar", show);
+}
+// Trạng thái mở cửa theo giờ Việt Nam (UTC+7), mở 6:00 – 20:00
+function openStatus() {
+  const vn = new Date(Date.now() + 7 * 3600e3), mins = vn.getUTCHours() * 60 + vn.getUTCMinutes();
+  const open = mins >= 360 && mins < 1200;
+  const txt = open ? (mins >= 1140 ? "Đang mở cửa · sắp đóng lúc 20:00" : "Đang mở cửa · đóng lúc 20:00") : "Đã đóng cửa · mở lại lúc 6:00, vẫn nhận đặt online";
+  document.querySelectorAll("[data-open-status]").forEach(el => { el.textContent = txt; el.classList.toggle("is-open", open); });
+}
+
+let tt;
+function toast(msg) { const t = $("#toast"); $("#toastMsg").textContent = msg; t.hidden = false; clearTimeout(tt); tt = setTimeout(() => t.hidden = true, 2600); }
+function openCart(open) {
+  $("#drawer").hidden = !open; $("#scrim").hidden = !open;
+  document.documentElement.classList.toggle("lock", open);
+  if (open) { $("#toast").hidden = true; $("#closeCart").focus(); }
+  syncMbar();
+}
+async function sendZalo() {
+  const text = placed ? placed.text : "";
+  let ok = false;
+  try { await navigator.clipboard.writeText(text); ok = true; } catch (e) {
+    const ta = $("#orderText"); ta.focus(); ta.select(); try { ok = document.execCommand("copy"); } catch (e2) {}
+  }
+  const m = $("#copyMsg"); m.hidden = false;
+  if (!ok) m.textContent = "Chưa chép tự động được. Hãy chọn nội dung đơn ở trên, chép lại rồi dán vào Zalo.";
+  window.open(ZALO, "_blank", "noopener");
+}
+
+document.addEventListener("click", (e) => {
+  const t = e.target.closest("button, a");
+  if (!t) return;
+  if (t.dataset.f) {
+    filter = t.dataset.f; renderFilters(); renderGrid();
+    // Đang cuộn sâu trong thực đơn thì đưa về đầu lưới bánh để thấy ngay kết quả lọc
+    const bar = $("#filterBar"), grid = $("#grid");
+    if (grid.getBoundingClientRect().top < bar.getBoundingClientRect().bottom) {
+      window.scrollTo({ top: window.scrollY + grid.getBoundingClientRect().top - bar.getBoundingClientRect().bottom - 8, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+    }
+    document.querySelector(`.chip[data-f="${filter}"]`)?.focus({ preventScroll: true });
+  }
+  else if (t.dataset.s != null && t.dataset.p) { chosenSize[t.dataset.p] = +t.dataset.s; renderGrid(); }
+  else if (t.dataset.add) add(t.dataset.add);
+  else if (t.dataset.pinc) changeQty(t.dataset.pinc, 1);
+  else if (t.dataset.pdec) changeQty(t.dataset.pdec, -1);
+  else if (t.dataset.inc != null) { cart[+t.dataset.inc].q++; save(); renderCart(); }
+  else if (t.dataset.dec != null) { const i = +t.dataset.dec; if (--cart[i].q <= 0) cart.splice(i, 1); save(); renderCart(); }
+  else if (t.id === "toTop") { window.scrollTo({ top: 0, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); $("#top").focus?.({ preventScroll: true }); }
+  else if (t.id === "openCart" || t.id === "mbar" || t.id === "toastCart") openCart(true);
+  else if (t.id === "applyPromo") applyPromo();
+  else if (t.id === "dropPromo") { promo = null; try { localStorage.removeItem("may-promo"); } catch (e) {} renderCart(); $("#fPromo")?.focus(); }
+  else if (t.id === "sendZalo") sendZalo();
+  else if (t.id === "closeCart") openCart(false);
+  else if (t.id === "again") { placed = null; renderCart(); openCart(false); }
+  else if (t.id === "ctaCake") { e.preventDefault(); filter = "banh-kem"; renderFilters(); renderGrid(); $("#menu").scrollIntoView({ behavior: "smooth" }); }
+});
+$("#sortBy").addEventListener("change", () => {
+  renderGrid();
+  const bar = $("#filterBar"), grid = $("#grid");
+  if (grid.getBoundingClientRect().top < bar.getBoundingClientRect().bottom) {
+    window.scrollTo({ top: window.scrollY + grid.getBoundingClientRect().top - bar.getBoundingClientRect().bottom - 8, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+  }
+});
+$("#scrim").addEventListener("click", () => openCart(false));
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape" && !$("#drawer").hidden) openCart(false);
+  if (e.key === "Enter" && e.target.id === "fPromo") { e.preventDefault(); applyPromo(); }
+});
+$("#q").addEventListener("input", () => renderGrid());
+document.addEventListener("submit", (e) => { if (e.target.id === "orderForm") submitOrder(e); });
+
+const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;");
+$("#credits").innerHTML = [...PRODUCTS.map(p => [p.name, p.credit]), ...GALLERY.map(g => ["Ảnh khách: " + g.cap, g.credit])]
+  .filter(([, c]) => c).map(([n, c]) => `<li>${esc(n)}: <a href="${c.url}" target="_blank" rel="noopener">ảnh</a> của ${esc(c.author)}, ${esc(c.lic)}</li>`).join("");
+$("#gallery").innerHTML = GALLERY.map(g => `<figure><img src="${g.img}" alt="${g.cap}" width="560" height="747" decoding="async"><figcaption>${g.cap}</figcaption></figure>`).join("");
+const starStr = (n) => "★★★★★".slice(0, n) + "☆☆☆☆☆".slice(0, 5 - n);
+$("#reviewGrid").innerHTML = REVIEWS.map(r => `
+  <article class="review">
+    <header><span class="avatar" aria-hidden="true">${r.name.split(" ").pop()[0]}</span>
+      <span class="who"><b>${r.name}</b><span>${r.from} · ${r.date}</span></span></header>
+    <span class="stars" aria-label="${r.stars} trên 5 sao">${starStr(r.stars)}</span>
+    <p>“${r.text}”</p>
+    <span class="ordered">Đã mua: ${r.item}</span>
+  </article>`).join("");
+const avg = REVIEWS.reduce((s, r) => s + r.stars, 0) / REVIEWS.length;
+$("#avgScore").textContent = avg.toFixed(1).replace(".", ",");
+$("#avgStars").textContent = starStr(Math.round(avg));
+$("#reviewCount").textContent = `${REVIEWS.length} đánh giá mẫu`;
+$("#countAll").textContent = PRODUCTS.filter(p => !p.extra).length;
+renderFilters(); renderGrid(); renderCart();
+openStatus(); setInterval(openStatus, 60000);
+// Đến từ sổ công thức (…#p-<id>): cuộn tới đúng ô bánh và làm nó sáng lên
+function showTarget() {
+  if (!location.hash.startsWith("#p-")) return;
+  if (!document.getElementById(location.hash.slice(1))) { filter = "all"; $("#q").value = ""; renderFilters(); renderGrid(); }
+  const el = document.getElementById(location.hash.slice(1));
+  if (!el) return;
+  el.classList.remove("hl"); void el.offsetWidth; el.classList.add("hl");
+  requestAnimationFrame(() => el.scrollIntoView({ block: "start" }));
+}
+addEventListener("hashchange", showTarget); addEventListener("load", showTarget);
+
+// Chiều cao header → vị trí ghim của thanh lọc; trạng thái "đang ghim"; ẩn nút lên đầu trang khi đang ở đầu
+const hdr = document.querySelector("header.top");
+const setHdr = () => document.documentElement.style.setProperty("--hdr", hdr.offsetHeight + "px");
+setHdr(); if ("ResizeObserver" in window) new ResizeObserver(setHdr).observe(hdr);
+const onScroll = () => {
+  const bar = $("#filterBar");
+  const stickTop = parseFloat(getComputedStyle(bar).top) || 0;
+  bar.classList.toggle("stuck", Math.abs(bar.getBoundingClientRect().top - stickTop) < 1 && $("#grid").getBoundingClientRect().top < bar.getBoundingClientRect().bottom + 30);
+  $("#toTop").classList.toggle("away", window.scrollY < 400);
+};
+addEventListener("scroll", onScroll, { passive: true }); onScroll();
+</script>

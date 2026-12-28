@@ -1,0 +1,466 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cook Bánh Mây · 50 công thức bánh ngọt, bánh Âu kèm giá nguyên liệu</title>
+<meta name="description" content="Sổ công thức của Tiệm Bánh Mây: 50 loại bánh ngọt, bánh Âu bán chạy nhất thế giới, kèm nguyên liệu, chi phí ước tính và cách làm từng bước.">
+<meta name="theme-color" content="#ece7dd">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Tiệm Bánh Mây">
+<meta property="og:title" content="Cook Bánh Mây · 50 công thức bánh">
+<meta property="og:description" content="Nguyên liệu, chi phí và cách làm 50 loại bánh ngọt, bánh Âu.">
+<meta property="og:image" content="images/croissant.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='19' fill='%23ece7dd' stroke='%237f5233' stroke-width='2'/%3E%3Ccircle cx='15' cy='22' r='5' fill='%237f5233'/%3E%3Ccircle cx='21' cy='18.5' r='6.5' fill='%237f5233'/%3E%3Ccircle cx='26' cy='23' r='4' fill='%237f5233'/%3E%3Crect x='10' y='22.5' width='20' height='4.5' rx='2.25' fill='%237f5233'/%3E%3C/svg%3E">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600;1,700&family=Lora:wght@400;500;600&family=Patrick+Hand&display=swap">
+<style>
+/* Layout: sổ công thức của tiệm — lưới thẻ bánh (ảnh 3:4), bấm vào mở trang công thức dạng thẻ giấy;
+   cuối trang là bảng giá nguyên liệu dùng chung cho mọi công thức. Cùng hệ màu vintage với trang tiệm. */
+:root {
+  --bg: #ece7dd; --surface: #f7f3eb; --ink: #272724; --muted: #66635b; --line: #d3cab9;
+  --wall: #8b918b; --wall-ink: #1e1f1c; --board: #2b2c29; --chalk: #efeadf;
+  --accent: #7f5233; --accent-soft: #e6d8c6; --on-accent: #fbf7ef; --brass: #a6814a; --sage: #5e6b55;
+  --shadow: 0 12px 28px -16px rgba(40, 30, 20, .45);
+  --f-display: "Playfair Display", Georgia, "Times New Roman", serif;
+  --f-body: "Lora", Georgia, "Times New Roman", serif;
+  --f-chalk: "Patrick Hand", "Comic Sans MS", "Segoe Print", cursive;
+  --r: 6px;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #1e1e1b; --surface: #292925; --ink: #ece6da; --muted: #aaa497; --line: #3d3c35;
+    --wall: #3f4440; --wall-ink: #ece6da; --board: #151614; --chalk: #ece6da;
+    --accent: #c8935f; --accent-soft: #3a2c20; --on-accent: #1e1e1b; --brass: #c9a46a; --sage: #a3b28f;
+    --shadow: 0 12px 28px -16px rgba(0, 0, 0, .7); color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #1e1e1b; --surface: #292925; --ink: #ece6da; --muted: #aaa497; --line: #3d3c35;
+  --wall: #3f4440; --wall-ink: #ece6da; --board: #151614; --chalk: #ece6da;
+  --accent: #c8935f; --accent-soft: #3a2c20; --on-accent: #1e1e1b; --brass: #c9a46a; --sage: #a3b28f;
+  --shadow: 0 12px 28px -16px rgba(0, 0, 0, .7); color-scheme: dark;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+img { max-width: 100%; }
+:root { padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--f-body); font-size: 16px; line-height: 1.6; }
+.wrap { max-width: 1120px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+h1, h2, h3 { font-family: var(--f-display); line-height: 1.1; text-wrap: balance; margin: 0; }
+button, input, select { font: inherit; }
+:focus-visible { outline: 3px solid var(--brass); outline-offset: 2px; border-radius: 4px; }
+.num { font-variant-numeric: tabular-nums lining-nums; }
+
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--bg); }
+header.top { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 9; background: color-mix(in srgb, var(--bg) 92%, transparent); backdrop-filter: blur(8px); border-bottom: 3px double var(--line); }
+header.top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: 12px; }
+.logo { font-family: var(--f-display); font-weight: 800; font-size: 1.35rem; color: var(--ink); text-decoration: none; white-space: nowrap; }
+.logo em { font-style: italic; color: var(--accent); }
+.back { color: var(--muted); text-decoration: none; font-size: .82rem; letter-spacing: .14em; text-transform: uppercase; white-space: nowrap; }
+.back:hover { color: var(--accent); }
+
+.intro { padding-block: 44px 20px; }
+.intro .eyebrow { font-size: .78rem; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; color: var(--accent); }
+.intro h1 { font-size: clamp(2.3rem, 6vw, 4rem); font-weight: 800; margin-top: 10px; }
+.intro p { color: var(--muted); max-width: 62ch; margin: 14px 0 0; }
+
+.tools { position: sticky; top: calc(env(safe-area-inset-top, 0px) + var(--hdr, 62px)); z-index: 5; background: var(--bg); padding-block: 12px; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; border-bottom: 1px solid var(--line); margin-bottom: 22px; }
+.tools input, .tools select { height: 42px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); border-radius: 4px; padding: 0 12px; min-width: 0; }
+.tools input { flex: 1 1 240px; }
+.tools .count { color: var(--muted); font-size: .88rem; margin-left: auto; }
+
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 20px; padding-bottom: 48px; }
+.rc { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); overflow: hidden; display: flex; flex-direction: column; text-align: left; padding: 0; color: inherit; cursor: pointer; transition: transform .22s ease, box-shadow .22s ease; }
+.rc:hover, .rc:focus-visible { box-shadow: 0 22px 36px -18px rgba(40, 28, 16, .55); }
+@media (prefers-reduced-motion: no-preference) { .rc:hover { transform: translateY(-6px); } }
+.rc .ph { position: relative; aspect-ratio: 3 / 4; width: 100%; overflow: hidden; background: var(--accent-soft); }
+.rc .ph img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: sepia(.14) saturate(.9) contrast(1.03); }
+.rc .no { position: absolute; top: 10px; left: 10px; font-family: var(--f-chalk); font-size: 1rem; background: var(--board); color: var(--chalk); padding: 2px 9px; border-radius: 3px; }
+.rc .bd { padding: 14px 16px 16px; display: grid; gap: 4px; }
+.rc h3 { font-size: 1.15rem; }
+.rc .org { color: var(--muted); font-size: .85rem; font-style: italic; }
+.rc .meta { display: flex; justify-content: space-between; gap: 8px; font-size: .85rem; margin-top: 6px; padding-top: 8px; border-top: 1px dashed var(--line); }
+.rc .meta b { font-family: var(--f-display); white-space: nowrap; }
+.empty { grid-column: 1 / -1; text-align: center; color: var(--muted); font-style: italic; padding: 40px 0; }
+
+/* Trang công thức (hộp thoại) */
+/* Cửa sổ công thức: cột trái là ảnh giữ đúng tỉ lệ gốc (không kéo giãn theo chiều cao chữ) + thông số;
+   cột phải là nguyên liệu và cách làm. Ảnh dùng bản 960 px nên không bị vỡ khi hiển thị lớn. */
+dialog { width: min(1040px, calc(100% - 24px)); max-height: calc(100% - 24px); padding: 0; border: 0; border-radius: 8px; background: var(--surface); color: var(--ink); box-shadow: 0 30px 60px -20px rgba(0,0,0,.5); overflow-y: auto; overscroll-behavior: contain; }
+dialog::backdrop { background: rgba(20, 18, 14, .55); }
+.rx { display: grid; grid-template-columns: minmax(0, 420px) minmax(0, 1fr); align-items: start; }
+.rx .side { position: sticky; top: 0; padding: 22px 0 22px 22px; display: grid; gap: 14px; }
+.rx .photo { margin: 0; border-radius: 6px; overflow: hidden; background: var(--accent-soft); box-shadow: var(--shadow); }
+.rx .photo img { display: block; width: 100%; height: auto; max-height: min(62vh, 560px); object-fit: cover; filter: sepia(.1) saturate(.92); }
+.rx .ct { padding: 24px 26px 26px; display: grid; gap: 18px; align-content: start; min-width: 0; }
+.rx .hd { display: flex; justify-content: space-between; gap: 12px; align-items: start; }
+.rx h2 { font-size: clamp(1.6rem, 4vw, 2.2rem); }
+.rx .org { color: var(--muted); font-style: italic; margin-top: 4px; }
+.x { background: transparent; border: 1px solid var(--line); color: var(--ink); border-radius: 50%; width: 38px; height: 38px; flex: none; font-size: 1.3rem; line-height: 1; cursor: pointer; }
+.facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-block: 1px solid var(--line); }
+.facts div { display: grid; align-content: start; padding: 8px 10px 8px 0; margin-right: 10px; border-right: 1px solid var(--line); min-width: 0; }
+.facts div:last-child { border-right: 0; margin-right: 0; }
+.facts span { font-size: .72rem; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+.facts b { font-family: var(--f-display); font-size: 1.1rem; }
+.rx h3 { font-size: 1.15rem; }
+.tbl-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: .92rem; }
+th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font-size: .72rem; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+td.r, th.r { text-align: right; white-space: nowrap; }
+tfoot td { font-weight: 600; border-bottom: 0; font-family: var(--f-display); font-size: 1.05rem; }
+ol.steps { margin: 0; padding-left: 1.3em; display: grid; gap: 6px; }
+ol.steps li::marker { font-family: var(--f-display); font-weight: 700; color: var(--accent); }
+.tip { font-size: .85rem; color: var(--muted); font-style: italic; margin: 0; }
+.credit { font-size: .78rem; color: var(--muted); margin: 0; }
+.buy { display: flex; justify-content: center; align-items: center; min-height: 44px; padding: 10px 16px; border-radius: 4px; background: var(--board); color: var(--chalk); font-weight: 600; text-decoration: none; text-align: center; transition: background-color .2s, color .2s; }
+.buy:hover, .buy:focus-visible { background: var(--accent); color: var(--on-accent); }
+.credit a { color: var(--accent); }
+.facts b { font-size: 1rem; line-height: 1.3; }
+@media (max-width: 820px) {
+  /* Điện thoại: tên bánh + nút đóng lên đầu và dính khi cuộn, rồi ảnh, thông số, nguyên liệu, cách làm */
+  .rx { display: flex; flex-direction: column; align-items: stretch; gap: 16px; padding-bottom: 20px; }
+  .rx .ct { display: contents; }
+  .rx .hd { order: -1; position: sticky; top: 0; z-index: 1; background: var(--surface); padding: 14px 16px 10px; border-bottom: 1px solid var(--line); }
+  .rx .ct > :not(.hd) { margin-inline: 16px; }
+  .rx .side { position: static; padding: 0 16px; }
+  .rx .photo img { max-height: 46vh; }
+}
+
+/* Bảng giá nguyên liệu */
+section.prices { background: var(--wall); color: var(--wall-ink); padding-block: 48px; }
+section.prices h2 { font-size: clamp(1.8rem, 4vw, 2.5rem); }
+section.prices p { max-width: 62ch; opacity: .9; }
+.price-grid { columns: 3 260px; column-gap: 28px; margin-top: 20px; background: var(--surface); color: var(--ink); border-radius: var(--r); padding: 18px 22px; box-shadow: var(--shadow); }
+.price-grid div { display: flex; justify-content: space-between; gap: 10px; break-inside: avoid; padding: 5px 0; border-bottom: 1px dotted var(--line); font-size: .9rem; }
+.price-grid div span:last-child { white-space: nowrap; }
+footer { padding-block: 32px 48px; color: var(--muted); font-size: .85rem; }
+footer a { color: var(--accent); }
+footer .credits { margin: 8px 0 16px; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 2px 20px; font-size: .8rem; }
+</style>
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="#">Cook <em>Bánh Mây</em></a>
+    <a class="back" href="tiem-banh-may.html">← Về tiệm bánh</a>
+  </div>
+</header>
+
+<main>
+  <section class="intro">
+    <div class="wrap">
+      <span class="eyebrow">Sổ công thức của tiệm</span>
+      <h1>50 loại bánh ngọt, bánh Âu được yêu thích nhất thế giới</h1>
+      <p>Mỗi công thức ghi ngắn gọn nguyên liệu, giá ước tính và các bước làm. Bấm vào một chiếc bánh để mở công thức. Giá nguyên liệu là giá bán lẻ ước tính tại Việt Nam, chưa gồm điện, gas và công làm; hãy cập nhật theo nơi bạn mua.</p>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <div class="tools" id="tools">
+      <input id="q" type="search" aria-label="Tìm bánh" placeholder="Tìm theo tên bánh, nước hoặc nguyên liệu…" autocomplete="off">
+      <select id="sort" aria-label="Sắp xếp">
+        <option value="rank">Thứ tự trong danh sách</option>
+        <option value="cost">Chi phí thấp → cao</option>
+        <option value="name">Tên A → Z</option>
+      </select>
+      <span class="count num" id="count"></span>
+    </div>
+    <div class="grid" id="grid"></div>
+  </div>
+
+  <section class="prices" id="gia-nguyen-lieu">
+    <div class="wrap">
+      <h2>Bảng giá nguyên liệu</h2>
+      <p>Đơn giá dùng để tính chi phí trong mọi công thức. Sửa giá trong danh sách <code>PRICE</code> của trang thì chi phí từng bánh tự tính lại.</p>
+      <div class="price-grid" id="priceGrid"></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><b>Nguồn ảnh</b> · Wikimedia Commons, dùng theo giấy phép ghi bên cạnh. Ảnh minh họa món, không phải bánh của tiệm.</p>
+    <ul class="credits" id="credits"></ul>
+    <p><a href="tiem-banh-may.html">← Về Tiệm Bánh Mây</a></p>
+  </div>
+</footer>
+
+<dialog id="dlg" aria-labelledby="dlgTitle"></dialog>
+
+<script>
+// Đơn giá ước tính (₫) theo đơn vị: g, ml hoặc quả
+const PRICE = {
+  "bot-mi": ["Bột mì đa dụng", "g", 25], "bot-banh-mi": ["Bột mì số 13 (làm bánh mì)", "g", 30], "bot-cake": ["Bột mì làm bánh bông lan", "g", 40],
+  "duong": ["Đường cát trắng", "g", 25], "duong-bot": ["Đường bột", "g", 45], "duong-nau": ["Đường nâu", "g", 50],
+  "bo": ["Bơ lạt", "g", 330], "trung": ["Trứng gà", "quả", 3500], "sua": ["Sữa tươi không đường", "ml", 35],
+  "kem-tuoi": ["Kem tươi whipping", "ml", 160], "cream-cheese": ["Cream cheese", "g", 260], "mascarpone": ["Mascarpone", "g", 480],
+  "ricotta": ["Ricotta", "g", 440], "socola": ["Sô-cô-la đen 55–70%", "g", 450], "cacao": ["Bột cacao", "g", 300],
+  "bot-hanh-nhan": ["Bột hạnh nhân", "g", 350], "hanh-nhan-lat": ["Hạnh nhân lát", "g", 350], "men": ["Men nở instant", "g", 500],
+  "bot-no": ["Bột nở (baking powder)", "g", 300], "soda": ["Baking soda", "g", 200], "vani": ["Chiết xuất vani", "ml", 1000],
+  "muoi": ["Muối", "g", 10], "tao": ["Táo", "g", 60], "dau-tay": ["Dâu tây Đà Lạt", "g", 240], "viet-quat": ["Việt quất tươi", "g", 480],
+  "chuoi": ["Chuối chín", "g", 25], "ca-rot": ["Cà rốt", "g", 25], "oc-cho": ["Quả óc chó", "g", 450], "pecan": ["Hồ đào (pecan)", "g", 700],
+  "hat-de-cuoi": ["Hạt dẻ cười", "g", 900], "hat-phi": ["Hạt phỉ", "g", 600], "mat-ong": ["Mật ong", "g", 250], "que": ["Quế bột", "g", 500],
+  "ca-phe": ["Cà phê espresso", "ml", 100], "rum": ["Rượu rum", "ml", 500], "dau-an": ["Dầu ăn", "ml", 50], "chanh": ["Chanh vàng", "quả", 15000],
+  "mut-dau": ["Mứt dâu", "g", 250], "mut-mo": ["Mứt mơ", "g", 300], "digestive": ["Bánh quy digestive", "g", 200], "bot-bap": ["Bột bắp", "g", 60],
+  "nho-kho": ["Nho khô", "g", 200], "phyllo": ["Vỏ bánh phyllo", "g", 280], "puff": ["Bột ngàn lớp làm sẵn", "g", 250],
+  "sua-chua": ["Sữa chua không đường", "g", 60], "mau-do": ["Màu thực phẩm đỏ", "ml", 2000], "cherry": ["Anh đào ngâm đóng hộp", "g", 300],
+  "sabo": ["Bánh sa-bô-chê", "g", 250], "trai-cay": ["Trái cây tươi (kiwi, chanh dây, dâu)", "g", 80], "siro": ["Siro mạch nha", "g", 150],
+  "cam": ["Cam sành", "quả", 8000], "giam": ["Giấm trắng", "ml", 30]
+};
+const C = (title, author, lic) => ({ title, author, lic, url: "https://commons.wikimedia.org/wiki/File:" + encodeURIComponent(title.replace(/ /g, "_")) });
+
+// 50 công thức. ing: [mã nguyên liệu, số lượng, ghi chú]
+const RECIPES = [
+  { id: "tiramisu", name: "Tiramisu", org: "Ý", img: "images/tiramisu.jpg", credit: C("Tiramisu in glass.jpg", "Natox", "CC BY-SA 3.0"), yield: "8 phần (khay 20×20 cm)", time: "30 phút + 6 giờ để lạnh",
+    ing: [["mascarpone", 250], ["trung", 3, "tách lòng"], ["duong", 75], ["kem-tuoi", 150], ["sabo", 200], ["ca-phe", 250], ["rum", 30], ["cacao", 15]],
+    steps: ["Pha cà phê đặc, để nguội rồi thêm rum.", "Đánh lòng đỏ với đường cách thủy đến khi bông và nhạt màu, trộn mascarpone.", "Đánh kem tươi bông mềm, trộn nhẹ vào hỗn hợp mascarpone.", "Nhúng nhanh sa-bô-chê qua cà phê, xếp xen kẽ lớp bánh và lớp kem, làm 2 lượt.", "Để lạnh ít nhất 6 giờ, rây cacao lên mặt trước khi ăn."],
+    tip: "Dùng trứng tươi và đánh cách thủy đến khoảng 70 °C cho an toàn." },
+  { id: "croissant", name: "Croissant", org: "Pháp", img: "images/croissant.jpg", credit: C("Croissants au beurre (18953292873).jpg", "Herry Wibisono", "CC0"), yield: "12 cái", time: "1 ngày (ủ lạnh qua đêm)",
+    ing: [["bot-banh-mi", 500], ["bo", 300, "250 g cán lớp"], ["sua", 150], ["duong", 60], ["men", 10], ["muoi", 10], ["trung", 1, "quét mặt"]],
+    steps: ["Nhào bột mì, sữa, 100 ml nước, đường, men, muối và 50 g bơ thành khối mịn, ủ lạnh qua đêm.", "Đập 250 g bơ lạnh thành tấm vuông rồi gói vào bột.", "Cán và gấp ba 3 lần, mỗi lần để lạnh 30 phút.", "Cán dày 4 mm, cắt tam giác, cuộn lại, ủ 2 giờ đến khi nở gấp đôi.", "Quét trứng, nướng 190 °C trong 18–20 phút."] },
+  { id: "macaron", name: "Macaron", org: "Pháp", img: "images/macaron.jpg", credit: C("Colorful Macarons (Unsplash).jpg", "Tatiana Lapina", "CC0"), yield: "24 cái", time: "2 giờ + 24 giờ ủ nhân",
+    ing: [["bot-hanh-nhan", 100], ["duong-bot", 100], ["trung", 3, "lấy lòng trắng"], ["duong", 90], ["socola", 100], ["kem-tuoi", 80]],
+    steps: ["Rây bột hạnh nhân cùng đường bột.", "Đánh lòng trắng với đường cát thành meringue bóng cứng.", "Trộn bột vào meringue đến khi hỗn hợp chảy thành dải liền.", "Bắt tròn 3,5 cm, để khô mặt 30–45 phút, nướng 150 °C trong 14 phút.", "Đổ kem tươi nóng lên sô-cô-la làm ganache, kẹp vỏ, để lạnh 24 giờ."] },
+  { id: "eclair", name: "Éclair sô-cô-la", org: "Pháp", img: "images/eclair.jpg", credit: C("Éclairs au chocolat (13190996733).jpg", "Marawder from Geneva, Switzerland", "CC BY 2.0"), yield: "12 cái", time: "1 giờ 30 phút",
+    ing: [["bot-mi", 75], ["bo", 60], ["sua", 375], ["trung", 5], ["duong", 70], ["bot-bap", 25], ["socola", 150], ["kem-tuoi", 100]],
+    steps: ["Đun 125 ml sữa, 60 ml nước và bơ đến sôi, đổ bột mì vào khuấy 2 phút cho khô bột.", "Để bớt nóng, đánh từng quả trứng vào (3 quả) đến khi bột dẻo mịn.", "Bắt thanh dài 12 cm, nướng 190 °C trong 25 phút, không mở lò.", "Nấu kem trứng: 250 ml sữa, 2 lòng đỏ, đường, bột bắp; thêm 50 g sô-cô-la.", "Bơm kem vào vỏ, nhúng mặt vào glaze sô-cô-la tan cùng kem tươi."] },
+  { id: "cheesecake", name: "Cheesecake New York", org: "Mỹ", img: "images/cheesecake.jpg", credit: C("New York Cheesecake - 12387176913.jpg", "Thriving Vegetarian", "CC BY 2.0"), yield: "10 phần (khuôn 20 cm)", time: "1 giờ 30 phút + qua đêm",
+    ing: [["digestive", 200], ["bo", 80], ["cream-cheese", 600], ["duong", 180], ["trung", 3], ["kem-tuoi", 150], ["chanh", 1], ["vani", 5], ["viet-quat", 125]],
+    steps: ["Nghiền bánh quy với bơ chảy, nén chặt đáy khuôn.", "Đánh cream cheese với đường đến mịn, thêm từng quả trứng, kem tươi, vani và vỏ chanh.", "Đổ lên đế, nướng cách thủy 150 °C trong 60 phút.", "Tắt lò, hé cửa cho bánh nguội dần 1 giờ, rồi để lạnh qua đêm.", "Nấu việt quất với 2 thìa đường làm sốt, rưới lên khi ăn."] },
+  { id: "pastel", name: "Tart trứng Bồ Đào Nha", org: "Bồ Đào Nha", img: "images/tart-trung.jpg", credit: C("Pastel de nata septembre 2015.jpg", "Claude Truong-Ngoc", "CC BY-SA 3.0"), yield: "12 cái", time: "1 giờ",
+    ing: [["puff", 300], ["sua", 250], ["kem-tuoi", 100], ["trung", 6, "lấy lòng đỏ"], ["duong", 150], ["bot-mi", 20], ["que", 2], ["chanh", 1, "lấy vỏ"]],
+    steps: ["Cuộn tròn tấm bột ngàn lớp, cắt khoanh 2 cm, ấn vào khuôn tart.", "Nấu đường với 100 ml nước, vỏ chanh và quế thành siro.", "Khuấy bột mì với sữa và kem, đun đến sánh, trộn siro rồi lòng đỏ.", "Đổ nhân đầy 3/4 khuôn.", "Nướng thật nóng 250 °C trong 12–15 phút đến khi mặt xém đốm."] },
+  { id: "profiterole", name: "Su kem (Profiterole)", org: "Pháp", img: "images/su-kem.jpg", credit: C("Cream puffs.jpg", "Fumikas Sagisavas", "CC0"), yield: "20 cái", time: "1 giờ 30 phút",
+    ing: [["bot-mi", 75], ["bo", 60], ["sua", 375], ["trung", 6], ["duong", 80], ["bot-bap", 30], ["vani", 5], ["duong-bot", 15]],
+    steps: ["Làm bột choux: đun 125 ml sữa, 60 ml nước, bơ; thêm bột mì, rồi 3 quả trứng.", "Bắt tròn 4 cm, nướng 190 °C trong 25 phút.", "Nấu kem trứng vani: 250 ml sữa, 3 lòng đỏ, đường, bột bắp, khuấy đến đặc.", "Để nguội, đánh mịn, bơm vào bánh, rắc đường bột."] },
+  { id: "black-forest", name: "Black Forest", org: "Đức", img: "images/black-forest.jpg", credit: C("3 Slices Black Forest Cake from Bryan's Grocery (41039152472).jpg", "Willis Lam", "CC BY-SA 2.0"), yield: "10 phần (khuôn 20 cm)", time: "2 giờ",
+    ing: [["bot-cake", 100], ["cacao", 40], ["trung", 5], ["duong", 160], ["bo", 50], ["kem-tuoi", 600], ["cherry", 400], ["rum", 30], ["socola", 100]],
+    steps: ["Đánh trứng với 120 g đường đến bông đặc, trộn bột mì, cacao rây và bơ chảy.", "Nướng 175 °C trong 30 phút, để nguội, cắt 3 lớp.", "Tẩm mỗi lớp bằng nước anh đào trộn rượu.", "Đánh kem tươi với 40 g đường, phết kem và xếp anh đào giữa các lớp.", "Phủ kem quanh bánh, rắc sô-cô-la bào và anh đào lên mặt."] },
+  { id: "sacher", name: "Sachertorte", org: "Áo", img: "images/sacher.jpg", credit: C("Sachertorte cake at Café Sperl, Vienna (2026).jpg", "Max263", "CC BY-SA 4.0"), yield: "12 phần (khuôn 22 cm)", time: "2 giờ",
+    ing: [["socola", 280], ["bo", 130], ["duong-bot", 50], ["duong", 100], ["trung", 6], ["bot-mi", 130], ["mut-mo", 200], ["kem-tuoi", 150]],
+    steps: ["Đánh bơ với đường bột, thêm lòng đỏ và 130 g sô-cô-la tan.", "Đánh lòng trắng với đường thành meringue, trộn xen kẽ với bột mì.", "Nướng 170 °C khoảng 55 phút, để nguội, cắt đôi.", "Phết mứt mơ ấm vào giữa và quanh bánh.", "Nấu 150 g sô-cô-la với kem tươi thành lớp phủ, rót một lần lên bánh."] },
+  { id: "strudel", name: "Strudel táo", org: "Áo", img: "images/strudel.jpg", credit: C("Wiener Apfelstrudel.jpg", "Burkhard Mücke", "CC BY-SA 4.0"), yield: "8 phần", time: "1 giờ 30 phút",
+    ing: [["bot-mi", 250], ["dau-an", 30], ["trung", 1], ["tao", 1000], ["duong", 80], ["nho-kho", 50], ["que", 5], ["bo", 80], ["chanh", 1], ["duong-bot", 20]],
+    steps: ["Nhào bột mì, 125 ml nước ấm, dầu, trứng và chút muối thành khối mềm, phết dầu, nghỉ 1 giờ.", "Thái táo mỏng, trộn đường, quế, nho khô và nước cốt chanh.", "Kéo bột trên khăn đến khi mỏng nhìn xuyên được, quét bơ chảy.", "Rải nhân, dùng khăn cuộn bánh lại, quét bơ.", "Nướng 190 °C trong 40 phút, rắc đường bột, dùng ấm."] },
+  { id: "mille-feuille", name: "Mille-feuille", org: "Pháp", img: "images/mille-feuille.jpg", credit: C("Millefoglie from the Cossetta patisserie.jpg", "Gobonobo", "CC BY-SA 4.0"), yield: "8 miếng", time: "2 giờ",
+    ing: [["puff", 500], ["sua", 500], ["trung", 4, "lấy lòng đỏ"], ["duong", 100], ["bot-bap", 40], ["bo", 30], ["vani", 5], ["duong-bot", 150]],
+    steps: ["Cán bột ngàn lớp mỏng thành 3 tấm, châm lỗ.", "Nướng kẹp giữa hai khay ở 200 °C trong 20 phút cho phẳng và giòn.", "Nấu kem trứng vani, thêm bơ khi còn ấm, để lạnh.", "Xếp 3 lớp bánh xen 2 lớp kem.", "Phủ mặt bằng đường bột hòa ít nước, cắt bằng dao răng cưa."] },
+  { id: "opera", name: "Bánh Opera", org: "Pháp", img: "images/opera.jpg", credit: C("Tartine bakery opera cake in 2007.jpg", "Arnold Gatilao", "CC BY 2.0"), yield: "12 miếng (khay 20×20 cm)", time: "3 giờ",
+    ing: [["bot-hanh-nhan", 100], ["duong-bot", 100], ["trung", 7], ["bot-mi", 30], ["bo", 220], ["duong", 150], ["ca-phe", 200], ["socola", 200], ["kem-tuoi", 150]],
+    steps: ["Làm bông lan hạnh nhân (joconde), tráng 3 tấm mỏng, nướng 220 °C trong 7 phút.", "Nấu siro đường với cà phê đặc để tẩm bánh.", "Làm kem bơ cà phê: rót siro 118 °C vào lòng đỏ đang đánh, thêm bơ mềm và cà phê.", "Xếp lớp: bánh tẩm cà phê, kem bơ, ganache; lặp lại 3 lần.", "Phủ mặt sô-cô-la bóng, để lạnh, cắt viền thẳng."] },
+  { id: "tatin", name: "Tarte Tatin", org: "Pháp", img: "images/tatin.jpg", credit: C("Tarte Tatin a la Michalak.jpg", "Shani Evenstein", "CC BY-SA 4.0"), yield: "8 phần (khuôn 24 cm)", time: "1 giờ 30 phút",
+    ing: [["tao", 1200], ["duong", 150], ["bo", 100], ["puff", 250], ["vani", 5], ["kem-tuoi", 100]],
+    steps: ["Thắng đường thành caramel vàng sậm trong chảo dùng được lò nướng, thêm bơ.", "Xếp táo cắt múi đứng sát nhau, nấu lửa vừa 15 phút.", "Phủ tấm bột ngàn lớp, nhét mép xuống quanh táo.", "Nướng 190 °C trong 30 phút.", "Để 10 phút rồi úp ngược ra đĩa, ăn ấm với kem tươi."] },
+  { id: "cannoli", name: "Cannoli", org: "Ý", img: "images/cannoli.jpg", credit: C("Cannoli siciliani (7472226896).jpg", "mat's eye", "CC BY 2.0"), yield: "12 cái", time: "1 giờ 30 phút + 1 đêm lọc ricotta",
+    ing: [["bot-mi", 250], ["bo", 30], ["duong", 25], ["trung", 1], ["rum", 50], ["dau-an", 800, "để chiên"], ["ricotta", 500], ["duong-bot", 100], ["socola", 50], ["cam", 1, "lấy vỏ"]],
+    steps: ["Nhào bột mì, bơ, đường, trứng và rượu thành khối cứng, nghỉ 1 giờ.", "Cán mỏng 2 mm, cắt tròn 10 cm, quấn quanh ống inox.", "Chiên trong dầu 180 °C đến vàng phồng, rút ống khi còn ấm.", "Lọc ricotta qua đêm cho ráo, đánh với đường bột, vỏ cam và sô-cô-la băm.", "Bơm nhân ngay trước khi ăn để vỏ giữ giòn."] },
+  { id: "pain-choco", name: "Pain au chocolat", org: "Pháp", img: "images/pain-choco.jpg", credit: C("Pain au chocolat Luc Viatour.jpg", "Luc Viatour", "CC BY-SA 3.0"), yield: "12 cái", time: "1 ngày",
+    ing: [["bot-banh-mi", 500], ["bo", 300], ["sua", 150], ["duong", 60], ["men", 10], ["muoi", 10], ["trung", 1], ["socola", 120]],
+    steps: ["Làm bột ngàn lớp có men giống croissant.", "Cán dày 4 mm, cắt hình chữ nhật 8×14 cm.", "Đặt hai thanh sô-cô-la, cuộn lại, mối nối úp xuống.", "Ủ 2 giờ, quét trứng.", "Nướng 190 °C trong 18 phút."] },
+  { id: "madeleine", name: "Madeleine", org: "Pháp", img: "images/madeleine.jpg", credit: C("Madeleines de Commercy.jpg", "Bernard Leprêtre", "CC BY-SA 2.5"), yield: "24 cái", time: "1 giờ + 3 giờ để lạnh",
+    ing: [["bot-mi", 125], ["trung", 3], ["duong", 100], ["bo", 125], ["mat-ong", 20], ["bot-no", 5], ["chanh", 1, "lấy vỏ"]],
+    steps: ["Đun bơ đến khi có màu hạt dẻ (bơ nâu), để ấm.", "Đánh trứng với đường và mật ong đến bông nhạt.", "Trộn bột mì, bột nở, vỏ chanh, rồi bơ nâu.", "Để bột lạnh ít nhất 3 giờ.", "Nướng trong khuôn vỏ sò 210 °C 5 phút, hạ 180 °C thêm 5 phút để bánh có gù."] },
+  { id: "canele", name: "Canelé", org: "Pháp", img: "images/canele.jpg", credit: C("Cannele (12559).jpg", "Rhododendrites", "CC BY-SA 4.0"), yield: "12 cái", time: "2 ngày (ủ bột 24–48 giờ)",
+    ing: [["sua", 500], ["bo", 50], ["trung", 3], ["duong", 250], ["bot-mi", 100], ["rum", 50], ["vani", 5]],
+    steps: ["Đun sữa với vani và bơ, để ấm.", "Trộn bột mì với đường, thêm trứng rồi sữa ấm, khuấy nhẹ tay.", "Thêm rum, để lạnh 24–48 giờ.", "Phết bơ (hoặc sáp ong) vào khuôn.", "Nướng 230 °C 15 phút, hạ 180 °C thêm 45 phút đến khi vỏ nâu sậm."] },
+  { id: "financier", name: "Financier", org: "Pháp", img: "images/financier.jpg", credit: C("Two rectangular financiers.jpg", "Kikaineko", "CC BY-SA 3.0"), yield: "16 cái", time: "45 phút + 1 giờ nghỉ bột",
+    ing: [["bo", 120], ["bot-hanh-nhan", 60], ["duong-bot", 140], ["bot-mi", 50], ["trung", 4, "lấy lòng trắng"], ["muoi", 1]],
+    steps: ["Đun bơ đến màu hạt dẻ, lọc, để ấm.", "Trộn bột hạnh nhân, đường bột, bột mì và muối.", "Cho lòng trắng (không đánh bông) vào khuấy đều.", "Thêm bơ nâu, để bột nghỉ 1 giờ.", "Đổ khuôn chữ nhật, nướng 200 °C trong 12 phút."] },
+  { id: "paris-brest", name: "Paris-Brest", org: "Pháp", img: "images/paris-brest.jpg", credit: C("Paris-Brest IMG 0876.JPG", "Deror_avi", "CC BY-SA 4.0"), yield: "6 cái", time: "2 giờ",
+    ing: [["bot-mi", 75], ["bo", 160], ["sua", 375], ["trung", 6], ["duong", 100], ["bot-bap", 30], ["hat-phi", 100], ["hanh-nhan-lat", 30]],
+    steps: ["Làm bột choux, bắt thành vòng 8 cm, rắc hạnh nhân lát.", "Nướng 180 °C trong 30 phút.", "Rang hạt phỉ, thắng với 50 g đường, xay mịn thành praline.", "Nấu kem trứng, để nguội, đánh cùng 100 g bơ mềm và praline.", "Cắt ngang vòng bánh, bơm kem, đậy nắp, rắc đường bột."] },
+  { id: "kouign", name: "Kouign-amann", org: "Pháp (Bretagne)", img: "images/kouign.jpg", credit: C("Kouignamann.JPG", "Haltopub", "Public domain"), yield: "12 cái", time: "4 giờ",
+    ing: [["bot-banh-mi", 400], ["men", 7], ["muoi", 8], ["bo", 250], ["duong", 200]],
+    steps: ["Nhào bột mì, 250 ml nước, men và muối; ủ 1 giờ.", "Gói 200 g bơ lạnh, cán gấp ba 2 lần.", "Lần gấp thứ ba rải đường thay bột áo, gấp thêm một lần nữa.", "Cán, cắt vuông 10 cm, gấp 4 góc vào giữa, đặt vào khuôn muffin phết bơ, ủ 40 phút.", "Nướng 200 °C trong 25 phút, gỡ khuôn ngay khi caramel còn nóng."] },
+  { id: "victoria", name: "Victoria sponge", org: "Anh", img: "images/victoria.jpg", credit: C("Victoria Sponge Cake.jpg", "Victoria Spongebob", "CC BY-SA 4.0"), yield: "8 phần (khuôn 20 cm)", time: "1 giờ",
+    ing: [["bo", 200], ["duong", 200], ["trung", 4], ["bot-cake", 200], ["bot-no", 8], ["mut-dau", 150], ["kem-tuoi", 200], ["duong-bot", 20]],
+    steps: ["Đánh bơ mềm với đường đến bông nhạt.", "Thêm từng quả trứng, rồi trộn bột mì và bột nở.", "Chia hai khuôn, nướng 180 °C trong 22 phút.", "Để nguội, phết mứt dâu lên một lớp, kem tươi đánh bông lên lớp kia.", "Úp lại, rắc đường bột."] },
+  { id: "danish", name: "Danish táo", org: "Đan Mạch", img: "images/danish.jpg", credit: C("Glazed apple Danish.jpg", "Peter Isotalo", "CC BY-SA 3.0"), yield: "12 cái", time: "1 ngày",
+    ing: [["bot-banh-mi", 500], ["bo", 300], ["sua", 150], ["duong", 80], ["men", 10], ["trung", 2], ["tao", 400], ["que", 3], ["mut-mo", 60]],
+    steps: ["Làm bột ngàn lớp có men như croissant, thêm 1 trứng vào bột.", "Xào táo thái hạt lựu với 30 g đường và quế.", "Cán bột, cắt vuông 10 cm, gấp hình chong chóng hoặc phong bì.", "Đặt nhân táo, ủ 1 giờ 30 phút, quét trứng, nướng 200 °C trong 15 phút.", "Quét mứt mơ nóng lên mặt cho bóng."] },
+  { id: "tart-chanh", name: "Tart chanh meringue", org: "Pháp", img: "images/tart-chanh.jpg", credit: C("Bread Fairy- Lemon Tarts 03.jpg", "claralieu", "CC BY 2.0"), yield: "8 phần (khuôn 22 cm)", time: "2 giờ",
+    ing: [["bot-mi", 200], ["bo", 160], ["duong-bot", 60], ["trung", 7], ["chanh", 4], ["duong", 300], ["bot-bap", 20]],
+    steps: ["Làm vỏ từ bột mì, 100 g bơ lạnh, đường bột và 1 trứng; ép khuôn, nướng sơ 180 °C trong 20 phút.", "Nấu nước cốt và vỏ 4 quả chanh với 150 g đường, 3 trứng, bột bắp đến đặc; thêm 60 g bơ.", "Đổ nhân vào vỏ, để lạnh 2 giờ.", "Đánh 3 lòng trắng với 150 g đường cách thủy, rồi đánh bông cứng (meringue Thụy Sĩ).", "Bắt meringue lên mặt, khò lửa cho xém."] },
+  { id: "brioche", name: "Brioche", org: "Pháp", img: "images/hoa-cuc.jpg", credit: C("Brioche.jpg", "David Monniaux", "CC BY-SA 3.0"), yield: "2 ổ", time: "1 ngày",
+    ing: [["bot-banh-mi", 500], ["trung", 6], ["bo", 250], ["duong", 60], ["men", 10], ["sua", 50], ["muoi", 10]],
+    steps: ["Nhào bột mì, 5 trứng, sữa, đường, men và muối trong 10 phút.", "Thêm bơ mềm từng ít, nhào đến khi bột bóng và kéo được màng.", "Ủ lạnh qua đêm.", "Chia viên, tết hoặc xếp vào khuôn, ủ 2 giờ.", "Quét trứng, nướng 180 °C trong 30 phút."] },
+  { id: "shortcake", name: "Bánh kem dâu (shortcake)", org: "Nhật Bản", img: "images/kem-dau.jpg", credit: C("Strawberry Cake I.jpg", "Karl Thomas Moore", "CC BY-SA 4.0"), yield: "8 phần (khuôn 18 cm)", time: "2 giờ",
+    ing: [["trung", 4], ["duong", 120], ["bot-cake", 100], ["bo", 20], ["sua", 30], ["kem-tuoi", 400], ["dau-tay", 400]],
+    steps: ["Đánh trứng với 90 g đường cách thủy đến bông đặc.", "Trộn nhẹ bột mì, rồi bơ và sữa ấm.", "Nướng 170 °C trong 30 phút, để nguội, cắt 2 lớp.", "Đánh kem tươi với 30 g đường, phết kem và xếp dâu cắt lát.", "Phủ kem quanh bánh, trang trí dâu nguyên quả."] },
+  { id: "red-velvet", name: "Red velvet", org: "Mỹ", img: "images/cook/red-velvet.jpg", yield: "12 phần (3 lớp, khuôn 20 cm)", time: "2 giờ",
+    ing: [["bot-cake", 300], ["cacao", 10], ["duong", 300], ["dau-an", 240], ["trung", 2], ["sua-chua", 250], ["mau-do", 15], ["soda", 5], ["giam", 5], ["cream-cheese", 400], ["bo", 115], ["duong-bot", 300], ["vani", 5]],
+    steps: ["Trộn khô: bột mì, cacao, đường, baking soda, muối.", "Trộn ướt: dầu, trứng, sữa chua pha loãng, màu đỏ, vani và giấm.", "Gộp hai phần, chia 3 khuôn, nướng 175 °C trong 25 phút.", "Đánh cream cheese với bơ mềm và đường bột làm kem phủ.", "Xếp lớp, phủ kem, rắc vụn bánh đỏ lên mặt."] },
+  { id: "carrot-cake", name: "Bánh cà rốt", org: "Anh / Mỹ", img: "images/cook/carrot-cake.jpg", yield: "10 phần (khuôn 20 cm)", time: "1 giờ 30 phút",
+    ing: [["bot-mi", 250], ["duong-nau", 200], ["dau-an", 200], ["trung", 3], ["ca-rot", 300], ["oc-cho", 100], ["que", 5], ["bot-no", 5], ["soda", 5], ["cream-cheese", 250], ["bo", 60], ["duong-bot", 150]],
+    steps: ["Bào cà rốt, rang óc chó rồi cắt nhỏ.", "Đánh trứng với đường nâu và dầu.", "Trộn bột mì, bột nở, baking soda, quế, rồi cà rốt và óc chó.", "Nướng 175 °C trong 45 phút.", "Phủ kem cream cheese đánh với bơ và đường bột."] },
+  { id: "brownie", name: "Brownie", org: "Mỹ", img: "images/cook/brownie.jpg", yield: "16 miếng (khay 20×20 cm)", time: "1 giờ",
+    ing: [["socola", 200], ["bo", 150], ["duong", 250], ["trung", 3], ["bot-mi", 80], ["cacao", 30], ["oc-cho", 80]],
+    steps: ["Đun chảy sô-cô-la cùng bơ.", "Đánh trứng với đường 3 phút, đổ hỗn hợp sô-cô-la vào.", "Trộn bột mì, cacao, chút muối, rồi óc chó.", "Nướng 175 °C trong 25 phút, giữa bánh còn hơi ẩm.", "Để nguội hẳn mới cắt."] },
+  { id: "cookie", name: "Cookie sô-cô-la chip", org: "Mỹ", img: "images/cook/cookie.jpg", yield: "24 cái", time: "1 giờ + 2 giờ để lạnh",
+    ing: [["bo", 170], ["duong-nau", 150], ["duong", 100], ["trung", 1], ["vani", 5], ["bot-mi", 280], ["soda", 5], ["muoi", 3], ["socola", 200]],
+    steps: ["Đun bơ chảy, trộn cùng hai loại đường.", "Thêm trứng, vani, rồi bột mì, baking soda và muối.", "Trộn sô-cô-la cắt khúc, để bột lạnh 2 giờ hoặc qua đêm.", "Viên 45 g, nướng 180 °C trong 11 phút.", "Để trên khay 5 phút rồi mới gắp ra."] },
+  { id: "cinnamon-roll", name: "Bánh cuộn quế", org: "Thụy Điển / Mỹ", img: "images/cook/cinnamon-roll.jpg", yield: "12 cái", time: "3 giờ",
+    ing: [["bot-banh-mi", 500], ["sua", 250], ["bo", 150], ["duong", 50], ["duong-nau", 120], ["men", 7], ["trung", 1], ["que", 15], ["cream-cheese", 100], ["duong-bot", 100]],
+    steps: ["Nhào bột mì, sữa ấm, 75 g bơ, đường, trứng, men và muối; ủ 1 giờ.", "Cán thành hình chữ nhật 30×45 cm, phết 75 g bơ mềm trộn đường nâu và quế.", "Cuộn chặt, cắt 12 khoanh, xếp khay, ủ 45 phút.", "Nướng 180 °C trong 22 phút.", "Phết kem cream cheese đường bột khi bánh còn ấm."] },
+  { id: "donut", name: "Donut", org: "Mỹ", img: "images/cook/donut.jpg", yield: "12 cái", time: "3 giờ",
+    ing: [["bot-banh-mi", 400], ["sua", 200], ["bo", 50], ["duong", 50], ["trung", 2], ["men", 7], ["dau-an", 1000, "để chiên"], ["socola", 150], ["kem-tuoi", 80]],
+    steps: ["Nhào bột mì, sữa ấm, trứng, đường, men, muối rồi thêm bơ; ủ 1 giờ.", "Cán dày 1,2 cm, cắt hình vòng.", "Ủ 40 phút trên giấy nến.", "Chiên trong dầu 175 °C, mỗi mặt 1 phút.", "Nhúng mặt vào sô-cô-la tan cùng kem tươi."] },
+  { id: "cupcake", name: "Cupcake", org: "Mỹ", img: "images/cook/cupcake.jpg", yield: "12 cái", time: "1 giờ",
+    ing: [["bot-cake", 180], ["bot-no", 6], ["bo", 230], ["duong", 150], ["trung", 2], ["sua", 120], ["vani", 5], ["duong-bot", 250], ["viet-quat", 60]],
+    steps: ["Đánh 115 g bơ với đường đến bông nhạt, thêm trứng và vani.", "Trộn xen kẽ bột mì và bột nở với sữa.", "Chia khuôn giấy 2/3, nướng 175 °C trong 18 phút.", "Đánh 115 g bơ mềm với đường bột và 2 thìa sữa làm kem bơ.", "Bắt kem lên bánh đã nguội, trang trí việt quất."] },
+  { id: "apple-pie", name: "Bánh táo (apple pie)", org: "Mỹ", img: "images/cook/apple-pie.jpg", yield: "8 phần (khuôn 23 cm)", time: "2 giờ 30 phút",
+    ing: [["bot-mi", 300], ["bo", 225], ["duong", 120], ["tao", 1000], ["que", 5], ["bot-bap", 25], ["chanh", 1], ["trung", 1]],
+    steps: ["Bóp bột mì với bơ lạnh và muối, thêm nước đá vừa kết khối, chia 2 phần, để lạnh 1 giờ.", "Trộn táo thái lát với đường, quế, bột bắp và nước cốt chanh.", "Lót một tấm bột vào khuôn, đổ nhân, phủ tấm còn lại, rạch lỗ thoát hơi.", "Quét trứng, rắc đường.", "Nướng 200 °C 20 phút, hạ 180 °C thêm 40 phút."] },
+  { id: "creme-brulee", name: "Crème brûlée", org: "Pháp", img: "images/cook/creme-brulee.jpg", yield: "6 hũ", time: "1 giờ + 4 giờ để lạnh",
+    ing: [["kem-tuoi", 500], ["trung", 6, "lấy lòng đỏ"], ["duong", 100], ["vani", 5]],
+    steps: ["Đun ấm kem tươi với vani.", "Đánh lòng đỏ với 70 g đường, rót kem ấm vào từ từ.", "Lọc, đổ vào hũ, nướng cách thủy 150 °C trong 35 phút.", "Để lạnh ít nhất 4 giờ.", "Rắc đường lên mặt, khò lửa đến khi thành lớp caramel giòn."] },
+  { id: "baklava", name: "Baklava", org: "Thổ Nhĩ Kỳ", img: "images/cook/baklava.jpg", yield: "30 miếng (khay 20×30 cm)", time: "2 giờ + ngấm qua đêm",
+    ing: [["phyllo", 500], ["bo", 250], ["hat-de-cuoi", 150], ["oc-cho", 150], ["duong", 300], ["mat-ong", 100], ["chanh", 1], ["que", 3]],
+    steps: ["Xay thô hạt dẻ cười và óc chó, trộn quế.", "Xếp 10 lá phyllo, mỗi lá quét bơ chảy.", "Rải hạt, phủ thêm 10 lá phyllo quét bơ.", "Cắt hình thoi, nướng 170 °C trong 45 phút.", "Rưới siro nguội (đường, nước, mật ong, chanh) lên bánh nóng, để ngấm qua đêm."] },
+  { id: "churros", name: "Churros", org: "Tây Ban Nha", img: "images/cook/churros.jpg", yield: "20 que", time: "45 phút",
+    ing: [["bot-mi", 150], ["bo", 30], ["duong", 80], ["muoi", 2], ["dau-an", 800, "để chiên"], ["que", 5], ["socola", 150], ["sua", 250]],
+    steps: ["Đun 250 ml nước với bơ, muối và 1 thìa đường đến sôi, đổ bột mì vào khuấy thành khối.", "Cho bột vào túi đui sao, bắt từng đoạn vào dầu 180 °C.", "Chiên vàng giòn, lăn qua đường trộn quế.", "Đun sữa với sô-cô-la thành sốt đặc để chấm."] },
+  { id: "muffin", name: "Muffin việt quất", org: "Mỹ", img: "images/cook/muffin.jpg", yield: "12 cái", time: "45 phút",
+    ing: [["bot-mi", 280], ["bot-no", 10], ["duong", 180], ["dau-an", 80], ["bo", 60], ["trung", 2], ["sua-chua", 200], ["viet-quat", 200], ["chanh", 1, "lấy vỏ"]],
+    steps: ["Trộn khô: bột mì, bột nở, muối, đường, vỏ chanh.", "Trộn ướt: trứng, sữa chua, dầu, bơ chảy.", "Gộp nhanh tay, chỉ trộn đến khi vừa hết bột khô.", "Thêm việt quất, chia khuôn thật đầy.", "Nướng 200 °C 5 phút, hạ 180 °C thêm 18 phút."] },
+  { id: "banana-bread", name: "Bánh mì chuối", org: "Mỹ", img: "images/cook/banana-bread.jpg", yield: "10 lát (khuôn 23×13 cm)", time: "1 giờ 15 phút",
+    ing: [["chuoi", 400], ["bo", 110], ["duong-nau", 150], ["trung", 2], ["bot-mi", 200], ["soda", 5], ["vani", 5], ["oc-cho", 60]],
+    steps: ["Nghiền kỹ chuối chín.", "Trộn bơ chảy, đường nâu, trứng và vani vào chuối.", "Thêm bột mì, baking soda, chút muối và óc chó.", "Đổ khuôn, nướng 175 °C trong 55–60 phút.", "Để nguội trong khuôn 10 phút rồi lấy ra."] },
+  { id: "lava-cake", name: "Bánh sô-cô-la tan chảy", org: "Pháp / Mỹ", img: "images/cook/lava-cake.jpg", yield: "4 cái", time: "30 phút",
+    ing: [["socola", 120], ["bo", 100], ["trung", 4, "2 nguyên quả + 2 lòng đỏ"], ["duong", 60], ["bot-mi", 25], ["cacao", 5]],
+    steps: ["Phết bơ và rắc cacao vào 4 khuôn.", "Đun chảy sô-cô-la cùng bơ.", "Đánh trứng và lòng đỏ với đường đến bông nhạt, trộn sô-cô-la rồi bột mì.", "Nướng 220 °C trong 10–12 phút, viền chín, giữa còn rung.", "Úp ra đĩa ngay, ăn kèm kem vani."] },
+  { id: "pavlova", name: "Pavlova", org: "Úc / New Zealand", img: "images/cook/pavlova.jpg", yield: "8 phần", time: "2 giờ 30 phút",
+    ing: [["trung", 4, "lấy lòng trắng"], ["duong", 220], ["bot-bap", 10], ["giam", 5], ["vani", 5], ["kem-tuoi", 300], ["trai-cay", 400]],
+    steps: ["Đánh lòng trắng đến bông mềm, thêm đường từng thìa đến khi bóng cứng.", "Trộn bột bắp, giấm và vani.", "Tạo đế tròn 22 cm trên giấy nến, giữa hơi lõm.", "Nướng 120 °C trong 1 giờ 20 phút, tắt lò để bánh nguội trong lò.", "Trước khi ăn phủ kem tươi đánh bông và trái cây."] },
+  { id: "swiss-roll", name: "Bánh cuộn (Swiss roll)", org: "Châu Âu", img: "images/cook/swiss-roll.jpg", yield: "10 lát", time: "1 giờ + 1 giờ để lạnh",
+    ing: [["trung", 4], ["duong", 120], ["bot-cake", 80], ["sua", 30], ["dau-an", 30], ["kem-tuoi", 250], ["dau-tay", 200]],
+    steps: ["Đánh trứng với 90 g đường đến bông đặc.", "Trộn bột mì, rồi sữa và dầu.", "Tráng khay 30×40 cm, nướng 180 °C trong 12 phút.", "Cuộn bánh còn ấm cùng giấy nến cho định hình, để nguội.", "Mở ra, phết kem tươi đánh với 30 g đường, xếp dâu, cuộn lại và để lạnh 1 giờ."] },
+  { id: "pound-cake", name: "Bánh bơ (pound cake)", org: "Anh", img: "images/cook/pound-cake.jpg", yield: "10 lát (khuôn 23×13 cm)", time: "1 giờ 30 phút",
+    ing: [["bo", 225], ["duong", 225], ["trung", 4], ["bot-mi", 225], ["vani", 5], ["chanh", 1, "lấy vỏ"]],
+    steps: ["Đánh bơ mềm với đường trong 5 phút.", "Thêm từng quả trứng, vani và vỏ chanh.", "Trộn bột mì vừa đều.", "Nướng 165 °C trong 60–70 phút.", "Xiên que vào giữa, que ra sạch là bánh chín."] },
+  { id: "waffle", name: "Waffle Bỉ", org: "Bỉ", img: "images/cook/waffle.jpg", yield: "8 cái", time: "2 giờ",
+    ing: [["bot-mi", 300], ["sua", 300], ["bo", 120], ["trung", 2], ["duong", 30], ["men", 7], ["dau-tay", 200], ["kem-tuoi", 150]],
+    steps: ["Pha men với sữa ấm.", "Trộn bột mì, đường, muối, sữa men, lòng đỏ và bơ chảy.", "Ủ 1 giờ, rồi trộn nhẹ lòng trắng đánh bông.", "Nướng trong khuôn waffle nóng 4–5 phút.", "Rắc đường bột, ăn cùng dâu và kem tươi."] },
+  { id: "crepe", name: "Crêpe", org: "Pháp", img: "images/cook/crepe.jpg", yield: "12 cái", time: "1 giờ",
+    ing: [["bot-mi", 125], ["trung", 2], ["sua", 300], ["bo", 25], ["duong", 20], ["mut-dau", 120]],
+    steps: ["Trộn bột mì, đường, muối với trứng, đổ sữa từ từ cho khỏi vón.", "Thêm bơ chảy, để bột nghỉ 30 phút.", "Tráng mỏng trên chảo nóng phết bơ, mỗi mặt 1 phút.", "Gấp tư, ăn với mứt, đường và chanh hoặc sô-cô-la."] },
+  { id: "basque", name: "Basque cheesecake", org: "Tây Ban Nha", img: "images/cook/basque.jpg", yield: "8 phần (khuôn 18 cm)", time: "1 giờ + 4 giờ để lạnh",
+    ing: [["cream-cheese", 500], ["duong", 150], ["trung", 3], ["kem-tuoi", 250], ["bot-mi", 15]],
+    steps: ["Đánh cream cheese với đường đến mịn.", "Thêm từng quả trứng, rồi kem tươi và bột mì rây.", "Lót khuôn bằng giấy nến vò nhàu, để giấy cao hơn thành khuôn.", "Nướng 220 °C trong 25–30 phút đến khi mặt cháy sậm, giữa còn rung.", "Để nguội rồi để lạnh 4 giờ."] },
+  { id: "pecan-pie", name: "Bánh hồ đào (pecan pie)", org: "Mỹ", img: "images/cook/pecan-pie.jpg", yield: "8 phần (khuôn 23 cm)", time: "2 giờ",
+    ing: [["bot-mi", 180], ["bo", 160], ["pecan", 200], ["duong-nau", 150], ["siro", 200], ["trung", 3], ["vani", 5]],
+    steps: ["Làm vỏ bột bơ (bột mì, 120 g bơ lạnh, nước đá), lót khuôn, để lạnh 30 phút.", "Khuấy trứng, đường nâu, siro, 40 g bơ chảy, vani và chút muối.", "Rải hồ đào vào vỏ, rót nhân lên.", "Nướng 175 °C trong 50 phút đến khi nhân đông lại.", "Để nguội hẳn cho nhân se rồi mới cắt."] },
+  { id: "panettone", name: "Panettone", org: "Ý", img: "images/cook/panettone.jpg", yield: "1 ổ 1 kg", time: "2 ngày",
+    ing: [["bot-banh-mi", 500], ["trung", 6, "lấy lòng đỏ"], ["bo", 180], ["duong", 150], ["men", 10], ["mat-ong", 30], ["nho-kho", 150], ["cam", 2, "lấy vỏ"], ["vani", 5]],
+    steps: ["Ngày 1: nhào một nửa bột mì với men, nước, một phần đường và lòng đỏ; ủ qua đêm.", "Ngày 2: thêm phần bột, đường, lòng đỏ còn lại, mật ong, vani; nhào rồi thêm bơ mềm.", "Trộn nho khô và vỏ cam, cho vào khuôn giấy, ủ đến khi nở gấp 3.", "Nướng 170 °C trong 50 phút.", "Xiên que treo ngược bánh cho nguội để khỏi xẹp."] },
+  { id: "scone", name: "Scone", org: "Anh", img: "images/cook/scone.jpg", yield: "8 cái", time: "40 phút",
+    ing: [["bot-mi", 350], ["bot-no", 15], ["bo", 85], ["duong", 40], ["sua", 175], ["trung", 1], ["mut-dau", 120], ["kem-tuoi", 150]],
+    steps: ["Bóp bột mì, bột nở, muối với bơ lạnh đến khi tơi như cát.", "Thêm đường và sữa, trộn nhanh thành khối mềm.", "Ấn dày 3 cm, cắt tròn 6 cm, quét trứng.", "Nướng 220 °C trong 12 phút.", "Ăn ấm với mứt dâu và kem tươi đánh đặc."] },
+  { id: "clafoutis", name: "Clafoutis anh đào", org: "Pháp", img: "images/cook/clafoutis.jpg", yield: "6 phần (khuôn 24 cm)", time: "1 giờ",
+    ing: [["cherry", 400], ["trung", 3], ["duong", 80], ["bot-mi", 60], ["sua", 250], ["bo", 20], ["vani", 5]],
+    steps: ["Phết bơ vào khuôn, xếp anh đào.", "Đánh trứng với đường, thêm bột mì, rồi sữa và vani.", "Rót hỗn hợp lên quả.", "Nướng 180 °C trong 35–40 phút đến khi phồng và vàng.", "Rắc đường bột, ăn ấm."] },
+  { id: "angel-food", name: "Angel food cake", org: "Mỹ", img: "images/cook/angel-food.jpg", yield: "12 phần (khuôn ống 25 cm)", time: "1 giờ 30 phút",
+    ing: [["trung", 12, "lấy lòng trắng"], ["duong", 300], ["bot-cake", 120], ["vani", 5], ["chanh", 1, "lấy nước cốt"]],
+    steps: ["Rây bột mì với một nửa lượng đường 3 lần.", "Đánh lòng trắng với nước cốt chanh đến bông mềm, thêm phần đường còn lại đến khi bóng.", "Rây bột vào, trộn nhẹ tay để giữ bọt khí.", "Đổ vào khuôn ống không phết dầu, nướng 175 °C trong 40 phút.", "Úp ngược khuôn cho nguội hoàn toàn rồi mới gỡ bánh."] }
+];
+// Nguồn ảnh cho 25 ảnh mới (images/cook/*)
+const COOK_CREDITS = {
+  "red-velvet": C("Red velvet cake slice.jpg", "~Twon~ (Flickr)", "CC BY 2.0"),
+  "carrot-cake": C("Carrot cake slice and latte - Saltmarsh Farmhouse & Cafe 2024-12-19.jpg", "Andy Li", "CC0"),
+  "brownie": C("Chocolate brownies without table.jpg", "Lyzzy", "CC BY-SA 3.0"),
+  "cookie": C("Choc-Chip-Cookie.jpg", "Evan-Amos", "Public domain"),
+  "cinnamon-roll": C("Homemade Cinnamon rolls 01.jpg", "Pannet", "CC BY 4.0"),
+  "donut": C("Glazed doughnut (1387333).jpg", "Không rõ tác giả", "CC0"),
+  "cupcake": C("Blueberry cupcakes w maple frosting (5757044402).jpg", "Jessica Fiess-Hill", "CC BY 2.0"),
+  "apple-pie": C("Apple pie slice.jpg", "stu_spivack", "CC BY-SA 2.0"),
+  "creme-brulee": C("Crème brûlée w. whipped cream.jpg", "Lindsey40186", "CC BY-SA 4.0"),
+  "baklava": C("Baklava - Turkish special, 80-ply.JPEG", "Kultigin", "Public domain"),
+  "churros": C("Churros en vasos en Londres - A Taste of Spain.jpg", "Garry Knight", "CC BY-SA 2.0"),
+  "muffin": C("Blueberry muffins, whole and partial.jpg", "SKopp", "CC BY-SA 3.0"),
+  "banana-bread": C("Banana bread slices.jpg", "Shisma", "CC BY 4.0"),
+  "lava-cake": C("Chocolate lava cake.jpg", "sanctumsolitude", "CC BY 2.0"),
+  "pavlova": C("Pavlova dessert.JPG", "Hazel Fowler", "Public domain"),
+  "swiss-roll": C("Fresh strawberry roll cake - Ikigai Coffee 2024-03-31.jpg", "Andy Li", "CC0"),
+  "pound-cake": C("Almond pound cake, angled profile.jpg", "Kimberly Vardeman", "CC BY 2.0"),
+  "waffle": C("Waffle with Strawberries and Whipped Cream @ Ti Amo Café (6652239081).jpg", "andrewarchy", "CC BY 2.0"),
+  "crepe": C("Crepes dsc07085.jpg", "David Monniaux", "CC BY-SA 3.0"),
+  "basque": C("San Sebastian Cheesecake.jpg", "Stolbovsky", "CC BY-SA 3.0"),
+  "pecan-pie": C("Pecan pie, November 2010.jpg", "Joe Hakim", "CC BY 2.0"),
+  "panettone": C("Panettone - Nicolettone 2017 - IMG 7085 (31752542285).jpg", "N i c o l a", "CC BY 2.0"),
+  "scone": C("Scone with clotted cream and jam - Dyke Road Park Cafe 2025-08-10.jpg", "Andy Li", "CC0"),
+  "clafoutis": C("Clafoutis cerises.jpg", "Popo le Chien", "CC BY-SA 4.0"),
+  "angel-food": C("Angel food cake texture.jpg", "boviate", "CC BY-SA 2.0")
+};
+
+const $ = (s) => document.querySelector(s);
+const vnd = (n) => Math.round(n / 500) * 500 === 0 ? "< 500 ₫" : (Math.round(n / 500) * 500).toLocaleString("vi-VN") + " ₫";
+// Công thức trùng món đã có trên thực đơn tiệm nhưng khác id
+const SHOP_ID = { pastel: "tart-trung", profiterole: "su-kem", brioche: "hoa-cuc", shortcake: "kem-dau" };
+const hdOf = (r) => "images/cook/hd/" + r.id + ".jpg";  // bản 960 px cho cửa sổ công thức
+const lineCost =([k, q]) => PRICE[k] ? PRICE[k][2] * q : 0;
+const costOf = (r) => r.ing.reduce((s, l) => s + lineCost(l), 0);
+const qtyText = ([k, q]) => { const u = PRICE[k][1]; return u === "quả" ? `${q} quả` : `${q.toLocaleString("vi-VN")} ${u}`; };
+const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;");
+RECIPES.forEach((r, i) => { r.rank = i + 1; r.cost = costOf(r); if (!r.credit && COOK_CREDITS[r.id]) r.credit = COOK_CREDITS[r.id]; });
+
+function render() {
+  const q = $("#q").value.trim().toLowerCase();
+  const by = $("#sort").value;
+  let list = RECIPES.filter(r => !q || [r.name, r.org, ...r.ing.map(([k]) => PRICE[k][0])].join(" ").toLowerCase().includes(q));
+  list = list.slice().sort(by === "cost" ? (a, b) => a.cost - b.cost : by === "name" ? (a, b) => a.name.localeCompare(b.name, "vi") : (a, b) => a.rank - b.rank);
+  $("#count").textContent = `${list.length} / ${RECIPES.length} công thức`;
+  $("#grid").innerHTML = list.length ? list.map(r => `
+    <button class="rc" type="button" data-id="${r.id}">
+      <span class="ph"><img src="${r.img}" alt="${esc(r.name)}" loading="lazy" decoding="async"><span class="no">#${r.rank}</span></span>
+      <span class="bd"><h3>${esc(r.name)}</h3><span class="org">${esc(r.org)}</span>
+        <span class="meta"><span>${esc(r.time.split(" + ")[0])}</span><b class="num">≈ ${vnd(r.cost)}</b></span></span>
+    </button>`).join("") : `<p class="empty">Không tìm thấy công thức phù hợp.</p>`;
+}
+
+function open(id) {
+  const r = RECIPES.find(x => x.id === id); if (!r) return;
+  const c = r.credit;
+  $("#dlg").innerHTML = `
+    <div class="rx">
+      <div class="side">
+        <figure class="photo"><img src="${hdOf(r)}" alt="${esc(r.name)}" decoding="async" onerror="this.onerror=null;this.src='${r.img}'"></figure>
+        <div class="facts"><div><span>Khẩu phần</span><b>${esc(r.yield)}</b></div><div><span>Thời gian</span><b>${esc(r.time)}</b></div><div><span>Chi phí</span><b class="num">≈ ${vnd(r.cost)}</b></div></div>
+        <a class="buy" href="tiem-banh-may.html#p-${SHOP_ID[r.id] || r.id}">Lười làm? Đặt tiệm làm sẵn →</a>
+        ${c ? `<p class="credit">Ảnh: <a href="${c.url}" target="_blank" rel="noopener">${esc(c.author)}</a>, ${esc(c.lic)}, Wikimedia Commons</p>` : ""}
+      </div>
+      <div class="ct">
+        <div class="hd"><div><h2 id="dlgTitle">${esc(r.name)}</h2><div class="org">${esc(r.org)} · #${r.rank} trong danh sách</div></div>
+          <button class="x" type="button" data-close aria-label="Đóng công thức">×</button></div>
+        <div><h3>Nguyên liệu</h3>
+          <div class="tbl-wrap"><table>
+            <thead><tr><th>Nguyên liệu</th><th class="r">Lượng</th><th class="r">Giá ước tính</th></tr></thead>
+            <tbody>${r.ing.map(l => `<tr><td>${esc(PRICE[l[0]][0])}${l[2] ? ` <span style="color:var(--muted)">(${esc(l[2])})</span>` : ""}</td><td class="r num">${qtyText(l)}</td><td class="r num">${vnd(lineCost(l))}</td></tr>`).join("")}</tbody>
+            <tfoot><tr><td>Tổng</td><td></td><td class="r num">≈ ${vnd(r.cost)}</td></tr></tfoot>
+          </table></div></div>
+        <div><h3>Cách làm</h3><ol class="steps">${r.steps.map(s => `<li>${esc(s)}</li>`).join("")}</ol></div>
+        ${r.tip ? `<p class="tip">Lưu ý: ${esc(r.tip)}</p>` : ""}
+      </div>
+    </div>`;
+  const d = $("#dlg");
+  if (typeof d.showModal === "function") d.showModal(); else d.setAttribute("open", "");
+  d.querySelector("[data-close]").focus();
+}
+
+document.addEventListener("click", (e) => {
+  const card = e.target.closest(".rc"); if (card) return open(card.dataset.id);
+  if (e.target.closest("[data-close]")) $("#dlg").close();
+});
+$("#dlg").addEventListener("click", (e) => { if (e.target === e.currentTarget) e.currentTarget.close(); });
+$("#q").addEventListener("input", render);
+$("#sort").addEventListener("change", render);
+
+$("#priceGrid").innerHTML = Object.values(PRICE).sort((a, b) => a[0].localeCompare(b[0], "vi"))
+  .map(([n, u, p]) => `<div><span>${esc(n)}</span><span class="num">${u === "quả" ? p.toLocaleString("vi-VN") + " ₫ / quả" : (p * (u === "g" || u === "ml" ? 100 : 1)).toLocaleString("vi-VN") + " ₫ / 100 " + u}</span></div>`).join("");
+
+$("#credits").innerHTML = RECIPES.filter(r => r.credit).map(r => `<li>${esc(r.name)}: <a href="${r.credit.url}" target="_blank" rel="noopener">ảnh</a> của ${esc(r.credit.author)}, ${esc(r.credit.lic)}</li>`).join("");
+const hdr = document.querySelector("header.top");
+const setHdr = () => document.documentElement.style.setProperty("--hdr", hdr.offsetHeight + "px");
+setHdr(); if ("ResizeObserver" in window) new ResizeObserver(setHdr).observe(hdr);
+render();
+</script>

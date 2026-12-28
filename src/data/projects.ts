@@ -38,4 +38,11 @@ export const PROJECTS: Project[] = [
     color: 'linear-gradient(160deg,#bfe3ee,#3b8fa8 60%,#13242e)',
     description: 'Khóa học thuật toán cho người mới: sơ đồ chạy từng bước, code Python và bài tập LeetCode',
   },
+  {
+    name: 'Tiệm Bánh Mây',
+    href: '/tiem-banh-may/',
+    emoji: '🥐',
+    color: 'linear-gradient(160deg,#f3ece0,#c99a6b 55%,#7f5233)',
+    description: 'Website mẫu cho tiệm bánh: thực đơn, giỏ hàng và trang 50 công thức bánh',
+  },
 ];
