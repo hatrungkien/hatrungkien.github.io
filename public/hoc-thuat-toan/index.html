@@ -1,0 +1,1098 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Học thuật toán từ số 0</title>
+<meta name="description" content="Khóa học thuật toán bằng tiếng Việt cho người mới bắt đầu. Mỗi bài có sơ đồ chuyển động chạy từng bước cùng code Python, giải thích dễ hiểu, bài tập LeetCode kèm gợi ý và lời giải. Trông như một tấm bản đồ khảo sát với lộ trình 10 tuần. Algorithm course, algorithm visualizer, LeetCode roadmap in Vietnamese.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;700;800&family=Overpass+Mono:wght@400;600&display=swap">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E%F0%9F%A7%AD%3C/text%3E%3C/svg%3E">
+<style>.top .back{font-size:20px;line-height:1;padding:4px 8px;border-radius:8px}.top .back:hover{background:var(--line)}</style>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fbfbf2,#0d1c24);--sea:light-dark(#bfe3ee,#17414f);--ink:light-dark(#13242e,#eaf1ec);--soft:light-dark(#47585f,#a9bcc0);--line:light-dark(#d9d8c4,#2a3f49);--brown:light-dark(#a8551b,#e59a5c);--mag:light-dark(#d6127e,#ff5fb0);--on:light-dark(#fff,#0d1c24);--cmp:light-dark(#f6d3b3,#6b3d1b);--ok:light-dark(#bfe3ee,#1f5b6e);--card:light-dark(#fff,#132731);--sans:Overpass,system-ui,sans-serif;--mono:"Overpass Mono",ui-monospace,Menlo,monospace}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:68px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 var(--sans);overflow-x:clip}
+h1,h2,h3{line-height:1.12;font-weight:800;margin:0;text-wrap:balance}h1{font-size:clamp(34px,6vw,52px)}h2{font-size:clamp(25px,3.6vw,34px)}h3{font-size:20px;line-height:1.25}
+p{margin:0;max-width:68ch}a{color:inherit}code{font:.92em var(--mono);overflow-wrap:anywhere}[hidden]{display:none!important}
+.band{padding:clamp(32px,5vw,64px) max(5vw,16px)}.in{max-width:1160px;margin:auto}
+button,.btn,select{font:700 16px/1.2 var(--sans);min-height:44px;color:var(--ink);background:var(--card);border:1.5px solid var(--ink);border-radius:6px;padding:9px 14px;cursor:pointer}
+.btn{display:inline-flex;align-items:center;text-decoration:none}.go{background:var(--mag);border-color:var(--mag);color:var(--on)}
+:focus-visible{outline:3px solid var(--mag);outline-offset:2px}
+pre{margin:0;overflow-x:auto;font:14px/1.6 var(--mono);tab-size:4}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>.top{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1.5px solid var(--ink);padding:7px max(5vw,16px)}.top .in{display:flex;gap:12px;align-items:center;justify-content:space-between}.top a{font-weight:800;text-decoration:none;white-space:nowrap;flex:none}.top select{flex:0 1 340px;text-overflow:ellipsis}</style>
+<header class="top"><div class="in"><a class="back" href="/ideas/" aria-label="Quay về Ideas" title="Quay về Ideas">←</a><a href="#ban-do" style="margin-right:auto">Bản đồ khóa học</a><select id="jump" aria-label="Chuyển tới bài"></select></div></header>
+<main id="home">
+<style>
+.hero{position:relative;background:var(--sea)}#map{display:block;width:100%;height:min(76vh,620px);touch-action:manipulation;cursor:pointer}
+.leg{background:var(--bg);padding:26px max(5vw,16px) 24px}.leg h1+p{margin:12px 0 18px}.acts{display:flex;flex-wrap:wrap;gap:10px}
+.note{font-size:15px;color:var(--soft);margin-top:14px}
+@media(min-width:900px){.leg{position:absolute;left:max(5vw,16px);top:50%;transform:translateY(-50%);width:410px;padding:30px;border:1.5px solid var(--ink)}}
+@media(max-width:899px){#map{height:44vh;min-height:300px}}</style>
+<section class="hero"><div class="leg"><h1>Học thuật toán từ số 0</h1><p>Mỗi bài có một sơ đồ chuyển động chạy từng bước, đi cùng từng dòng code. Sau đó là bài tập LeetCode có gợi ý và lời giải.</p><div class="acts"><a class="btn go" id="start" href="#python">Bắt đầu bài đầu tiên</a><button id="newmap">Bản đồ khác</button></div><p class="note" id="mapnote">Thuật toán BFS đang tìm đường trên bản đồ. Chạm vào bản đồ để thêm hoặc bớt nước.</p></div><canvas id="map" role="img" aria-label="Thuật toán BFS lan ra trên bản đồ rồi vẽ đường ngắn nhất tránh các hồ nước"></canvas></section>
+<style>
+.how ol{list-style:none;margin:24px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:22px 32px}.how li{border-top:3px solid var(--brown);padding-top:12px}.how li b{display:block;font-size:19px;margin-bottom:4px}
+#parts{margin-top:30px;border-left:5px solid var(--mag);margin-left:10px}.part{padding:0 0 38px 28px;position:relative}.part:last-child{padding-bottom:0}.part::before{content:"";position:absolute;left:-14px;top:3px;width:13px;height:13px;border:5px solid var(--mag);border-radius:50%;background:var(--bg)}
+.part>p{color:var(--soft);margin:4px 0 14px}.part h3 span{font-weight:600;color:var(--brown);margin-left:6px;font-size:16px}
+.les{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:10px}.les a{display:block;background:var(--card);border:1.5px solid var(--line);border-radius:6px;padding:13px 15px;text-decoration:none}.les a:hover{border-color:var(--mag)}.les b{display:block;line-height:1.3}.les span{font-size:15px;color:var(--soft);line-height:1.4;display:block;margin-top:3px}.les i{font-style:normal;font-weight:700;font-size:14px;color:var(--brown);display:block;margin-top:6px}</style>
+<section class="band how"><div class="in"><h2>Mỗi bài học theo bốn bước</h2><ol><li><b>Xem sơ đồ</b>Bấm "Tiếp" từng bước. Đoán bước sau trước khi bấm.</li><li><b>Kể lại</b>Tự nói cách làm bằng lời của mình, chưa cần code.</li><li><b>Làm bài tập</b>Tự nghĩ 20 phút, bí thì mở gợi ý, rồi mới mở lời giải.</li><li><b>Viết lại sau 2 ngày</b>Đóng lời giải và tự viết lại từ đầu. Bước này giúp nhớ lâu nhất.</li></ol></div></section>
+<section class="band" id="lo-trinh" style="padding-top:0"><div class="in"><h2>Lộ trình 10 tuần</h2><p style="margin-top:10px" id="sum"></p><div id="parts"></div></div></section>
+<style>.guess{background:var(--sea)}#hints{margin-top:22px;columns:2 340px;column-gap:40px}#hints a{display:flex;justify-content:space-between;gap:16px;align-items:center;min-height:48px;padding:8px 0;border-bottom:1.5px solid var(--ink);text-decoration:none;break-inside:avoid;line-height:1.35}#hints b{text-align:right;flex:0 0 42%}</style>
+<section class="band guess"><div class="in"><h2>Đọc đề, đoán thuật toán</h2><p style="margin-top:10px">Bên trái là dấu hiệu trong đề. Bên phải là cách nên thử đầu tiên.</p><div id="hints"></div></div></section>
+<section class="band"><div class="in"><h2>Những gì chưa có ở đây</h2><p style="margin-top:12px">Không khóa nào dạy hết mọi thuật toán. Ở đây là những thuật toán nền tảng hay gặp nhất trên LeetCode và khi phỏng vấn. Học xong, bạn có thể tìm hiểu tiếp: Floyd-Warshall, A*, cây phân đoạn (segment tree), cây Fenwick, thành phần liên thông mạnh, luồng cực đại và quy hoạch động trên cây.</p></div></section>
+</main>
+<style>
+.lh{background:var(--sea);padding-bottom:26px}.lh p{margin-top:8px;font-size:19px}
+.lab2{display:grid;gap:20px;grid-template-columns:minmax(0,1fr)}@media(min-width:900px){.lab2{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:start}}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}.tabs button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.stage{background:var(--card);border:1.5px solid var(--ink);border-radius:6px;overflow:hidden}#svg{display:block;width:100%;height:auto;max-height:62vh}
+#cap{padding:14px 16px;border-top:1.5px solid var(--line);min-height:7.2em;line-height:1.5}
+.ctl{display:grid;grid-template-columns:1fr 1.3fr 1fr;gap:8px;padding:0 16px 12px}.ctl2{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;padding:0 16px 14px;font-size:15px}.ctl2 button,.ctl2 select{font-size:15px}
+#seek{flex:1 1 120px;accent-color:var(--mag);height:44px;margin:0}
+.key{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:14px;color:var(--soft);margin-top:10px}.key i{display:inline-block;width:14px;height:14px;border-radius:3px;border:1.5px solid var(--ink);margin-right:6px;vertical-align:-2px}
+.code{background:var(--card);border:1.5px solid var(--ink);border-radius:6px;padding:12px 0}.code div{padding:0 16px;width:max-content;min-width:100%}.code .on{background:var(--mag);color:var(--on)}.code .on *{color:inherit}
+.kw{color:var(--mag);font-weight:600}.cm{color:var(--brown)}.st{color:light-dark(#1c6f86,#7cc7da)}
+#svg text{font:700 14px var(--sans);fill:var(--ink);text-anchor:middle;dominant-baseline:central}#svg .sm text{font-size:11px;font-weight:600;fill:var(--soft)}#svg .lab text{font-size:12.5px;font-weight:600;fill:var(--soft);text-anchor:start}#svg .lab.b text{fill:var(--ink);font-weight:700}#svg .lab.mid text,#svg .big.mid text{text-anchor:middle}#svg .big text{font-size:15px;text-anchor:start}#svg .num text{font-size:13px;text-anchor:end}#svg .ptr text{font-size:13px;fill:var(--mag)}#svg .ptr2 text{font-size:13px;fill:var(--brown)}#svg .dist text{font-size:14px;fill:var(--brown);font-weight:800}
+#svg g.k{transition:transform .35s ease,opacity .3s}#svg rect,#svg circle{fill:var(--card);stroke:var(--ink);stroke-width:1.5;transition:fill .25s,width .35s,height .35s}#svg .ok rect,#svg .ok circle{fill:var(--ok)}#svg .cmp rect,#svg .cmp circle{fill:var(--cmp);stroke:var(--brown)}#svg .cur rect,#svg .cur circle{fill:var(--mag);stroke:var(--mag)}#svg .cur.s text{fill:var(--on)}#svg .dim{opacity:.32}
+#svg .wall rect,#svg .water rect{fill:var(--sea);stroke:var(--sea)}#svg .land rect{fill:var(--cmp);stroke:var(--brown)}#svg .seen rect{fill:light-dark(#fde3f1,#4a2039);stroke:var(--line)}
+#svg path{fill:none;stroke:var(--soft);stroke-width:2;stroke-linejoin:round}#svg .ok path{stroke:light-dark(#1c7f99,#7cc7da);stroke-width:5}#svg .cur path{stroke:var(--mag);stroke-width:5}#svg .s text.wt,#svg .ptr text,#svg .ptr2 text,#svg .sm text,#svg .lab text,#svg .dist text{paint-order:stroke;stroke:var(--card);stroke-width:4px}#svg .s text.wt{font-size:13px;fill:var(--ink)}
+</style>
+<article id="lesson" hidden>
+<section class="band lh" style="padding-top:28px"><div class="in"><h1 id="lt"></h1><p id="ls"></p></div></section>
+<section class="band" style="padding-top:28px;padding-bottom:20px"><div class="in"><h2>Hình dung</h2><p id="la" style="margin:12px 0 28px"></p>
+<div class="tabs" id="tabs"></div><div class="lab2"><div><div class="stage"><svg id="svg" aria-hidden="true"><g id="ge"></g><g id="gn"></g></svg><div id="cap" aria-live="polite"></div><div class="ctl"><button id="prev">Lùi</button><button id="play" class="go">Chạy</button><button id="next">Tiếp</button></div><div class="ctl2"><input type="range" id="seek" min="0" value="0" aria-label="Bước"><span id="cnt"></span><select id="spd" aria-label="Tốc độ"><option value="2600">Chậm</option><option value="1700" selected>Vừa</option><option value="800">Nhanh</option></select><button id="rnd">Đổi dữ liệu</button></div></div>
+<div class="key"><span><i style="background:var(--mag)"></i>đang xét</span><span><i style="background:var(--cmp)"></i>đang so hoặc chờ</span><span><i style="background:var(--ok)"></i>đã xong, đúng</span><span><i style="opacity:.35"></i>đã loại</span></div></div>
+<pre class="code" id="code" tabindex="0" aria-label="Code"></pre></div></div></section>
+<style>.two{display:grid;gap:32px 48px;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr))}.two h2{font-size:24px;margin-bottom:10px}.two ol,.two ul{margin:0;padding-left:1.25em}.two li{margin:7px 0}.two li::marker{color:var(--brown);font-weight:800}.cx{display:flex;flex-wrap:wrap;gap:6px 30px;margin:0 0 8px}.cx div{font-size:15px;color:var(--soft)}.cx b{display:block;font-size:23px;line-height:1.25;color:var(--ink)}</style>
+<section class="band" style="padding-top:20px"><div class="in two"><div><h2>Các bước</h2><ol id="lb"></ol></div><div><h2>Khi nào dùng</h2><ul id="lw"></ul></div><div><h2>Tốn bao nhiêu</h2><div class="cx" id="lx"></div><p id="lxw"></p></div><div><h2>Lỗi hay gặp</h2><ul id="le"></ul></div></div></section>
+<style>.pr{background:var(--sea)}.pb{background:var(--card);border:1.5px solid var(--ink);border-radius:6px;margin-top:16px;padding:18px}.pb .h{display:flex;gap:12px;align-items:flex-start;justify-content:space-between}.pb .m{font-size:15px;color:var(--soft);margin:4px 0 10px}.pb .m b{color:var(--brown)}.pb .m a{color:var(--mag);font-weight:700;display:inline-block;padding:4px 0}
+.pb details{border-top:1.5px solid var(--line);margin-top:12px}.pb summary{font-weight:700;cursor:pointer;padding:11px 0 0;min-height:44px}.pb details>p{margin:6px 0 10px}.pb pre{border:1.5px solid var(--line);border-radius:6px;padding:12px;margin:8px 0}.pb label{display:flex;gap:8px;align-items:center;font-size:15px;font-weight:700;white-space:nowrap;min-height:44px;cursor:pointer}.pb label{flex:none}.pb input{flex:none;width:22px;height:22px;accent-color:var(--mag);margin:0}.pb .cp{font-size:15px}
+.nav{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}</style>
+<section class="band pr"><div class="in"><h2>Bài tập LeetCode</h2><p style="margin-top:8px">Làm từ trên xuống. Lời giải viết bằng Python, dán thẳng vào LeetCode được.</p><div id="pl"></div></div></section>
+<section class="band" style="padding-block:28px"><div class="in nav" id="nav"></div></section>
+</article>
+<script>
+{
+// Mỗi sơ đồ sinh ra danh sách khung hình {s: các hình vẽ, c: lời giải thích, l: dòng code đang chạy}.
+// Hình có cùng key ở hai khung liền nhau sẽ tự trượt từ chỗ cũ sang chỗ mới.
+const W=360, ANIMS={};
+const box=(k,x,y,w,h,t,c='')=>({k,t:'box',x,y,w,h,v:t,c});
+const circ=(k,x,y,r,t,c='')=>({k,t:'circ',x,y,r,v:t,c});
+const tx=(k,x,y,t,c='')=>({k,t:'tx',x,y,v:t,c});
+const seg=(k,x1,y1,x2,y2,c='',dir=0,v='')=>({k,t:'seg',x1,y1,x2,y2,c,dir,v});
+const R=n=>Math.floor(Math.random()*n);
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=R(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
+const film=fn=>{const F=[];fn((l,c,s)=>F.push({l:[].concat(l),c,s:s.flat(9).filter(Boolean)}));return F};
+
+function arr(a,o={}){
+  const n=a.length,w=Math.min(o.w||42,(W-12)/n),x0=o.x??(W-w*n)/2,y=o.y??40,k=o.k||'a',S=[],used={};
+  a.forEach((v,i)=>{S.push(box(k+(o.ids?o.ids[i]:i),x0+i*w+2,y,w-4,34,v,o.st?o.st(i)||'':''));
+    if(o.idx!==0)S.push(tx(k+'i'+i,x0+i*w+w/2,y-8,i,'sm'))});
+  for(const [nm,i] of Object.entries(o.p||{})){if(i==null||i<-1||i>n)continue;const r=used[i]=(used[i]??-1)+1;
+    S.push(tx('p'+k+nm,Math.max(8+nm.length*4,Math.min(W-10-nm.length*4,x0+i*w+w/2)),y+50+r*15,(r?'':'↑ ')+nm,'ptr'))}
+  return S}
+function bars(it,o={}){const n=it.length,w=(W-20)/n,m=Math.max(...it.map(b=>b.v)),H=o.H||130,S=[];
+  it.forEach((b,i)=>{const h=22+b.v/m*(H-22);S.push(box('b'+b.id,10+i*w+3,H+14-h,w-6,h,b.v,'bar '+(o.st?o.st(i,b)||'':'')))});
+  const used={};for(const [nm,i] of Object.entries(o.p||{})){if(i==null||i<0||i>=n)continue;const r=used[i]=(used[i]??-1)+1;S.push(tx('p'+nm,10+i*w+w/2,H+32+r*15,(r?'':'↑ ')+nm,'ptr'))}
+  return S}
+function chips(k,label,items,y,c='',o={}){const w=o.w||28,x=o.x||96;
+  return [tx('L'+k,8,y+18,label,'lab'),...items.map((v,i)=>box(k+(o.key?o.key(v,i):i),x+i*(w+4),y,w,26,v,'chip '+(typeof c=='function'?c(v,i):c)))]}
+function graph(P,E,o={}){const S=[];
+  for(const [a,b,w] of E){const [x1,y1]=P[a],[x2,y2]=P[b],d=Math.hypot(x2-x1,y2-y1),r=o.r||17,ux=(x2-x1)/d,uy=(y2-y1)/d;
+    S.push(seg('e'+a+'_'+b,x1+ux*r,y1+uy*r,x2-ux*r,y2-uy*r,o.es?o.es(a,b)||'':'',o.dir,w??''))}
+  for(const n in P){S.push(circ('n'+n,P[n][0],P[n][1],o.r||17,o.nt?o.nt(n):n,o.ns?o.ns(n)||'':''));
+    if(o.nl&&o.nl(n)!=null)S.push(tx('nl'+n,P[n][0]+(o.lx||0),P[n][1]+(P[n][1]<60?-29:31),o.nl(n),o.nlc||'sm'))}
+  return S}
+function grid(M,o){const S=[],s=o.s||36,x0=o.x??(W-s*M[0].length)/2,y0=o.y??8;
+  M.forEach((r,i)=>r.forEach((v,j)=>S.push(box((o.k||'g')+i+'_'+j,x0+j*s+1,y0+i*s+1,s-2,s-2,o.t?o.t(i,j,v):v,o.st?o.st(i,j,v)||'':''))));return S}
+const set=a=>'{'+[...a].join(', ')+'}';
+
+ANIMS.python=[{n:'Cộng dồn một dãy số',h:190,code:`nums = [4, 2, 7, 1]
+total = 0
+for x in nums:
+    if x > 3:
+        total = total + x
+print(total)`,run:()=>film(f=>{const a=[4,2,7,1];let t='',x='';
+  const s=(i,c)=>[arr(a,{y:30,st:j=>j==i?(c||'cur'):j<i?'dim':'',p:i>=0&&i<4?{x:i}:{}}),chips('v','total',[t],112),chips('x','x',[x],148)];
+  f(1,'<b>nums</b> là một dãy gồm 4 số. Mỗi số nằm ở một vị trí, đánh số từ <b>0</b>.',s(-1));
+  t=0;f(2,'Tạo một chiếc hộp tên <b>total</b>, bỏ số 0 vào. Đó gọi là biến.',s(-1));
+  a.forEach((v,i)=>{x=v;f(3,`<b>for</b> nghĩa là lặp: lần này <b>x</b> nhận giá trị ${v}.`,s(i));
+    const ok=v>3;f(4,`<b>if</b> nghĩa là nếu: ${v} có lớn hơn 3 không? ${ok?'Có, nên chạy phần thụt vào.':'Không, nên bỏ qua phần thụt vào.'}`,s(i,ok?'ok':'cmp'));
+    if(ok){t+=v;f(5,`Lấy total cũ cộng ${v}, rồi cất lại vào hộp: total = <b>${t}</b>.`,s(i,'ok'))}});
+  f(6,`Hết dãy, in ra kết quả: <b>${t}</b>.`,s(9))})}];
+
+ANIMS.bigo=[{n:'Bốn tốc độ tăng',h:236,code:`# O(1): lấy ngay một phần tử
+x = nums[0]
+# O(log n): mỗi bước bỏ đi một nửa
+while n > 1: n = n // 2
+# O(n): xem từng phần tử một lần
+for a in nums: print(a)
+# O(n²): với mỗi phần tử, xem lại tất cả
+for a in nums:
+    for b in nums: print(a, b)`,run:()=>film(f=>{const row=(n,hi)=>{const v=[1,Math.log2(n),n,n*n],nm=['O(1)','O(log n)','O(n)','O(n²)'];
+  return [tx('n',8,24,'Dữ liệu có n = '+n+' phần tử','big'),v.map((q,i)=>[tx('m'+i,8,58+i*46,nm[i],'lab b'),tx('q'+i,W-8,58+i*46,q.toLocaleString('vi')+' bước','num'),box('r'+i,8,69+i*46,Math.max(3,q/1024*(W-16)),14,'',i==hi?'cur bar':i==3?'cmp bar':'ok bar')])]};
+  f([],'Ta đếm <b>số bước</b> phải làm khi dữ liệu có 4 phần tử. Lúc này cách nào cũng nhanh.',row(4));
+  f([],'Dữ liệu tăng gấp đôi, thành 8.',row(8));f([],'Gấp đôi nữa, thành 16. Cách O(n²) bắt đầu bỏ xa các cách khác.',row(16));
+  f([],'Với 32 phần tử: O(n) cần 32 bước, O(n²) cần tới 1.024 bước.',row(32));
+  f([1,2],'<b>O(1)</b>: dữ liệu to đến đâu cũng chỉ một bước, như lật đúng trang đã biết số.',row(32,0));
+  f([3,4],'<b>O(log n)</b>: dữ liệu gấp đôi chỉ tốn thêm một bước. Một triệu phần tử cần khoảng 20 bước.',row(32,1));
+  f([5,6],'<b>O(n)</b>: dữ liệu gấp đôi thì số bước gấp đôi. Thường là một vòng lặp.',row(32,2));
+  f([7,8,9],'<b>O(n²)</b>: dữ liệu gấp đôi thì số bước gấp <b>bốn</b>. Thường là hai vòng lặp lồng nhau.',row(32,3))})}];
+
+ANIMS.linear=[{n:'Tìm từng ô một',h:130,rnd:1,code:`def find(nums, target):
+    for i in range(len(nums)):
+        if nums[i] == target:
+            return i
+    return -1`,run:r=>film(f=>{const a=r?shuffle([3,8,5,1,9,6,2,7]).slice(0,7):[8,3,5,1,9,6,2],t=r?(R(4)?a[1+R(6)]:4):9;
+  const s=(i,c)=>[arr(a,{y:58,st:j=>j<i?'dim':j==i?c||'cur':'',p:i>=0&&i<7?{i}:{}}),tx('t',8,22,'Cần tìm: '+t,'big')];
+  f(1,`Tìm số <b>${t}</b> trong một dãy lộn xộn. Ta không biết nó ở đâu, nên phải xem lần lượt.`,s(-1));
+  for(let i=0;i<7;i++){if(a[i]==t){f([3,4],`Ô ${i} chứa đúng số ${t}. Trả về vị trí <b>${i}</b> và dừng ngay.`,s(i,'ok'));return}
+    f([2,3],`Ô ${i} là ${a[i]}, không phải ${t}. Đi tiếp.`,s(i))}
+  f(5,`Đã xem hết mà không thấy ${t}. Trả về <b>-1</b>, nghĩa là không có.`,s(7))})}];
+
+ANIMS.hash=[{n:'Two Sum với cuốn sổ',h:176,code:`def two_sum(nums, target):
+    seen = {}
+    for i, x in enumerate(nums):
+        need = target - x
+        if need in seen:
+            return [seen[need], i]
+        seen[x] = i`,run:()=>film(f=>{const a=[4,9,1,6,3],t=10,seen=[];
+  const s=(i,need,hit)=>[tx('t',8,18,'Tổng cần tìm: '+t,'big'),arr(a,{y:46,st:j=>hit!=null&&(j==i||a[j]==hit)?'ok':j==i?'cur':'',p:i>=0?{i}:{}}),
+    tx('need',W-8,18,need==null?'':'Cần gặp: '+need,'num'),chips('h','Cuốn sổ',seen.map(q=>q[0]+' → '+q[1]),132,v=>hit!=null&&v.startsWith(hit+' ')?'ok':'',{w:60,x:78,key:v=>v})];
+  f([1,2],'Tìm hai số có tổng 10. Ta mang theo một <b>cuốn sổ</b> (dict) ghi "số nào nằm ở vị trí nào".',s(-1));
+  for(let i=0;i<a.length;i++){const n=t-a[i],h=seen.find(q=>q[0]==n);
+    f([3,4],`Đang cầm số ${a[i]}. Để đủ 10 thì cần số <b>${n}</b>.`,s(i,n));
+    if(h){f([5,6],`Tra sổ: ${n} đã gặp ở vị trí ${h[1]}. Đáp án là <b>[${h[1]}, ${i}]</b>.`,s(i,n,n));return}
+    seen.push([a[i],i]);f(7,`Tra sổ không thấy ${n}. Ghi ${a[i]} vào sổ rồi đi tiếp.`,s(i,n))}})}];
+
+ANIMS.twoptr=[{n:'Tìm cặp có tổng cho trước',h:150,code:`def two_sum(nums, target):
+    left, right = 0, len(nums) - 1
+    while left < right:
+        total = nums[left] + nums[right]
+        if total == target:
+            return [left, right]
+        if total < target:
+            left += 1
+        else:
+            right -= 1`,run:()=>film(f=>{const a=[1,3,4,6,8,11,15],t=14;let l=0,r=6;
+  const s=(c)=>[tx('t',8,20,'Tổng cần tìm: '+t,'big'),tx('sum',W-8,20,c==0?'':`${a[l]} + ${a[r]} = ${a[l]+a[r]}`,'num'),arr(a,{y:60,st:j=>j<l||j>r?'dim':j==l||j==r?c||'cur':'',p:{left:l,right:r}})];
+  f([1,2],'Dãy đã xếp từ nhỏ đến lớn. Đặt <b>left</b> ở đầu và <b>right</b> ở cuối.',s(0));
+  while(l<r){const q=a[l]+a[r];if(q==t){f([5,6],`Tổng đúng bằng ${t}. Xong: vị trí <b>${l}</b> và <b>${r}</b>.`,s('ok'));return}
+    f([3,4],`${a[l]} + ${a[r]} = ${q}, ${q<t?'nhỏ hơn':'lớn hơn'} ${t}.`,s('cmp'));
+    if(q<t){l++;f([7,8],`Cần tổng lớn hơn, nên dời <b>left</b> sang số lớn hơn. Số ${a[l-1]} bị loại hẳn.`,s())}else{r--;f([9,10],`Cần tổng nhỏ hơn, nên dời <b>right</b> sang số nhỏ hơn. Số ${a[r+1]} bị loại hẳn.`,s())}}})}];
+
+ANIMS.window=[{n:'Khung cố định',h:140,code:`def max_sum(nums, k):
+    total = sum(nums[:k])
+    best = total
+    for i in range(k, len(nums)):
+        total += nums[i]
+        total -= nums[i - k]
+        best = max(best, total)
+    return best`,run:()=>film(f=>{const a=[2,5,1,8,3,4,1],k=3;let t=8,b=8;
+  const s=(l,inn,out)=>[tx('t',8,20,'Tổng khung: '+t,'big'),tx('b',W-8,20,'Lớn nhất: '+b,'num'),arr(a,{y:60,st:j=>j==inn?'ok':j==out?'cmp':j>=l&&j<l+k?'cur':''})];
+  f([1,2,3],'Tìm 3 số liền nhau có tổng lớn nhất. Khung đầu tiên có tổng 2 + 5 + 1 = <b>8</b>.',s(0));
+  for(let i=k;i<a.length;i++){const o=t;t+=a[i]-a[i-k];const nb=t>b;b=Math.max(b,t);f([4,5,6,7],`Khung dời một ô: thêm ${a[i]}, bớt ${a[i-k]}. Tổng mới ${o} + ${a[i]} − ${a[i-k]} = <b>${t}</b>.${nb?' Kỷ lục mới!':''}`,s(i-k+1,i,i-k))}
+  f(8,`Kết quả là <b>${b}</b>. Mỗi lần dời chỉ tốn 2 phép tính, dù khung dài bao nhiêu.`,s(4))})},
+{n:'Khung co giãn',h:140,code:`def longest_unique(s):
+    window = set()
+    left = best = 0
+    for right in range(len(s)):
+        while s[right] in window:
+            window.remove(s[left])
+            left += 1
+        window.add(s[right])
+        best = max(best, right - left + 1)
+    return best`,run:()=>film(f=>{const a=[...'abcadbe'];let l=0,b=0,w=new Set;
+  const s=(r,c)=>[tx('t',8,20,'Trong khung: '+[...w].join(' '),'big'),tx('b',W-8,20,'Dài nhất: '+b,'num'),arr(a,{y:60,st:j=>j==r?c||'cur':j>=l&&j<r?'ok':j<l?'dim':'',p:r>=0?{left:l,right:r}:{}})];
+  f([1,2,3],'Tìm đoạn dài nhất <b>không có chữ nào lặp lại</b>.',s(-1));
+  a.forEach((c,r)=>{while(w.has(c)){f(5,`Chữ "${c}" đã có trong khung. Phải bỏ bớt từ bên trái.`,s(r,'cmp'));w.delete(a[l]);l++;f([6,7],`Bỏ "${a[l-1]}" ra, <b>left</b> tiến một ô.`,s(r,'cmp'))}
+    w.add(c);b=Math.max(b,r-l+1);f([8,9],`Nhận "${c}" vào khung. Khung đang dài <b>${r-l+1}</b>.`,s(r))});
+  f(10,`Đoạn dài nhất có <b>${b}</b> chữ khác nhau.`,s(6))})}];
+
+ANIMS.prefix=[{n:'Dựng bảng tổng rồi trả lời',h:200,code:`pre = [0]
+for x in nums:
+    pre.append(pre[-1] + x)
+
+def range_sum(left, right):
+    return pre[right + 1] - pre[left]`,run:()=>film(f=>{const a=[3,1,4,2,5,6],p=[0];
+  const s=(i,A,B)=>[tx('la',8,16,'nums','lab b'),arr(a,{y:40,x:62,st:j=>A!=null?(j>=A&&j<=B?'ok':''):j==i?'cur':''}),tx('lb',8,110,'pre','lab b'),arr(p,{y:130,k:'q',x:20,st:j=>A!=null?(j==B+1?'cur':j==A?'cmp':''):j==i+1?'cur':''})];
+  f(1,'Bảng <b>pre</b> bắt đầu bằng 0: chưa lấy số nào thì tổng là 0.',s(-1));
+  a.forEach((v,i)=>{p.push(p[i]+v);f([2,3],`Tổng cũ ${p[i]} cộng thêm ${v}, ghi <b>${p[i+1]}</b>.`,s(i))});
+  f([5,6],'Hỏi: tổng từ vị trí 2 đến 4 là bao nhiêu? Lấy tổng 5 số đầu, trừ đi tổng 2 số đầu.',s(-1,2,4));
+  f(6,'pre[5] − pre[2] = 15 − 4 = <b>11</b>. Đúng bằng 4 + 2 + 5, mà chỉ cần một phép trừ.',s(-1,2,4))})}];
+
+ANIMS.binary=[{n:'Mỗi lần bỏ một nửa',h:160,rnd:1,code:`def search(nums, target):
+    left, right = 0, len(nums) - 1
+    while left <= right:
+        mid = (left + right) // 2
+        if nums[mid] == target:
+            return mid
+        if nums[mid] < target:
+            left = mid + 1
+        else:
+            right = mid - 1
+    return -1`,run:r=>film(f=>{const a=[2,5,8,12,16,23,38,45,56,72,91],t=r?(R(5)?a[R(11)]:[3,20,60][R(3)]):56;let l=0,h=10;
+  const s=(m,c)=>[tx('t',8,20,'Cần tìm: '+t,'big'),tx('c',W-8,20,'Còn lại: '+Math.max(0,h-l+1)+' số','num'),arr(a,{y:58,st:j=>j<l||j>h?'dim':j==m?c||'cur':'',p:{left:l,right:h,mid:m}})];
+  f([1,2],`Dãy đã xếp tăng dần, 11 số. Vùng cần tìm là cả dãy.`,s());
+  while(l<=h){const m=(l+h)>>1;f([3,4],`Nhìn số ở giữa: vị trí ${m}, giá trị <b>${a[m]}</b>.`,s(m));
+    if(a[m]==t){f([5,6],`Đúng số ${t}! Trả về vị trí <b>${m}</b>.`,s(m,'ok'));return}
+    if(a[m]<t){l=m+1;f([7,8],`${a[m]} nhỏ hơn ${t}, nên mọi số bên trái cũng quá nhỏ. Bỏ hết nửa trái.`,s())}else{h=m-1;f([9,10],`${a[m]} lớn hơn ${t}, nên mọi số bên phải cũng quá lớn. Bỏ hết nửa phải.`,s())}}
+  f(11,`Vùng tìm kiếm đã rỗng. ${t} không có trong dãy, trả về <b>-1</b>.`,s())})}];
+
+ANIMS.recursion=[{n:'Giai thừa 4!',h:240,code:`def fact(n):
+    if n == 1:
+        return 1
+    return n * fact(n - 1)`,run:()=>film(f=>{const st=[];const s=(hi,c)=>[tx('t',8,18,'Chồng lời gọi hàm','lab b'),st.map((q,i)=>[box('s'+i,70,192-i*42,220,36,q,i==hi?c||'cur':'')])];
+  for(let n=4;n>=1;n--){st.push(`fact(${n})`);f(n==4?1:4,n==4?'Tính 4! = 4 × 3 × 2 × 1. Ta gọi <b>fact(4)</b>.':`fact(${n+1}) chưa tính được ngay, nó phải chờ <b>fact(${n})</b>. Lời gọi mới đặt lên trên.`,s(st.length-1))}
+  f([2,3],'<b>Điểm dừng</b>: fact(1) trả lời được ngay, bằng 1. Không gọi thêm nữa.',s(3,'ok'));
+  let v=1;for(let n=2;n<=4;n++){st.pop();const o=v;v*=n;st[st.length-1]=`fact(${n}) = ${n} × ${o} = ${v}`;f(4,`Lời gọi trên cùng xong và biến mất. fact(${n}) nhận ${o}, tính ra <b>${v}</b>.`,s(st.length-1,'ok'))}
+  f(4,'Chồng đã gỡ hết. Kết quả: 4! = <b>24</b>.',s(0,'ok'))})}];
+
+const mk=r=>(r?Array.from({length:7},()=>1+R(20)):[7,3,9,2,12,5,8]).map((v,id)=>({v,id}));
+ANIMS.basicsort=[{n:'Nổi bọt',h:180,rnd:1,code:`def bubble_sort(a):
+    n = len(a)
+    for end in range(n - 1, 0, -1):
+        for j in range(end):
+            if a[j] > a[j + 1]:
+                a[j], a[j + 1] = a[j + 1], a[j]`,run:r=>film(f=>{const a=mk(r);let done=7;const s=(x,y,c)=>bars(a,{st:i=>i>=done?'ok':i==x||i==y?c||'cmp':'',p:x!=null?{j:x}:{}});
+  f(1,'So từng cặp đứng cạnh nhau. Cặp nào sai thứ tự thì đổi chỗ.',s());
+  for(let e=6;e>0;e--){let sw=0;for(let j=0;j<e;j++){const A=a[j].v,B=a[j+1].v;if(A>B){f(5,`${A} lớn hơn ${B}: sai thứ tự.`,s(j,j+1));[a[j],a[j+1]]=[a[j+1],a[j]];sw=1;f(6,`Đổi chỗ ${A} và ${B}.`,s(j,j+1,'cur'))}else f(5,`${A} không lớn hơn ${B}: để yên.`,s(j,j+1))}
+    done=e;f(3,`Hết một lượt, số lớn nhất còn lại (<b>${a[e].v}</b>) đã "nổi" về cuối.`,s());if(!sw)break}
+  done=0;f(3,'Cả dãy đã xếp xong.',s())})},
+{n:'Chọn',h:180,rnd:1,code:`def selection_sort(a):
+    for i in range(len(a) - 1):
+        low = i
+        for j in range(i + 1, len(a)):
+            if a[j] < a[low]:
+                low = j
+        a[i], a[low] = a[low], a[i]`,run:r=>film(f=>{const a=mk(r);let d=0;const s=(m,j)=>bars(a,{st:i=>i<d?'ok':i==m?'cur':i==j?'cmp':'',p:{low:m,j}});
+  f(1,'Mỗi lượt tìm số nhỏ nhất trong phần chưa xếp, rồi đưa nó lên đầu.',s());
+  for(let i=0;i<6;i++){let m=i;for(let j=i+1;j<7;j++){f([4,5],`Nhỏ nhất đang là ${a[m].v}. So với ${a[j].v}.`,s(m,j));if(a[j].v<a[m].v){m=j;f(6,`${a[j].v} nhỏ hơn, nên nó là số nhỏ nhất mới.`,s(m))}}
+    const v=a[m].v;[a[i],a[m]]=[a[m],a[i]];d=i+1;f(7,`Đưa <b>${v}</b> về vị trí ${i}. Phần bên trái đã xếp xong.`,s())}
+  d=7;f(7,'Số cuối cùng tự nằm đúng chỗ. Xong.',s())})},
+{n:'Chèn',h:180,rnd:1,code:`def insertion_sort(a):
+    for i in range(1, len(a)):
+        x = a[i]
+        j = i - 1
+        while j >= 0 and a[j] > x:
+            a[j + 1] = a[j]
+            j -= 1
+        a[j + 1] = x`,run:r=>film(f=>{const a=mk(r);const s=(e,x)=>bars(a,{st:i=>i==x?'cur':i<e?'ok':''});
+  f(1,'Giống xếp bài trên tay: rút lá tiếp theo rồi chèn vào đúng chỗ trong phần đã xếp.',s(1));
+  for(let i=1;i<7;i++){let j=i;const x=a[i].v;f([2,3],`Lấy số <b>${x}</b> ra để chèn.`,s(i,i));
+    while(j>0&&a[j-1].v>x){[a[j-1],a[j]]=[a[j],a[j-1]];j--;f([5,6,7],`${a[j+1].v} lớn hơn ${x}, nên lùi sang phải nhường chỗ.`,s(i+1,j))}
+    f(8,`${x} đã đúng chỗ. ${i+1} số đầu đã có thứ tự.`,s(i+1))}})}];
+
+ANIMS.merge=[{n:'Chia đôi rồi trộn',h:220,rnd:1,code:`def merge_sort(a):
+    if len(a) <= 1:
+        return a
+    mid = len(a) // 2
+    left = merge_sort(a[:mid])
+    right = merge_sort(a[mid:])
+    return merge(left, right)
+
+def merge(left, right):
+    result = []
+    while left and right:
+        if left[0] <= right[0]:
+            result.append(left.pop(0))
+        else:
+            result.append(right.pop(0))
+    return result + left + right`,run:r=>film(f=>{const v=r?shuffle([1,2,3,4,5,6,7,8,9]).slice(0,8):[6,3,8,1,7,2,9,4],P=v.map((_,i)=>({p:i,d:0})),C={};
+  const X=q=>{const n=1<<q.d,g=6,sz=8/n;return (W-(8*37+(n-1)*g))/2+q.p*37+Math.floor(q.p/sz)*g};
+  const s=()=>v.map((x,i)=>box('m'+i,X(P[i]),10+P[i].d*52,34,36,x,C[i]||''));
+  const at=(l,r)=>P.map((q,i)=>[q,i]).filter(([q])=>q.p>=l&&q.p<r).sort((a,b)=>a[0].p-b[0].p).map(q=>q[1]);
+  const L=a=>'['+a.map(i=>v[i]).join(', ')+']';
+  f(1,'Dãy 8 số lộn xộn. Ta sẽ chia nhỏ đến khi mỗi phần chỉ còn một số.',s());
+  const go=(l,r,d)=>{const it=at(l,r);if(r-l==1){C[it[0]]='ok';return}const m=(l+r)/2;it.forEach(i=>{P[i].d=d+1;C[i]=''});
+    f([4,5,6],`Chia ${L(it)} thành hai nửa.`,s());go(l,m,d+1);go(m,r,d+1);
+    const A=at(l,m),B=at(m,r);if(r-l>1)f(7,`Hai nửa ${L(A)} và ${L(B)} đều đã có thứ tự. Bắt đầu trộn.`,s());let k=l;
+    while(A.length||B.length){let t,c;if(!A.length){t=B.shift();c=`Bên trái hết, đưa nốt ${v[t]} lên.`}else if(!B.length){t=A.shift();c=`Bên phải hết, đưa nốt ${v[t]} lên.`}
+      else{const x=v[A[0]],y=v[B[0]];t=x<=y?A.shift():B.shift();c=`So hai số đứng đầu: ${x} và ${y}. Lấy số nhỏ hơn, <b>${v[t]}</b>.`}
+      P[t]={p:k++,d};C[t]='cur';f(c[0]=='S'?[11,12,13,14,15]:16,c,s());C[t]='ok'}};
+  go(0,8,0);f(16,'Trộn xong lần cuối: cả dãy đã có thứ tự.',s())})}];
+
+ANIMS.quick=[{n:'Chia theo số chốt',h:190,rnd:1,code:`def quick_sort(a, lo, hi):
+    if lo >= hi:
+        return
+    pivot = a[hi]
+    i = lo
+    for j in range(lo, hi):
+        if a[j] < pivot:
+            a[i], a[j] = a[j], a[i]
+            i += 1
+    a[i], a[hi] = a[hi], a[i]
+    quick_sort(a, lo, i - 1)
+    quick_sort(a, i + 1, hi)`,run:r=>film(f=>{const a=mk(r),fix=new Set;
+  const s=(lo,hi,o={})=>bars(a,{st:i=>fix.has(a[i].id)?'ok':i<lo||i>hi?'dim':i==hi&&o.pv?'cur':i==o.j?'cmp':'',p:o.pv?{i:o.i,j:o.j,'chốt':hi}:{}});
+  f(1,'Chọn một số làm <b>chốt</b>, dồn số nhỏ hơn sang trái, số lớn hơn sang phải.',s(0,6));
+  const go=(lo,hi)=>{if(lo>hi)return;if(lo==hi){fix.add(a[lo].id);f([2,3],`Chỉ còn một số (${a[lo].v}), nó đã đúng chỗ.`,s(lo,hi));return}
+    const p=a[hi].v;let i=lo;f([4,5],`Chốt là số cuối: <b>${p}</b>. Biến i đánh dấu chỗ cho số nhỏ tiếp theo.`,s(lo,hi,{pv:1,i}));
+    for(let j=lo;j<hi;j++){if(a[j].v<p){const x=a[j].v;[a[i],a[j]]=[a[j],a[i]];i++;f([7,8,9],`${x} nhỏ hơn ${p}: đưa về phía trái.`,s(lo,hi,{pv:1,i,j}))}else f([6,7],`${a[j].v} không nhỏ hơn ${p}: để yên.`,s(lo,hi,{pv:1,i,j}))}
+    [a[i],a[hi]]=[a[hi],a[i]];fix.add(a[i].id);f(10,`Đặt chốt ${p} vào giữa hai nhóm. Nó đã ở <b>đúng vị trí cuối cùng</b>.`,s(lo,hi));
+    go(lo,i-1);go(i+1,hi)};go(0,6);f(12,'Mọi số đều đã đúng chỗ.',s(0,6))})}];
+
+ANIMS.stack=[{n:'Ngăn xếp: kiểm tra ngoặc',h:220,code:`def is_valid(s):
+    pair = {")": "(", "]": "[", "}": "{"}
+    stack = []
+    for c in s:
+        if c in pair:
+            if not stack or stack.pop() != pair[c]:
+                return False
+        else:
+            stack.append(c)
+    return not stack`,run:()=>film(f=>{const a=[...'{[()]}()'],st=[],P={')':'(',']':'[','}':'{'};
+  const s=(i,c)=>[arr(a,{y:26,st:j=>j==i?c||'cur':j<i?'dim':''}),tx('l',8,96,'Ngăn xếp','lab b'),tx('l2',8,114,'(đỉnh ở trên)','lab'),st.map((q,k)=>box('s'+q.id,150,184-k*32,60,28,q.v,k==st.length-1?'cur':''))];
+  f([1,2,3],'Dấu mở thì đặt lên chồng. Dấu đóng thì phải khớp với dấu <b>trên cùng</b>.',s(-1));
+  a.forEach((c,i)=>{if(P[c]){const t=st[st.length-1].v;f(6,`"${c}" là dấu đóng. Đỉnh chồng là "${t}": khớp.`,s(i,'ok'));st.pop();f(6,`Lấy "${t}" ra khỏi chồng.`,s(i,'ok'))}else{st.push({v:c,id:i});f(9,`"${c}" là dấu mở: đặt lên đỉnh chồng.`,s(i))}});
+  f(10,'Hết chuỗi và chồng rỗng: mọi dấu mở đều đã được đóng. <b>Hợp lệ</b>.',s(9))})},
+{n:'Hàng đợi',h:130,code:`from collections import deque
+queue = deque()
+queue.append("An")
+queue.append("Bình")
+queue.append("Chi")
+queue.popleft()       # An ra trước
+queue.append("Dũng")
+queue.popleft()       # đến lượt Bình`,run:()=>film(f=>{let q=[];const s=()=>[tx('a',8,20,'← ra ở đầu','lab'),tx('b',W-8,20,'vào ở cuối ←','num'),q.map((v,i)=>box('q'+v,10+i*86,46,80,44,v,i?'':'cur'))];
+  f(2,'Hàng đợi như xếp hàng mua vé: ai đến trước được phục vụ trước.',s());
+  [['An',3],['Bình',4],['Chi',5]].forEach(([v,l])=>{q.push(v);f(l,`${v} vào cuối hàng.`,s())});
+  q.shift();f(6,'<b>An</b> đến đầu tiên nên ra đầu tiên. Mọi người dồn lên.',s());q.push('Dũng');f(7,'Dũng vào cuối hàng.',s());q.shift();f(8,'Đến lượt <b>Bình</b>. Ngăn xếp thì ngược lại: người vào sau cùng ra trước.',s())})},
+{n:'Ngăn xếp đơn điệu',h:230,code:`def days_to_warmer(temps):
+    answer = [0] * len(temps)
+    stack = []
+    for i, t in enumerate(temps):
+        while stack and temps[stack[-1]] < t:
+            day = stack.pop()
+            answer[day] = i - day
+        stack.append(i)
+    return answer`,run:()=>film(f=>{const a=[30,28,25,27,31,29],r=[0,0,0,0,0,0],st=[];
+  const s=(i,hi)=>[tx('l1',8,16,'Nhiệt độ','lab b'),arr(a,{y:40,x:88,st:j=>j==i?'cur':j==hi?'ok':st.includes(j)?'cmp':''}),tx('l2',8,115,'Phải chờ','lab b'),arr(r,{k:'r',y:92,x:88,idx:0,st:j=>j==hi?'ok':''}),
+    tx('l3',8,170,'Đang chờ','lab b'),st.map((q,k)=>box('s'+q,88+k*62,150,58,32,`ngày ${q}`,''))];
+  f([1,2,3],'Mỗi ngày phải chờ bao lâu mới có ngày ấm hơn? Ngăn xếp giữ những ngày <b>còn đang chờ</b>.',s(-1));
+  a.forEach((t,i)=>{while(st.length&&a[st[st.length-1]]<t){const d=st.pop();r[d]=i-d;f([5,6,7],`${t}° ấm hơn ${a[d]}° của ngày ${d}. Ngày ${d} đã chờ <b>${i-d}</b> ngày.`,s(i,d))}
+    st.push(i);f(8,`Ngày ${i} (${t}°) bắt đầu chờ.`,s(i))});
+  f(9,'Những ngày còn trong ngăn xếp không có ngày nào ấm hơn, giữ số 0.',s(-1))})}];
+
+ANIMS.linked=[{n:'Đảo ngược',h:150,code:`def reverse(head):
+    prev = None
+    cur = head
+    while cur:
+        next_node = cur.next
+        cur.next = prev
+        prev = cur
+        cur = next_node
+    return prev`,run:()=>film(f=>{const v=[1,2,3,4,5],X=i=>36+i*72,to=[1,2,3,4,null];
+  const s=(p,c,n)=>[to.map((t,i)=>t==null?null:seg('e'+i,X(i)+(t>i?20:-20),70,X(t)+(t>i?-20:20),70,t<i?'ok':'',1)),v.map((q,i)=>circ('n'+i,X(i),70,19,q,i==c?'cur':i<=p?'ok':'')),
+    Object.entries({prev:p,cur:c,next:n}).map(([k,i])=>i==null||i<0||i>4?null:tx('p'+k,X(i),k=='next'?36:112,k,'ptr'))];
+  f([1,2,3],'Mỗi nút giữ một mũi tên tới nút sau. Ta sẽ bẻ ngược từng mũi tên.',s(-1,0));
+  for(let c=0;c<5;c++){f(5,c<4?`Nhớ lại nút tiếp theo (${v[c+1]}), nếu không sẽ mất đường đi.`:'Nút cuối, không còn nút tiếp theo.',s(c-1,c,c+1));to[c]=c?c-1:null;
+    f(6,c?`Bẻ mũi tên của ${v[c]} chỉ ngược về ${v[c-1]}.`:'Nút 1 sẽ thành nút cuối, nên mũi tên của nó chỉ vào "không có gì".',s(c-1,c,c+1));f([7,8],'prev và cur cùng tiến một bước.',s(c,c+1))}
+  f(9,'cur đã hết danh sách. <b>prev</b> đang đứng ở nút đầu mới: 5.',s(4,5))})},
+{n:'Rùa và thỏ: tìm vòng',h:210,code:`def has_cycle(head):
+    slow = fast = head
+    while fast and fast.next:
+        slow = slow.next
+        fast = fast.next.next
+        if slow is fast:
+            return True
+    return False`,run:()=>film(f=>{const P={1:[30,60],2:[100,60],3:[180,60],4:[270,60],5:[318,125],6:[270,180],7:[180,180]},E=[[1,2],[2,3],[3,4],[4,5],[5,6],[6,7],[7,3]],nx={1:2,2:3,3:4,4:5,5:6,6:7,7:3};let a=1,b=1;
+  const s=c=>[graph(P,E,{dir:1,ns:n=>a==b&&c&&n==a?'ok':n==a?'cur':n==b?'cmp':''}),tx('sl',P[a][0]+(a==b?-18:0),P[a][1]-24,'chậm','ptr'),tx('fa',P[b][0]+(a==b?24:0),P[b][1]-24,'nhanh','ptr2')];
+  f([1,2],'Hai con trỏ cùng xuất phát. <b>Chậm</b> đi 1 bước, <b>nhanh</b> đi 2 bước.',s());
+  do{a=nx[a];b=nx[nx[b]];if(a!=b)f([4,5],`Chậm tới nút ${a}, nhanh tới nút ${b}. Chưa gặp nhau.`,s())}while(a!=b);
+  f([6,7],`Cả hai cùng ở nút ${a}. Nhanh chỉ đuổi kịp chậm khi có đường vòng: <b>có vòng</b>.`,s(1))})}];
+
+const TP={4:[180,30],2:[95,90],6:[265,90],1:[50,150],3:[140,150],5:[220,150],7:[310,150]},TE=[[4,2],[4,6],[2,1],[2,3],[6,5],[6,7]],ch={4:[2,6],2:[1,3],6:[5,7]};
+const trav=(n,code,mode,intro)=>({n,h:220,code,run:()=>film(f=>{const out=[],act=[];const s=c=>[graph(TP,TE,{ns:q=>q==c?'cur':out.includes(+q)?'ok':act.includes(+q)?'cmp':''}),chips('o','Đã ghi',out,186,'',{w:30,x:76})];
+  f(1,intro,s());const L={pre:[4,5,6],in:[5,4,6],post:[6,4,5]}[mode];
+  const go=(x,d)=>{act.push(x);const w=()=>{out.push(x);f(L[0],`Ghi lại nút <b>${x}</b>.`,s(x))};if(mode=='pre')w();
+    if(ch[x]){f(L[1],`Từ nút ${x}, đi xuống nhánh trái.`,s(x));go(ch[x][0])}if(mode=='in')w();if(ch[x]){f(L[2],`Từ nút ${x}, đi xuống nhánh phải.`,s(x));go(ch[x][1])}if(mode=='post')w();act.pop()};go(4);
+  f(1,`Thứ tự cuối cùng: <b>${out.join(', ')}</b>.`,s())})});
+ANIMS.tree=[trav('Gốc trước',`def preorder(node):
+    if not node:
+        return
+    print(node.val)
+    preorder(node.left)
+    preorder(node.right)`,'pre','Duyệt trước: ghi <b>gốc</b>, rồi trái, rồi phải.'),
+trav('Gốc giữa',`def inorder(node):
+    if not node:
+        return
+    inorder(node.left)
+    print(node.val)
+    inorder(node.right)`,'in','Duyệt giữa: đi hết trái, ghi <b>gốc</b>, rồi sang phải.'),
+trav('Gốc sau',`def postorder(node):
+    if not node:
+        return
+    postorder(node.left)
+    postorder(node.right)
+    print(node.val)`,'post','Duyệt sau: xong cả trái và phải mới ghi <b>gốc</b>.'),
+{n:'Theo tầng',h:250,code:`def level_order(root):
+    queue = deque([root])
+    while queue:
+        node = queue.popleft()
+        print(node.val)
+        if node.left:
+            queue.append(node.left)
+        if node.right:
+            queue.append(node.right)`,run:()=>film(f=>{const q=[4],o=[];const s=c=>[graph(TP,TE,{ns:n=>n==c?'cur':o.includes(+n)?'ok':q.includes(+n)?'cmp':''}),chips('q','Hàng đợi',q,182,'cmp',{key:v=>v,w:30,x:84}),chips('o','Đã ghi',o,216,'',{w:30,x:84})];
+  f(2,'Đi từng tầng từ trên xuống. <b>Hàng đợi</b> giữ các nút sắp tới lượt.',s());
+  while(q.length){const x=q.shift();o.push(x);f([4,5],`Lấy nút <b>${x}</b> ở đầu hàng đợi và ghi lại.`,s(x));if(ch[x]){q.push(...ch[x]);f([6,7,8,9],`Xếp hai con ${ch[x].join(' và ')} vào cuối hàng.`,s(x))}}
+  f(3,`Hàng đợi rỗng. Thứ tự: <b>${o.join(', ')}</b>.`,s())})}];
+
+const BP={50:[180,30],30:[95,88],70:[265,88],20:[50,146],40:[140,146],60:[220,146],80:[310,146]},BE=[[50,30],[50,70],[30,20],[30,40],[70,60],[70,80]],BC={50:[30,70],30:[20,40],70:[60,80],60:[null,65]};
+ANIMS.bst=[{n:'Tìm kiếm',h:180,code:`def search(node, val):
+    while node:
+        if val == node.val:
+            return node
+        if val < node.val:
+            node = node.left
+        else:
+            node = node.right
+    return None`,run:()=>film(f=>{let x=50,t=60;const vis=[],off=[];const s=(c)=>[tx('t',8,18,'Tìm '+t,'big'),graph(BP,BE,{ns:n=>n==x?c||'cur':vis.includes(+n)?'cmp':off.includes(+n)?'dim':''})];
+  f(1,'Quy tắc: mọi số ở nhánh trái nhỏ hơn gốc, mọi số ở nhánh phải lớn hơn gốc.',s());
+  vis.push(50);off.push(30,20,40);x=70;f([7,8],'60 lớn hơn 50, nên sang <b>phải</b>. Cả nhánh trái bị loại.',s());
+  vis.push(70);off.push(80);x=60;f([5,6],'60 nhỏ hơn 70, nên sang <b>trái</b>.',s());f([3,4],'Tìm thấy 60 sau 3 lần so sánh, dù cây có 7 nút.',s('ok'))})},
+{n:'Thêm nút',h:240,code:`def insert(node, val):
+    if node is None:
+        return Node(val)
+    if val < node.val:
+        node.left = insert(node.left, val)
+    else:
+        node.right = insert(node.right, val)
+    return node`,run:()=>film(f=>{const P={...BP},E=[...BE];const s=(x,c)=>[tx('t',8,18,'Thêm 65','big'),graph(P,E,{ns:n=>n==x?c||'cur':''})];
+  f(1,'Muốn thêm 65, cứ đi như đang tìm nó.',s());f([6,7],'65 lớn hơn 50: sang phải.',s(50));f([4,5],'65 nhỏ hơn 70: sang trái.',s(70));f([6,7],'65 lớn hơn 60: sang phải. Ở đó đang trống.',s(60));
+  P[65]=[262,204];E.push([60,65]);f([2,3],'Chỗ trống chính là chỗ của <b>65</b>. Cây vẫn đúng quy tắc.',s(65,'ok'))})}];
+
+const HP=[[180,30],[95,82],[265,82],[50,134],[140,134],[220,134],[310,134]];
+function heapS(h,x,y,c){return [h.map((_,i)=>i?seg('e'+i,...(()=>{const [a,b]=HP[(i-1)>>1],[p,q]=HP[i],d=Math.hypot(p-a,q-b);return [a+(p-a)/d*17,b+(q-b)/d*17,p-(p-a)/d*17,q-(q-b)/d*17]})()):null),h.map((q,i)=>circ('h'+q,HP[i][0],HP[i][1],17,q,i==x?c||'cur':i==y?'cmp':'')),arr(h,{y:190,st:i=>i==x?c||'cur':i==y?'cmp':'',ids:h}) ]}
+ANIMS.heap=[{n:'Thêm một số',h:235,code:`def push(heap, x):
+    heap.append(x)
+    i = len(heap) - 1
+    while i > 0:
+        parent = (i - 1) // 2
+        if heap[parent] <= heap[i]:
+            break
+        heap[parent], heap[i] = heap[i], heap[parent]
+        i = parent`,run:()=>film(f=>{const h=[2,5,4,9,7];f(1,'Trong min-heap, cha luôn nhỏ hơn con, nên số nhỏ nhất ở trên cùng. Dãy bên dưới là cách lưu thật.',heapS(h));
+  h.push(1);let i=5;f([2,3],'Thêm số <b>1</b> vào chỗ trống cuối cùng.',heapS(h,i));
+  while(i){const p=(i-1)>>1;f([5,6],`So với cha: ${h[i]} nhỏ hơn ${h[p]}, sai quy tắc.`,heapS(h,i,p));[h[i],h[p]]=[h[p],h[i]];i=p;f([8,9],'Đổi chỗ với cha, số 1 nổi lên một tầng.',heapS(h,i))}
+  f(4,'Lên tới đỉnh thì dừng. Số bước nhiều nhất bằng chiều cao cây: <b>O(log n)</b>.',heapS(h,0,-1,'ok'))})},
+{n:'Lấy số nhỏ nhất',h:235,code:`def pop(heap):
+    smallest = heap[0]
+    heap[0] = heap[-1]
+    heap.pop()
+    i = 0
+    while True:
+        child = 2 * i + 1
+        if child >= len(heap):
+            break
+        if child + 1 < len(heap) and heap[child + 1] < heap[child]:
+            child += 1
+        if heap[i] <= heap[child]:
+            break
+        heap[i], heap[child] = heap[child], heap[i]
+        i = child
+    return smallest`,run:()=>film(f=>{let h=[1,5,2,9,7,4,8];f([1,2],'Số nhỏ nhất luôn ở đỉnh: <b>1</b>. Lấy nó ra.',heapS(h,0,-1,'ok'));h.shift();h=[8,5,2,9,7,4];f([3,4],'Đưa số cuối cùng (<b>8</b>) lên thế chỗ ở đỉnh.',heapS(h,0));let i=0;
+  for(;;){let c=2*i+1;if(c>=h.length)break;if(c+1<h.length&&h[c+1]<h[c])c++;if(h[i]<=h[c]){f([12,13],`${h[i]} không lớn hơn con nhỏ nhất: dừng.`,heapS(h,i,-1,'ok'));break}
+    f([7,10,11],`Con nhỏ hơn là ${h[c]}, nhỏ hơn cả ${h[i]}: sai quy tắc.`,heapS(h,i,c));[h[i],h[c]]=[h[c],h[i]];i=c;f([14,15],'Đổi chỗ, số 8 chìm xuống một tầng.',heapS(h,i))}
+  f(16,'Heap đã đúng trở lại. Số nhỏ nhất tiếp theo, <b>2</b>, đang ở đỉnh.',heapS(h,0,-1,'ok'))})}];
+
+ANIMS.trie=[{n:'Thêm từ rồi tìm',h:270,code:`def insert(root, word):
+    node = root
+    for c in word:
+        if c not in node:
+            node[c] = {}
+        node = node[c]
+    node["end"] = True
+
+def search(root, word):
+    node = root
+    for c in word:
+        if c not in node:
+            return False
+        node = node[c]
+    return "end" in node`,run:()=>film(f=>{const P={'':[180,28],a:[100,88],an:[100,148],anh:[100,208],b:[250,88],ba:[250,148],ban:[210,208],bac:[290,208]},ex={'':1},end={};
+  const s=(x,c)=>{const p=Object.fromEntries(Object.entries(P).filter(([k])=>ex[k])),e=Object.keys(p).filter(k=>k).map(k=>[k.slice(0,-1),k]);return [graph(p,e,{ns:n=>n===x?c||'cur':end[n]?'ok':'',nt:n=>n?n.slice(-1):'•'}),tx('l',W-8,20,'xanh = hết một từ','num')]};
+  f(1,'Mỗi nút là một chữ cái. Các từ chung phần đầu sẽ <b>đi chung đường</b>.',s());
+  for(const w of ['an','anh','ban','bac']){for(let i=1;i<=w.length;i++){const p=w.slice(0,i),had=ex[p];ex[p]=1;f(had?6:[4,5,6],`Thêm "${w}": chữ "${w[i-1]}" ${had?'đã có, chỉ việc đi theo':'chưa có, tạo nút mới'}.`,s(p))}end[w]=1;f(7,`Đánh dấu: có một từ kết thúc ở đây, "<b>${w}</b>".`,s())}
+  f(9,'Giờ tìm từ "ba". Đi theo từng chữ.',s(''));f([11,14],'Có "b".',s('b'));f([11,14],'Có "a".',s('ba'));f(15,'Tới nơi nhưng nút này <b>không có dấu hết từ</b>. "ba" chỉ là phần đầu của từ khác, nên kết quả là False.',s('ba','cmp'))})}];
+
+ANIMS.bfs=[{n:'Loang ra tìm đường ngắn nhất',h:270,code:`def shortest(grid, start, goal):
+    queue = deque([start])
+    dist = {start: 0}
+    while queue:
+        cell = queue.popleft()
+        if cell == goal:
+            return dist[cell]
+        for nxt in neighbors(grid, cell):
+            if nxt not in dist:
+                dist[nxt] = dist[cell] + 1
+                queue.append(nxt)
+    return -1`,run:()=>film(f=>{const G=['.......','.##.#..','.#..#..','...##..','.#.....'].map(r=>[...r]),d={'0_0':0},pr={},g='2_3';let path=new Set;
+  const s=(c,q=[])=>[grid(G,{s:46,x:19,st:(i,j,v)=>{const k=i+'_'+j;return v=='#'?'wall':path.has(k)?'ok':k==c?'cur':q.includes(k)?'cmp':k in d?'seen':''},t:(i,j,v)=>{const k=i+'_'+j;return v=='#'?'':k in d?d[k]:k==g?'đích':''}}),tx('l',W/2,258,'Số trong ô = số bước từ điểm xuất phát','sm')];
+  f([2,3],'Xuất phát ở góc trên trái. BFS lan ra như sóng nước: hết các ô cách 1 bước mới tới ô cách 2 bước.',s('0_0'));
+  let q=['0_0'];while(q.length){const c=q.shift(),[i,j]=c.split('_').map(Number);
+    if(c==g){f([6,7],`Chạm đích sau <b>${d[c]}</b> bước. Vì lan đều, đây chắc chắn là đường ngắn nhất.`,s(c,q));let p=c;while(p){path.add(p);p=pr[p]}f(7,'Lần ngược lại theo ô đã dẫn tới nó, ta có đường đi.',s());return}
+    const nw=[];for(const [a,b] of [[1,0],[0,1],[-1,0],[0,-1]]){const y=i+a,x=j+b,k=y+'_'+x;if(G[y]?.[x]=='.'&&!(k in d)){d[k]=d[c]+1;pr[k]=c;q.push(k);nw.push(k)}}
+    f(nw.length?[5,8,9,10,11]:[5,8],nw.length?`Lấy ô có số ${d[c]} ra khỏi hàng đợi. Các ô trống bên cạnh nhận số <b>${d[c]+1}</b>.`:`Ô có số ${d[c]} này không mở thêm được ô nào.`,s(c,q))}})}];
+
+ANIMS.dfs=[{n:'Đếm đảo',h:270,code:`def count_islands(grid):
+    count = 0
+    for r in range(rows):
+        for c in range(cols):
+            if grid[r][c] == "1":
+                count += 1
+                sink(r, c)
+    return count
+
+def sink(r, c):
+    if outside(r, c) or grid[r][c] != "1":
+        return
+    grid[r][c] = "0"
+    sink(r + 1, c)
+    sink(r, c + 1)
+    sink(r - 1, c)
+    sink(r, c - 1)`,run:()=>film(f=>{const G=['1100010','1101000','0001100','1000100'].map(r=>[...r]),own={};let n=0;const st=[];
+  const s=(c)=>[grid(G,{s:48,x:12,y:36,st:(i,j,v)=>{const k=i+'_'+j;return k==c?'cur':st.includes(k)?'cmp':own[k]?'seen':v=='1'?'land':'water'},t:(i,j)=>own[i+'_'+j]||''}),tx('t',8,22,'Số đảo: '+n,'big')];
+  f([1,2],'Đi từng ô. Gặp đất thì đó là một đảo mới, rồi đi hết cả đảo để không đếm lại.',s());
+  const sink=(i,j)=>{if(G[i]?.[j]!='1')return;const k=i+'_'+j;G[i][j]='0';own[k]=n;st.push(k);f(13,`Đánh dấu ô này thuộc đảo ${n}, rồi <b>đi sâu</b> tiếp sang ô đất bên cạnh.`,s(k));
+    [[1,0],[0,1],[-1,0],[0,-1]].forEach(([a,b])=>sink(i+a,j+b));st.pop();if(st.length)f([14,15,16,17],'Hết đường ở nhánh này, <b>quay lại</b> ô trước.',s(st[st.length-1]))};
+  G.forEach((r,i)=>r.forEach((_,j)=>{if(G[i][j]=='1'){n++;f([5,6,7],`Gặp đất chưa đánh dấu: đảo số <b>${n}</b>.`,s(i+'_'+j));sink(i,j)}}));
+  f(8,`Xem hết bản đồ. Có <b>${n}</b> đảo.`,s())})}];
+
+ANIMS.topo=[{n:'Mặc đồ đúng thứ tự',h:270,code:`def topo_sort(graph, waiting):
+    queue = deque(x for x in graph if waiting[x] == 0)
+    order = []
+    while queue:
+        x = queue.popleft()
+        order.append(x)
+        for y in graph[x]:
+            waiting[y] -= 1
+            if waiting[y] == 0:
+                queue.append(y)
+    return order`,run:()=>film(f=>{const P={A:[50,40],B:[50,125],C:[180,40],D:[180,125],E:[310,82]},N={A:'tất',B:'quần',C:'áo',D:'thắt lưng',E:'giày'},E=[['A','E'],['B','D'],['B','E'],['C','D']],w={A:0,B:0,C:0,D:2,E:2},o=[];let q=['A','B','C'];
+  const s=(c,h)=>[graph(P,E,{dir:1,nt:n=>w[n],nl:n=>N[n],nlc:'lab mid',ns:n=>n==c?'cur':o.includes(n)?'ok':q.includes(n)?'cmp':'',es:a=>o.includes(a)?a==c?'cur':'dim':''}),chips('q','Sẵn sàng',q.map(x=>N[x]),182,'cmp',{w:64,x:80,key:v=>v}),chips('o','Thứ tự',o.map(x=>N[x]),216,'ok',{w:52,x:80,key:v=>v})];
+  f(1,'Mũi tên nghĩa là "phải làm trước". Số trong vòng tròn là <b>số việc còn phải chờ</b>.',s());f([2,3],'Tất, quần, áo không phải chờ gì, nên vào hàng sẵn sàng.',s());
+  while(q.length){const x=q.shift();o.push(x);const nw=[];E.filter(e=>e[0]==x).forEach(e=>{if(!--w[e[1]]){q.push(e[1]);nw.push(N[e[1]])}});f(nw.length?[5,6,7,8,9,10]:[5,6,7,8],`Mặc <b>${N[x]}</b>. Những thứ chờ nó giảm đi 1.${nw.length?` "${nw}" hết phải chờ.`:''}`,s(x))}
+  f(11,`Thứ tự hợp lệ: <b>${o.map(x=>N[x]).join(' → ')}</b>. Nếu còn sót việc thì các việc đó chờ nhau thành vòng.`,s())})}];
+
+const GP={A:[36,110],B:[125,42],C:[125,178],D:[235,42],E:[235,178],F:[324,110]},GE=[['A','B',4],['A','C',2],['C','B',1],['B','D',5],['C','E',8],['D','E',2],['D','F',6],['E','F',3]];
+ANIMS.unionfind=[{n:'Gộp nhóm',h:275,code:`def find(x):
+    while parent[x] != x:
+        x = parent[x]
+    return x
+
+def union(a, b):
+    ra, rb = find(a), find(b)
+    if ra == rb:
+        return False
+    parent[rb] = ra
+    return True`,run:()=>film(f=>{const p=[0,1,2,3,4,5];
+  const s=(hi=[],c)=>{const X={},Y={};let x=0;const lay=(n,d)=>{const k=p.map((q,i)=>i).filter(i=>p[i]==n&&i!=n);Y[n]=60+d*62;if(!k.length)X[n]=34+58*x++;else{k.forEach(i=>lay(i,d+1));X[n]=k.reduce((s,i)=>s+X[i],0)/k.length}};p.forEach((q,i)=>q==i&&lay(i,0));
+    const P=Object.fromEntries(p.map((_,i)=>[i,[X[i],Y[i]]]));return [graph(P,p.map((q,i)=>[i,q]).filter(e=>e[0]!=e[1]),{dir:1,ns:n=>hi.includes(+n)?c||'cur':p[n]==n?'ok':''}),tx('g',8,20,'Số nhóm: '+p.filter((q,i)=>q==i).length,'big')]};
+  const find=x=>{while(p[x]!=x)x=p[x];return x};
+  f(1,'Sáu người, ban đầu mỗi người một nhóm. <b>Trưởng nhóm</b> (xanh) là người không chỉ vào ai.',s());
+  for(const [a,b] of [[0,1],[2,3],[1,3],[4,5],[0,3],[5,2]]){f([6,7],`Gộp ${a} và ${b}: lần theo mũi tên tìm trưởng nhóm. ${a} có trưởng nhóm ${find(a)}, ${b} có trưởng nhóm ${find(b)}.`,s([a,b]));
+    const A=find(a),B=find(b);if(A==B)f([8,9],`Cùng trưởng nhóm ${A}, tức là đã cùng nhóm. Nối thêm sẽ tạo <b>vòng</b>.`,s([a,b],'cmp'));else{p[B]=A;f(10,`Khác nhóm: cho ${B} chỉ vào ${A}. Hai nhóm thành một.`,s([A,B]))}}
+  f(11,'Còn đúng một nhóm: mọi người đã nối được với nhau.',s())})},
+{n:'Kruskal: nối rẻ nhất',h:240,code:`def kruskal(edges):
+    edges.sort()                # rẻ trước
+    total = 0
+    for cost, a, b in edges:
+        if union(a, b):         # khác nhóm
+            total += cost
+    return total`,run:()=>film(f=>{const p={A:'A',B:'B',C:'C',D:'D',E:'E',F:'F'},fd=x=>p[x]==x?x:fd(p[x]),ok=[],no=[];let t=0;const id=(a,b)=>a+b;
+  const s=(e)=>[tx('t',8,20,'Tổng: '+t,'big'),graph(GP,GE,{ns:n=>e&&e.includes(n)?'cur':ok.some(q=>q.includes(n))?'ok':'',es:(a,b)=>e&&id(...e)==id(a,b)?'cur':ok.includes(id(a,b))?'ok':no.includes(id(a,b))?'dim':''})];
+  f([1,2],'Nối 6 thành phố với tổng chi phí nhỏ nhất. Xếp các đường theo giá, xét <b>đường rẻ trước</b>.',s());
+  for(const [a,b,w] of [...GE].sort((x,y)=>x[2]-y[2])){const A=fd(a),B=fd(b);f(4,`Xét đường ${a}–${b}, giá ${w}.`,s([a,b]));if(A!=B){p[A]=B;t+=w;ok.push(id(a,b));f([5,6],`Hai đầu khác nhóm: nhận. Tổng là <b>${t}</b>.`,s())}else{no.push(id(a,b));f(5,'Hai đầu đã nối với nhau rồi: bỏ, vì sẽ thừa.',s())}}
+  f(7,`Mọi thành phố đã nối, tổng nhỏ nhất là <b>${t}</b>.`,s())})}];
+
+ANIMS.dijkstra=[{n:'Dijkstra',h:240,code:`def dijkstra(graph, start):
+    dist = {}
+    heap = [(0, start)]
+    while heap:
+        d, x = heapq.heappop(heap)
+        if x in dist:
+            continue
+        dist[x] = d
+        for y, cost in graph[x]:
+            if y not in dist:
+                heapq.heappush(heap, (d + cost, y))
+    return dist`,run:()=>film(f=>{const D={A:0},fin=[],pr={};const s=(c,e,z)=>[graph(GP,GE,{ns:n=>z?z.includes(n)?'ok':'':n==c?'cur':fin.includes(n)?'ok':n in D?'cmp':'',nl:n=>n in D?D[n]:'∞',nlc:'dist',es:(a,b)=>z?z.includes(a)&&z.includes(b)&&(pr[a]==b||pr[b]==a)?'ok':'':e&&(e==a+b||e==b+a)?'cur':''})];
+  f([2,3],'Tìm đường ngắn nhất từ A. Số dưới mỗi điểm là <b>quãng đường tốt nhất đã biết</b>, ∞ là chưa biết.',s());
+  while(fin.length<6){const x=Object.keys(D).filter(k=>!fin.includes(k)).sort((a,b)=>D[a]-D[b])[0];f([5,8],`Trong các điểm chưa chốt, <b>${x}</b> gần nhất (${D[x]}). Chốt: không đường nào ngắn hơn được nữa.`,s(x));
+    for(const [a,b,w] of GE){const y=a==x?b:b==x?a:0;if(!y||fin.includes(y))continue;const n=D[x]+w,o=D[y];if(o==null||n<o){D[y]=n;pr[y]=x;f([9,10,11],`Tới ${y} qua ${x}: ${D[x]} + ${w} = <b>${n}</b>${o==null?'.':`, ngắn hơn ${o} đang có. Cập nhật.`}`,s(x,x+y))}else f([9,10,11],`Tới ${y} qua ${x}: ${D[x]} + ${w} = ${n}, không ngắn hơn ${o}. Giữ nguyên.`,s(x,x+y))}fin.push(x)}
+  const z=[];let y='F';while(y){z.push(y);y=pr[y]}f(12,`Xong. Đường ngắn nhất tới F là <b>${z.reverse().join(' → ')}</b>, dài ${D.F}.`,s(0,0,z))})},
+{n:'Bellman-Ford',h:225,code:`def bellman_ford(n, edges, start):
+    dist = [INF] * n
+    dist[start] = 0
+    for _ in range(n - 1):
+        for a, b, cost in edges:
+            if dist[a] + cost < dist[b]:
+                dist[b] = dist[a] + cost
+    return dist`,run:()=>film(f=>{const P={A:[40,100],B:[160,40],C:[160,165],D:[300,100]},E=[['B','D',2],['C','B',-3],['A','B',4],['A','C',5]],D={A:0,B:Infinity,C:Infinity,D:Infinity},sh=x=>x==Infinity?'∞':x;
+  const s=(e,h)=>[graph(P,E,{dir:1,nl:n=>sh(D[n]),nlc:'dist',es:(a,b)=>e==a+b?'cur':'',ns:n=>n==h?'cur':''})];
+  f([1,2,3],'Đường C → B có giá <b>âm</b>, Dijkstra có thể sai. Bellman-Ford chịu khó xét lại mọi đường nhiều vòng.',s());
+  for(let r=1;r<=3;r++){let ch=0;for(const [a,b,w] of E){const n=D[a]+w;if(n<D[b]){const o=D[b];D[b]=n;ch=1;f([6,7],`Vòng ${r}, đường ${a} → ${b}: ${D[a]} + (${w}) = <b>${n}</b>, tốt hơn ${sh(o)}. Cập nhật.`,s(a+b,b))}else f([5,6],`Vòng ${r}, đường ${a} → ${b}: ${D[a]==Infinity?'chưa tới được '+a:'không tốt hơn'}. Bỏ qua.`,s(a+b))}}
+  f(8,'Có 4 điểm nên 3 vòng là đủ. Tới D chỉ tốn <b>4</b>: A → C → B → D.',s())})}];
+
+ANIMS.backtrack=[{n:'Lấy hay không lấy',h:270,code:`def subsets(nums):
+    result, path = [], []
+    def choose(i):
+        if i == len(nums):
+            result.append(path[:])
+            return
+        path.append(nums[i])     # lấy
+        choose(i + 1)
+        path.pop()               # quay lui
+        choose(i + 1)            # không lấy
+    choose(0)
+    return result`,run:()=>film(f=>{const P={},E=[],V={},done=[];const bd=(k,d,x)=>{P[k]=[x,30+d*62];if(d<3){const w=[88,44,22][d];for(const b of '10'){bd(k+b,d+1,x+(b=='1'?-w:w));E.push([k,k+b])}}};bd('r',0,180);
+  const st=k=>[...k.slice(1)].map((b,i)=>b=='1'?i+1:0).filter(Boolean);
+  const s=c=>[graph(P,E,{r:13,nt:k=>k=='r'?'':k.slice(-1)=='1'?k.length-1:'–',ns:k=>k==c?'cur':c&&c.startsWith(k)?'cmp':done.includes(k)?'ok':'',es:(a,b)=>c&&c.startsWith(b)?'cur':''}),tx('p',8,254,'Đang cầm: '+(c?set(st(c)):''),'big'),tx('n',W-8,254,'Đã có '+done.length+' tập','num')];
+  f([1,2],'Liệt kê mọi tập con của {1, 2, 3}. Mỗi tầng quyết định một số: rẽ trái là <b>lấy</b>, rẽ phải là <b>không lấy</b>.',s('r'));
+  const go=(k,i)=>{if(i==3){done.push(k);f([4,5],`Đã quyết định đủ 3 số: ghi lại <b>${set(st(k))}</b>.`,s(k));return}f([7,8],`Lấy số ${i+1}.`,s(k+'1'));go(k+'1',i+1);f(9,`Quay lui: bỏ số ${i+1} ra khỏi tay.`,s(k));f(10,`Lần này không lấy số ${i+1}.`,s(k+'0'));go(k+'0',i+1)};go('r',0);
+  f(12,'Đã thử mọi ngả: đủ <b>8</b> tập con.',s())})},
+{n:'Bốn quân hậu',h:240,code:`def put(r):
+    if r == n:
+        return True
+    for c in range(n):
+        if safe(r, c):
+            queens.append(c)
+            if put(r + 1):
+                return True
+            queens.pop()        # quay lui
+    return False`,run:()=>film(f=>{const q=[],M=Array.from({length:4},()=>['','','','']);
+  const s=(r,c,cl)=>grid(M,{s:54,x:72,y:10,t:(i,j)=>q[i]===j?'Hậu':i==r&&j==c&&cl=='bad'?'×':'',st:(i,j)=>(i==r&&j==c?(cl=='bad'?'cmp':cl||'cur'):q[i]===j?'ok':(i+j)%2?'seen':'')});
+  f(1,'Đặt 4 quân hậu sao cho không quân nào cùng hàng, cột hay đường chéo. Đặt <b>từng hàng một</b>.',s());
+  const go=r=>{if(r==4){f([2,3],'Đủ 4 hàng: tìm được một cách!',s());return true}for(let c=0;c<4;c++){const b=q.findIndex((x,i)=>x==c||Math.abs(x-c)==r-i);
+    if(b>=0){f([4,5],`Hàng ${r+1}, cột ${c+1}: bị hậu ở hàng ${b+1} ăn.`,s(r,c,'bad'));continue}q.push(c);f([5,6],`Hàng ${r+1}, cột ${c+1}: an toàn, đặt hậu.`,s(r,c));if(go(r+1))return true;q.pop();f(9,`Hàng ${r+2} không còn chỗ. <b>Quay lui</b>: nhấc hậu ở hàng ${r+1} lên, thử cột khác.`,s(r,c,'bad'))}return false};go(0)})}];
+
+ANIMS.greedy=[{n:'Xếp được nhiều cuộc họp nhất',h:250,code:`def max_meetings(meetings):
+    meetings.sort(key=lambda m: m[1])   # theo giờ kết thúc
+    end = 0
+    count = 0
+    for start, finish in meetings:
+        if start >= end:
+            count += 1
+            end = finish
+    return count`,run:()=>film(f=>{const m=[['A',0,6],['B',1,4],['C',3,5],['D',5,7],['E',5,9],['F',8,11]].map(q=>({n:q[0],a:q[1],b:q[2]})),C={};let end=0,n=0;const X=t=>12+t*30.5;
+  const s=(c)=>[Array.from({length:12},(_,t)=>tx('h'+t,X(t),16,t+8,'sm')),m.map((q,i)=>box('i'+q.n,X(q.a),26+i*32,(q.b-q.a)*30.5-3,26,q.n,q.n==c?'cur':C[q.n]||'')),end?seg('end',X(end)-1.5,22,X(end)-1.5,218,'cur'):null,tx('n',8,240,'Đã xếp: '+n+' cuộc họp','big')];
+  f(1,'Một phòng, sáu cuộc họp (trục trên là giờ). Xếp được nhiều cuộc họp nhất là bao nhiêu?',s());m.sort((a,b)=>a.b-b.b);f(2,'Xếp theo <b>giờ kết thúc</b>. Họp xong sớm thì còn nhiều thời gian cho cuộc sau.',s());
+  for(const q of m){if(q.a>=end){n++;end=q.b;C[q.n]='ok';f([6,7,8],`${q.n} bắt đầu khi phòng đã trống: <b>nhận</b>. Phòng bận đến ${end+8} giờ.`,s())}else{f([5,6],`${q.n} bắt đầu lúc ${q.a+8} giờ, phòng còn bận đến ${end+8} giờ: bỏ.`,s(q.n));C[q.n]='dim'}}
+  f(9,`Tối đa <b>${n}</b> cuộc họp. Mỗi bước chọn cái tốt nhất trước mắt, không bao giờ hối lại.`,s())})}];
+
+ANIMS.dp1=[{n:'Leo cầu thang',h:120,code:`def climb(n):
+    dp = [1, 1]
+    for i in range(2, n + 1):
+        dp.append(dp[i - 1] + dp[i - 2])
+    return dp[n]`,run:()=>film(f=>{const d=[1,1,'','','','',''];const s=(i,c)=>[arr(d,{y:50,w:46,st:j=>j==i?'cur':c&&(j==i-1||j==i-2)?'cmp':d[j]!==''?'ok':''}),tx('l',8,20,'Số cách lên tới từng bậc','lab b')];
+  f(2,'Mỗi lần leo 1 hoặc 2 bậc. Bậc 0 và bậc 1 đều chỉ có <b>1</b> cách.',s(-1));
+  for(let i=2;i<=6;i++){f([3,4],`Tới bậc ${i} chỉ có thể từ bậc ${i-1} (bước 1) hoặc bậc ${i-2} (bước 2).`,s(i,1));d[i]=d[i-1]+d[i-2];f(4,`Cộng lại: ${d[i-1]} + ${d[i-2]} = <b>${d[i]}</b> cách.`,s(i,1))}
+  f(5,'Có 13 cách lên bậc 6. Mỗi ô chỉ tính một lần, rồi ghi lại để dùng tiếp.',s(6))})},
+{n:'Đổi tiền ít xu nhất',h:150,code:`def coin_change(coins, amount):
+    dp = [0] + [INF] * amount
+    for a in range(1, amount + 1):
+        for c in coins:
+            if c <= a:
+                dp[a] = min(dp[a], dp[a - c] + 1)
+    return dp[amount]`,run:()=>film(f=>{const d=[0,'∞','∞','∞','∞','∞','∞'],co=[1,3,4];const s=(i,j)=>[arr(d,{y:50,w:46,st:q=>q==i?'cur':q==j?'cmp':d[q]!='∞'?'ok':''}),chips('c','Các loại xu',co,108,v=>j!=null&&v==i-j?'cmp':'',{x:104,w:34}),tx('l',8,20,'Số xu ít nhất cho từng số tiền','lab b')];
+  f(2,'Đổi 6 đồng bằng xu 1, 3, 4. Đổi 0 đồng cần 0 xu, còn lại chưa biết (∞).',s(-1));
+  for(let a=1;a<=6;a++)for(const c of co)if(c<=a){const n=d[a-c]+1,o=d[a],b=o=='∞'||n<o;if(b)d[a]=n;f([4,5,6],`Đổi ${a} đồng, xu cuối là ${c}: còn ${a-c} đồng cần ${n-1} xu, tổng ${n} xu. ${b?'<b>Ghi lại.</b>':`Không ít hơn ${o}.`}`,s(a,a-c))}
+  f(7,'6 đồng chỉ cần <b>2</b> xu (3 + 3). Nếu tham lam lấy xu 4 trước thì mất 3 xu: 4 + 1 + 1.',s(6))})}];
+
+ANIMS.dp2=[{n:'Dãy con chung dài nhất',h:290,code:`for i in range(1, m + 1):
+    for j in range(1, n + 1):
+        if a[i - 1] == b[j - 1]:
+            dp[i][j] = dp[i - 1][j - 1] + 1
+        else:
+            dp[i][j] = max(dp[i - 1][j], dp[i][j - 1])`,run:()=>film(f=>{const A=[...'BANH'],B=[...'BACH'],M=Array.from({length:5},(_,i)=>Array.from({length:5},(_,j)=>i*j?'':0)),pa=[];
+  const s=(i,j,u=[])=>[B.map((c,k)=>tx('b'+k,95+(k+1)*50+25,22,c,'big mid')),A.map((c,k)=>tx('a'+k,76,32+(k+1)*50+31,c,'big mid')),grid(M,{s:50,x:95,y:32,st:(y,x)=>y==i&&x==j?'cur':u.some(q=>q[0]==y&&q[1]==x)?'cmp':pa.some(q=>q[0]==y&&q[1]==x)?'ok':''})];
+  f([],'So BANH và BACH. Mỗi ô trả lời: phần đầu của hai từ có dãy con chung dài bao nhiêu? Hàng và cột 0 ứng với từ rỗng.',s());
+  for(let i=1;i<5;i++)for(let j=1;j<5;j++){if(A[i-1]==B[j-1]){M[i][j]=M[i-1][j-1]+1;f([3,4],`"${A[i-1]}" giống "${B[j-1]}": lấy ô chéo cộng 1, được <b>${M[i][j]}</b>.`,s(i,j,[[i-1,j-1]]))}else{M[i][j]=Math.max(M[i-1][j],M[i][j-1]);f([5,6],`"${A[i-1]}" khác "${B[j-1]}": lấy số lớn hơn trong ô trên và ô trái, được ${M[i][j]}.`,s(i,j,[[i-1,j],[i,j-1]]))}}
+  pa.push([1,1],[2,2],[4,4]);f([],'Ô cuối cùng là đáp án: <b>3</b>. Các ô xanh cho biết dãy chung là B, A, H.',s())})},
+{n:'Cái túi',h:270,code:`for i in range(1, n + 1):
+    w, v = items[i - 1]
+    for c in range(1, cap + 1):
+        dp[i][c] = dp[i - 1][c]               # bỏ qua
+        if w <= c:
+            take = dp[i - 1][c - w] + v       # lấy
+            dp[i][c] = max(dp[i][c], take)`,run:()=>film(f=>{const it=[['nhẫn',1,2],['đài',3,5],['máy ảnh',4,6]],M=Array.from({length:4},(_,i)=>Array.from({length:7},(_,j)=>i&&j?'':0)),N=['(trống)',...it.map(q=>q[0])];
+  const s=(i,j,u=[],ok=[])=>[tx('h',8,20,'Sức chứa','lab'),Array.from({length:7},(_,j)=>tx('c'+j,84+j*39+19,20,j,'sm')),N.map((n,k)=>[tx('r'+k,8,48+k*50,n,'lab b'),k?tx('w'+k,8,64+k*50,`${it[k-1][1]}kg, ${it[k-1][2]}đ`,'lab'):null]),grid(M,{s:39,x:84,y:0}).map(b=>{const [y,x]=b.k.slice(1).split('_').map(Number),h=q=>q.some(z=>z[0]==y&&z[1]==x);return {...b,y:30+y*50,c:y==i&&x==j?'cur':h(u)?'cmp':h(ok)?'ok':''}})];
+  f([],'Túi chứa tối đa 6 kg. Mỗi ô là <b>giá trị lớn nhất</b> khi chỉ xét các món từ trên xuống tới hàng đó.',s());
+  for(let i=1;i<4;i++){const [n,w,v]=it[i-1];for(let c=1;c<7;c++){const a=M[i-1][c];if(w>c){M[i][c]=a;f([4,5],`Sức chứa ${c} kg: ${n} nặng ${w} kg, không vừa. Chép ô trên: ${a}.`,s(i,c,[[i-1,c]]))}
+    else{const t=M[i-1][c-w]+v;M[i][c]=Math.max(a,t);f([4,6,7],`Sức chứa ${c} kg: không lấy ${n} được ${a}, lấy thì được ${t-v} + ${v} = ${t}. Chọn <b>${M[i][c]}</b>.`,s(i,c,[[i-1,c],[i-1,c-w]]))}}}
+  f([],`Đáp án ở góc dưới phải: <b>${M[3][6]}</b> điểm.`,s(0,0,[],[[3,6]]))})}];
+
+ANIMS.bit=[{n:'XOR tìm số lẻ loi',h:210,code:`def single_number(nums):
+    result = 0
+    for x in nums:
+        result ^= x
+    return result`,run:()=>film(f=>{const a=[4,1,2,1,2];let r=0;const b=n=>[...n.toString(2).padStart(3,'0')];
+  const s=(i,old)=>[arr(a,{y:26,st:j=>j==i?'cur':j<i?'dim':''}),tx('l0',8,102,'result cũ','lab'),tx('l1',8,140,'x','lab'),tx('l2',8,184,'result mới','lab b'),i>=0&&i<5?[b(old).map((v,k)=>box('o'+k,130+k*44,82,40,30,v)),b(a[i]).map((v,k)=>box('x'+k,130+k*44,120,40,30,v,'cmp'))]:null,b(r).map((v,k)=>box('r'+k,130+k*44,164,40,30,v,'cur')),tx('v',W-8,184,'= '+r,'num')];
+  f([1,2],'XOR so từng bit: <b>khác nhau ra 1, giống nhau ra 0</b>. Vì vậy một số XOR với chính nó thì bằng 0.',s(-1));
+  a.forEach((x,i)=>{const o=r;r^=x;f([3,4],`${o} XOR ${x} = <b>${r}</b>. Nhìn từng cột: khác nhau thì 1, giống nhau thì 0.`,s(i,o))});f(5,'Hai số 1 và hai số 2 đã tự triệt tiêu. Còn lại <b>4</b>.',s(5))})},
+{n:'Đếm bit 1',h:190,code:`def count_ones(n):
+    count = 0
+    while n:
+        n = n & (n - 1)
+        count += 1
+    return count`,run:()=>film(f=>{let n=44,c=0;const b=x=>[...x.toString(2).padStart(8,'0')];const s=(m)=>[tx('l1',8,20,'n = '+n,'big'),tx('c',W-8,20,'Đã đếm: '+c,'num'),b(n).map((v,k)=>box('n'+k,8+k*43,32,39,34,v,v=='1'?'ok':'')),m!=null?[tx('l2',8,98,'n − 1 = '+(m),'big'),b(m).map((v,k)=>box('m'+k,8+k*43,110,39,34,v,b(n)[k]=='1'&&v=='0'?'cur':'')),tx('t',8,172,'& chỉ giữ bit 1 khi cả hai hàng đều là 1','lab')]:null];
+  f([1,2],'Số 44 viết ở hệ nhị phân. Máy tính lưu mọi số bằng các bit 0 và 1.',s());
+  while(n){f(4,'Trừ 1 làm bit 1 bên phải nhất thành 0 (ô hồng) và lật các bit sau nó.',s(n-1));n&=n-1;c++;f([4,5],`Phép & xóa đúng bit 1 đó. Đã đếm được <b>${c}</b>.`,s())}
+  f(6,'n bằng 0 thì dừng. 44 có <b>3</b> bit 1.',s())})}];
+
+ANIMS.kmp=[{n:'Trượt mẫu mà không lùi',h:190,code:`j = 0
+for i in range(len(text)):
+    while j > 0 and text[i] != pattern[j]:
+        j = lps[j - 1]
+    if text[i] == pattern[j]:
+        j += 1
+    if j == len(pattern):
+        return i - j + 1`,run:()=>film(f=>{const t=[...'abacababd'],P=[...'ababd'],l=[0,0,1,2,0],w=38;let j=0;
+  const s=(i,c,sh=i-j)=>[tx('a',8,16,'Văn bản','lab b'),t.map((v,k)=>box('t'+k,9+k*w,24,w-4,34,v,k==i?c||'cur':k>=i-j&&k<i?'ok':'')),P.map((v,k)=>box('p'+k,9+(sh+k)*w,64,w-4,34,v,k==j&&i<9?c||'cur':k<j?'ok':'')),tx('b',8,140,'Bảng lps','lab b'),P.map((v,k)=>[tx('lh'+k,100+k*w+17,130,v,'sm'),box('l'+k,100+k*w,138,w-4,30,l[k],k==j-1?'cmp':'')])];
+  f([],'Tìm "ababd" trong văn bản. Bảng <b>lps</b> cho biết: ở mỗi chỗ, phần đầu của mẫu trùng lại phần cuối bao nhiêu chữ.',s(0));
+  for(let i=0;i<t.length;i++){while(j&&t[i]!=P[j]){f(3,`"${t[i]}" khác "${P[j]}". Đã khớp ${j} chữ, lps cho biết còn dùng lại được <b>${l[j-1]}</b> chữ.`,s(i,'cmp'));j=l[j-1];f(4,'Trượt mẫu sang phải. Vị trí trong văn bản không lùi lại.',s(i))}
+    if(t[i]==P[j]){j++;f([5,6],`"${t[i]}" khớp. Đã khớp ${j} chữ.`,s(i+1,'',i+1-j));if(j==P.length){f([7,8],`Khớp đủ 5 chữ: mẫu bắt đầu ở vị trí <b>${i-j+1}</b>.`,s(9,'',4));return}}else f(5,`"${t[i]}" không khớp chữ đầu của mẫu. Đi tiếp.`,s(i,'cmp'))}})}];
+
+const PARTS=[
+ ['Nền móng','Tuần 1–2','Đọc hiểu code, đếm số bước, và các mẹo làm việc với dãy số.'],
+ ['Tìm kiếm và sắp xếp','Tuần 3–4','Chia nhỏ bài toán, tìm nhanh, xếp nhanh.'],
+ ['Cấu trúc dữ liệu','Tuần 5–6','Cất dữ liệu đúng chỗ để lấy ra thật nhanh.'],
+ ['Đồ thị','Tuần 7–8','Bản đồ, mạng lưới, việc nào làm trước.'],
+ ['Tối ưu và nâng cao','Tuần 9–10','Thử có chiến lược, và không tính lại điều đã biết.']];
+// id, phần, tên, một câu, hình dung, các bước, dấu hiệu nhận biết, [thời gian, bộ nhớ, vì sao], lỗi hay gặp
+const LESSONS=[
+{id:'python',p:0,t:'Đọc code trong 10 phút',s:'Biến, vòng lặp và điều kiện. Đủ để hiểu mọi bài sau.',
+ a:'Thuật toán giống một công thức nấu ăn: danh sách các bước rõ ràng, làm theo thì ra kết quả. Code là công thức đó viết cho máy tính. Khóa này dùng Python vì nó đọc gần giống tiếng Anh.',
+ b:['<b>Biến</b> là chiếc hộp có tên. <code>total = 0</code> nghĩa là bỏ số 0 vào hộp total.','<b>Dãy</b> (list) là hàng hộp đánh số từ 0. <code>nums[0]</code> là số đầu tiên.','<b>for</b> là lặp lại một việc cho từng phần tử.','<b>if</b> là chỉ làm khi điều kiện đúng.','<b>def</b> đặt tên cho một nhóm bước để gọi lại. <code>return</code> là đưa kết quả ra ngoài.','Phần <b>thụt vào</b> cho biết dòng nào nằm trong vòng lặp hay điều kiện nào.'],
+ w:['Quay lại bài này mỗi khi gặp dòng code lạ.'],x:['O(n)','O(1)','Dãy có n số thì vòng lặp chạy n lần, và chỉ cần thêm vài biến.'],
+ e:['Quên rằng vị trí đầu tiên là 0, nên vị trí cuối là <code>len(nums) - 1</code>.','Nhầm <code>=</code> (gán) với <code>==</code> (so sánh bằng).','Thụt dòng sai khiến lệnh rơi ra ngoài vòng lặp.']},
+{id:'bigo',p:0,t:'Big O: đo độ nhanh chậm',s:'Đếm số bước thay vì đếm giây.',
+ a:'Tìm một cái tên trong danh bạ: lật từng trang thì danh bạ dày gấp đôi sẽ lâu gấp đôi. Mở giữa rồi bỏ một nửa thì dày gấp đôi chỉ thêm đúng một lần mở. Big O nói về điều đó: khi dữ liệu lớn lên, số bước tăng nhanh cỡ nào.',
+ b:['Gọi n là số phần tử của dữ liệu.','Đếm xem code phải làm bao nhiêu bước theo n.','Chỉ giữ phần lớn nhất và bỏ hằng số: 3n + 5 viết là O(n).','Một vòng lặp qua dữ liệu thường là O(n), hai vòng lồng nhau là O(n²), mỗi lần bỏ một nửa là O(log n).'],
+ w:['n đến khoảng 20: thử mọi cách, O(2ⁿ), vẫn ổn.','n đến khoảng 5.000: O(n²) vẫn chạy được.','n khoảng 100.000 trở lên: cần O(n log n) hoặc O(n).'],x:['O(1) → O(n²)','','Bộ nhớ cũng được đo bằng Big O: tạo thêm một dãy dài n thì tốn O(n) bộ nhớ.'],
+ e:['Tưởng một dòng code là một bước. <code>x in nums</code> với list phải dò cả dãy, tức O(n).','Hai vòng lặp đứng nối tiếp là O(n) + O(n) = O(n), không phải O(n²).']},
+{id:'linear',p:0,t:'Duyệt tuần tự',s:'Xem từng phần tử một, vừa đi vừa nhớ điều cần thiết.',
+ a:'Tìm chìa khóa trong một dãy ngăn kéo lộn xộn: không có manh mối gì thì chỉ còn cách mở từng ngăn. Đơn giản, chắc chắn đúng, và là nền của hầu hết thuật toán khác.',
+ b:['Bắt đầu từ phần tử đầu tiên.','Kiểm tra nó có phải thứ cần tìm không.','Đúng thì dừng, sai thì đi tiếp.','Khi tìm lớn nhất hay đếm, dùng một biến để nhớ kết quả tốt nhất đến lúc này.'],
+ w:['Dữ liệu không có thứ tự và chỉ tìm một lần.','Đề hỏi lớn nhất, nhỏ nhất, đếm, tổng.'],x:['O(n)','O(1)','Trường hợp xấu nhất phải xem đủ n phần tử.'],
+ e:['Đặt giá trị khởi đầu của số lớn nhất là 0 trong khi dãy có số âm. Hãy lấy phần tử đầu tiên.']},
+{id:'hash',p:0,t:'Bảng băm',s:'Ghi vào sổ để lần sau tra được ngay.',
+ a:'Gửi xe có vé số: đưa vé là lấy đúng xe, không phải đi dò cả bãi. Bảng băm (dict, set trong Python) làm đúng việc đó: từ một "khóa" nhảy thẳng tới chỗ cất.',
+ b:['Tạo một dict hoặc set rỗng.','Đi qua dữ liệu một lượt.','Trước khi ghi phần tử hiện tại, tra xem thứ mình cần đã có trong sổ chưa.','Ghi phần tử hiện tại vào sổ cho những lần sau.'],
+ w:['"Đã gặp chưa?", "xuất hiện mấy lần?", "tìm cặp có tổng".','Đang có hai vòng lặp mà vòng trong chỉ để đi tìm.'],x:['O(n)','O(n)','Mỗi lần tra trung bình chỉ mất O(1). Đổi lại phải tốn bộ nhớ để giữ sổ.'],
+ e:['Ghi vào sổ trước khi tra, nên một phần tử tự ghép với chính nó.','Dùng list làm khóa của dict. Hãy đổi sang tuple hoặc chuỗi.']},
+{id:'twoptr',p:0,t:'Hai con trỏ',s:'Hai ngón tay cùng đi trên dãy thay cho hai vòng lặp.',
+ a:'Hai người đứng ở hai đầu một hàng người xếp theo chiều cao, tìm một cặp có tổng chiều cao cho trước. Tổng thấp quá thì người bên thấp bước vào, cao quá thì người bên cao bước vào. Mỗi bước loại hẳn một người.',
+ b:['Đặt <b>left</b> ở đầu, <b>right</b> ở cuối.','Tính kết quả từ hai vị trí đó.','Dựa vào kết quả, dời đúng một con trỏ.','Dừng khi hai con trỏ gặp nhau.'],
+ w:['Dãy đã sắp xếp và cần tìm cặp.','So đầu với cuối, như chuỗi đối xứng.','Dồn hoặc lọc phần tử ngay tại chỗ (một con trỏ đọc, một con trỏ ghi).'],x:['O(n)','O(1)','Mỗi bước có một con trỏ tiến, nên tổng cộng không quá n bước.'],
+ e:['Dùng cho dãy chưa sắp xếp, khi đó lý do "loại hẳn" không còn đúng.','Nhầm <code>left &lt; right</code> với <code>left &lt;= right</code>.']},
+{id:'window',p:0,t:'Cửa sổ trượt',s:'Dời một khung trên dãy, chỉ sửa phần thay đổi.',
+ a:'Nhìn ra ngoài cửa sổ tàu: cảnh mới hiện ra ở một bên, cảnh cũ mất đi ở bên kia, phần giữa vẫn vậy. Thay vì tính lại cả khung, chỉ cần cộng phần mới và trừ phần cũ.',
+ b:['Mở rộng khung sang phải, nhận phần tử mới.','Nếu khung vi phạm điều kiện, thu bớt bên trái đến khi hợp lệ.','Ghi lại kết quả tốt nhất.','Lặp đến hết dãy.'],
+ w:['Đề có cụm "đoạn <b>liên tiếp</b>" dài nhất, ngắn nhất, hoặc đúng k phần tử.'],x:['O(n)','O(1) đến O(k)','left và right mỗi bên chỉ đi từ đầu tới cuối một lần, dù có vòng while lồng trong for.'],
+ e:['Dùng cửa sổ co giãn cho bài tổng có số âm. Khi đó mở rộng chưa chắc làm tổng tăng, hãy dùng tổng tiền tố.','Quên cập nhật kết quả sau khi thu khung.']},
+{id:'prefix',p:0,t:'Tổng tiền tố',s:'Tính sẵn một lần, trả lời mãi mãi bằng một phép trừ.',
+ a:'Đồng hồ cây số trên đường: muốn biết hai thị trấn cách nhau bao xa, chỉ cần lấy số ở cột này trừ số ở cột kia, không phải đi đo lại.',
+ b:['Tạo <b>pre</b> bắt đầu bằng 0.','pre[i + 1] = pre[i] + nums[i].','Tổng từ left đến right là pre[right + 1] − pre[left].'],
+ w:['Nhiều câu hỏi về tổng một đoạn trên cùng một dãy.','Đếm số đoạn có tổng bằng k (kết hợp với dict).'],x:['O(n) + O(1) mỗi câu hỏi','O(n)','Dựng bảng một lượt, sau đó mỗi câu hỏi chỉ là một phép trừ.'],
+ e:['Lệch một vị trí. Để dễ nhớ: pre[i] là tổng của <b>i số đầu tiên</b>.']},
+{id:'binary',p:1,t:'Tìm kiếm nhị phân',s:'Mỗi lần nhìn, bỏ được một nửa.',
+ a:'Trò đoán số từ 1 đến 100: đoán 50, được bảo "cao hơn", thế là bỏ luôn 50 số. Nhiều nhất 7 lần đoán là trúng.',
+ b:['Giữ vùng tìm kiếm từ left đến right.','Nhìn phần tử ở giữa.','Bằng thì xong. Nhỏ hơn thì bỏ nửa trái, lớn hơn thì bỏ nửa phải.','Vùng rỗng mà chưa thấy thì không tồn tại.'],
+ w:['Dãy đã sắp xếp.','Đề đòi O(log n).','Tìm số nhỏ nhất thỏa điều kiện, mà cứ lớn hơn thì cũng thỏa (tìm nhị phân trên đáp án).'],x:['O(log n)','O(1)','Một tỷ phần tử chỉ cần khoảng 30 lần nhìn.'],
+ e:['Viết <code>left = mid</code> thay vì <code>mid + 1</code> gây lặp vô tận.','Quên rằng dãy phải được sắp xếp trước.']},
+{id:'recursion',p:1,t:'Đệ quy',s:'Hàm tự gọi lại chính nó với bài toán nhỏ hơn.',
+ a:'Bạn đứng cuối hàng và muốn biết mình thứ mấy. Bạn hỏi người trước, người đó lại hỏi người trước nữa. Người đầu tiên đáp "tôi số 1", rồi câu trả lời truyền ngược lại, mỗi người cộng thêm 1.',
+ b:['Viết <b>điểm dừng</b>: trường hợp nhỏ nhất trả lời được ngay.','Viết bước <b>thu nhỏ</b>: gọi lại hàm với bài nhỏ hơn.','Tin rằng lời gọi nhỏ hơn cho kết quả đúng, rồi dùng nó để ghép ra đáp án.'],
+ w:['Bài toán chứa chính nó ở dạng nhỏ hơn: cây, thư mục, chia đôi.'],x:['Tùy số lời gọi','O(độ sâu)','Mỗi lời gọi đang chờ chiếm một ô trong chồng, nên gọi càng sâu càng tốn bộ nhớ.'],
+ e:['Thiếu điểm dừng, chương trình báo lỗi RecursionError.','Tính lại cùng một bài nhỏ nhiều lần. Hãy ghi nhớ kết quả.']},
+{id:'basicsort',p:1,t:'Ba cách sắp xếp cơ bản',s:'Nổi bọt, chọn, chèn: chậm nhưng dễ hiểu.',
+ a:'Xếp học sinh theo chiều cao. Nổi bọt: hai bạn cạnh nhau sai thứ tự thì đổi chỗ. Chọn: tìm bạn thấp nhất đưa lên đầu, rồi lặp lại. Chèn: gọi từng bạn vào, chen đúng chỗ giữa những bạn đã xếp.',
+ b:['<b>Nổi bọt</b>: sau mỗi lượt, số lớn nhất còn lại về cuối.','<b>Chọn</b>: sau mỗi lượt, số nhỏ nhất còn lại lên đầu.','<b>Chèn</b>: phần bên trái luôn có thứ tự và dài thêm 1 sau mỗi lượt.'],
+ w:['Dùng để học tư duy. Khi làm việc thật, hãy dùng <code>sort()</code> có sẵn.','Sắp xếp chèn rất nhanh khi dãy ngắn hoặc gần như đã xếp.'],x:['O(n²)','O(1)','Mỗi lượt đi qua gần hết dãy, và có gần n lượt.'],
+ e:['Vòng lặp trong chạy quá giới hạn khi truy cập <code>a[j + 1]</code>.']},
+{id:'merge',p:1,t:'Sắp xếp trộn',s:'Chia đôi đến khi quá dễ, rồi trộn lại.',
+ a:'Hai chồng bài đã xếp sẵn thì gộp rất nhanh: luôn nhìn hai lá trên cùng và lấy lá nhỏ hơn. Sắp xếp trộn tạo ra các chồng nhỏ đã xếp rồi gộp dần thành chồng lớn.',
+ b:['Dãy có 0 hoặc 1 phần tử thì đã có thứ tự.','Chia dãy thành hai nửa và sắp xếp từng nửa bằng chính cách này.','Trộn hai nửa: so hai số đứng đầu, lấy số nhỏ hơn.','Một bên hết thì đưa nốt bên kia vào.'],
+ w:['Cần chắc chắn O(n log n) trong mọi trường hợp.','Cần giữ thứ tự ban đầu của các phần tử bằng nhau (sắp xếp ổn định).','Sắp xếp danh sách liên kết.'],x:['O(n log n)','O(n)','Có khoảng log n tầng chia, mỗi tầng trộn tổng cộng n phần tử.'],
+ e:['Quên đưa phần còn dư của một bên vào kết quả.']},
+{id:'quick',p:1,t:'Sắp xếp nhanh',s:'Chọn một số chốt, chia hai phe.',
+ a:'Chọn một học sinh làm mốc: ai thấp hơn đứng bên trái, ai cao hơn đứng bên phải. Bạn làm mốc đã đứng đúng chỗ vĩnh viễn. Làm lại với từng nhóm.',
+ b:['Chọn số chốt (trong sơ đồ là số cuối).','Đi qua dãy, số nhỏ hơn chốt thì đổi về phía trái.','Đặt chốt vào giữa hai nhóm.','Lặp lại với nhóm trái và nhóm phải.'],
+ w:['Cần sắp xếp tại chỗ, ít tốn bộ nhớ.','Tìm số lớn thứ k mà không cần xếp hết (quickselect).'],x:['O(n log n) trung bình','O(log n) trung bình','Nếu chốt luôn là số nhỏ nhất hoặc lớn nhất thì xấu nhất là O(n²). Chọn chốt ngẫu nhiên giúp tránh điều này.'],
+ e:['Dãy đã xếp sẵn mà luôn lấy số cuối làm chốt sẽ rơi vào O(n²).','Gọi lại với cả vị trí chốt gây lặp vô tận.']},
+{id:'stack',p:2,t:'Ngăn xếp và hàng đợi',s:'Vào sau ra trước, và vào trước ra trước.',
+ a:'Ngăn xếp là chồng đĩa: chỉ lấy được chiếc trên cùng, chiếc đặt sau cùng. Hàng đợi là hàng người mua vé: ai đến trước được phục vụ trước.',
+ b:['Ngăn xếp: <code>append()</code> để đặt lên, <code>pop()</code> để lấy cái trên cùng.','Hàng đợi: dùng <code>deque</code>, <code>append()</code> vào cuối và <code>popleft()</code> ra ở đầu.','Ngăn xếp đơn điệu: trước khi đặt phần tử mới, lấy ra những phần tử mà nó "đánh bại".'],
+ w:['Cần xử lý cái <b>gần nhất</b> trước: ngoặc, nút hoàn tác.','"Phần tử lớn hơn tiếp theo": ngăn xếp đơn điệu.','Xử lý theo thứ tự đến: hàng đợi.'],x:['O(1) mỗi thao tác','O(n)','Mỗi phần tử vào một lần và ra nhiều nhất một lần.'],
+ e:['Gọi <code>pop()</code> khi ngăn xếp rỗng.','Dùng <code>list.pop(0)</code> làm hàng đợi: mỗi lần tốn O(n). Hãy dùng deque.']},
+{id:'linked',p:2,t:'Danh sách liên kết',s:'Mỗi nút chỉ biết nút kế tiếp.',
+ a:'Trò truy tìm kho báu: mỗi mảnh giấy chỉ ghi chỗ của mảnh tiếp theo. Không thể nhảy thẳng tới mảnh số 5, nhưng chen thêm một mảnh ở giữa thì rất dễ, chỉ sửa hai chỗ ghi.',
+ b:['Đi từ <b>head</b>, dùng <code>cur = cur.next</code> để tới nút sau.','Trước khi sửa một mũi tên, luôn nhớ lại nút mà nó đang chỉ tới.','Dùng nút giả (dummy) đứng đầu để khỏi xử lý riêng nút đầu tiên.','Hai con trỏ nhanh và chậm giúp tìm vòng hoặc điểm giữa.'],
+ w:['Đề cho sẵn <code>ListNode</code>.','Hay thêm, xóa ở giữa mà không cần truy cập theo vị trí.'],x:['O(n) để đi tới, O(1) để nối','O(1)','Thêm hay xóa chỉ là sửa vài mũi tên, nhưng phải đi bộ tới nơi.'],
+ e:['Bẻ mũi tên trước khi nhớ nút tiếp theo, làm mất phần còn lại.','Gọi <code>.next</code> trên None.']},
+{id:'tree',p:2,t:'Cây nhị phân',s:'Bốn cách đi thăm mọi nút.',
+ a:'Cây gia phả lộn ngược: gốc ở trên, mỗi người có nhiều nhất hai con. Vì mỗi nhánh cũng là một cái cây, đệ quy hợp với cây một cách tự nhiên.',
+ b:['Nút rỗng thì trả về ngay (điểm dừng).','Xử lý nhánh trái và nhánh phải bằng chính hàm đó.','Chỉ khác nhau ở lúc ghi nút gốc: trước, giữa, hay sau.','Muốn đi theo tầng thì dùng hàng đợi.'],
+ w:['Cần kết quả từ hai con để tính cho cha: duyệt sau.','Cần xử lý theo tầng hoặc tìm nút gần gốc nhất: duyệt theo tầng.'],x:['O(n)','O(chiều cao cây)','Mỗi nút được thăm đúng một lần.'],
+ e:['Quên kiểm tra nút rỗng.','Nhầm chiều cao cây với số nút: cây lệch hẳn một bên cao tới n tầng.']},
+{id:'bst',p:2,t:'Cây tìm kiếm nhị phân',s:'Trái nhỏ hơn, phải lớn hơn.',
+ a:'Biển chỉ đường ở mỗi ngã rẽ: "số nhỏ đi trái, số lớn đi phải". Mỗi ngã rẽ loại hẳn một nửa khu vực.',
+ b:['So giá trị cần tìm với nút hiện tại.','Nhỏ hơn thì rẽ trái, lớn hơn thì rẽ phải.','Thêm mới: đi như đang tìm, đặt vào chỗ trống gặp được.','Duyệt giữa (trái, gốc, phải) cho ra dãy tăng dần.'],
+ w:['Cần vừa tìm nhanh, vừa thêm bớt, vừa giữ thứ tự.','Đề nhắc tới "BST": nghĩ ngay đến duyệt giữa.'],x:['O(log n) nếu cây cân','O(chiều cao cây)','Thêm các số đã xếp sẵn làm cây lệch thành đường thẳng, khi đó tốn O(n).'],
+ e:['Kiểm tra BST mà chỉ so cha với con. Phải so với cả giới hạn từ các nút phía trên.']},
+{id:'heap',p:2,t:'Heap: hàng đợi ưu tiên',s:'Luôn lấy được số nhỏ nhất ngay lập tức.',
+ a:'Phòng cấp cứu không gọi theo thứ tự đến, mà gọi người nặng nhất. Heap luôn giữ phần tử ưu tiên nhất ở trên cùng, dù phần còn lại chưa xếp hoàn toàn.',
+ b:['Thêm: đặt vào cuối, rồi đổi chỗ với cha khi còn nhỏ hơn cha.','Lấy ra: lấy đỉnh, đưa phần tử cuối lên thay, rồi cho chìm xuống.','Con của vị trí i nằm ở 2i + 1 và 2i + 2, nên chỉ cần một dãy thường để lưu.'],
+ w:['"k phần tử lớn nhất / nhỏ nhất / gần nhất".','Liên tục cần lấy phần tử nhỏ nhất trong khi dữ liệu vẫn thay đổi.'],x:['O(log n) thêm hoặc lấy','O(n)','Phần tử chỉ đi dọc theo chiều cao cây. Xem đỉnh thì chỉ O(1).'],
+ e:['heapq của Python chỉ có min-heap. Cần số lớn nhất thì đổi dấu thành số âm.','Tưởng dãy trong heap đã sắp xếp. Chỉ phần tử đầu là chắc chắn nhỏ nhất.']},
+{id:'trie',p:2,t:'Cây tiền tố (Trie)',s:'Các từ chung phần đầu đi chung đường.',
+ a:'Gợi ý khi gõ tìm kiếm: gõ "ba" là hiện "bàn", "bác". Máy đi theo từng chữ bạn gõ trên một cái cây, và mọi từ nằm dưới chỗ đó đều là gợi ý.',
+ b:['Bắt đầu từ gốc rỗng.','Mỗi chữ cái là một bước xuống nút con, chưa có thì tạo.','Đánh dấu nút cuối là "hết một từ".','Tìm từ: đi theo từng chữ, tới nơi phải có dấu.'],
+ w:['Nhiều từ, nhiều câu hỏi về phần đầu của từ.','Gợi ý từ, kiểm tra chính tả.'],x:['O(độ dài từ)','O(tổng số chữ)','Số từ trong cây nhiều hay ít không ảnh hưởng tới tốc độ tìm.'],
+ e:['Quên dấu hết từ, nên "ba" bị coi là có khi mới chỉ thêm "ban".']},
+{id:'bfs',p:3,t:'BFS: tìm theo chiều rộng',s:'Lan ra như sóng, gần trước xa sau.',
+ a:'Ném hòn đá xuống ao, sóng lan ra từng vòng đều nhau. Lần đầu sóng chạm một điểm cũng là lúc nó đi đường ngắn nhất.',
+ b:['Cho điểm xuất phát vào <b>hàng đợi</b> và đánh dấu đã thăm.','Lấy điểm ở đầu hàng đợi.','Với mỗi điểm bên cạnh chưa thăm: đánh dấu, ghi số bước, cho vào cuối hàng.','Lặp đến khi tới đích hoặc hàng đợi rỗng.'],
+ w:['"Ít bước nhất", "ngắn nhất" khi mỗi bước tốn như nhau.','Lan truyền theo từng phút, từng tầng.'],x:['O(điểm + đường)','O(điểm)','Mỗi điểm vào hàng đợi một lần, mỗi đường được xem một hoặc hai lần.'],
+ e:['Đánh dấu lúc <b>lấy ra</b> thay vì lúc <b>cho vào</b>, khiến một điểm vào hàng nhiều lần.','Dùng BFS khi các đường có giá khác nhau. Khi đó cần Dijkstra.']},
+{id:'dfs',p:3,t:'DFS: tìm theo chiều sâu',s:'Đi tới cùng một ngả rồi mới quay lại.',
+ a:'Đi trong mê cung và bám một tay vào tường: cứ đi tới khi cụt đường thì lùi về ngã rẽ gần nhất, thử ngả khác.',
+ b:['Đánh dấu điểm hiện tại đã thăm.','Với mỗi điểm bên cạnh chưa thăm, gọi lại chính hàm đó.','Hết đường thì hàm kết thúc, tự quay về điểm trước.'],
+ w:['Đếm số vùng, số nhóm liền nhau.','Cần đi hết mọi nơi, không quan tâm ngắn hay dài.','Phát hiện vòng, thử mọi con đường.'],x:['O(điểm + đường)','O(điểm)','Giống BFS về thời gian. Bộ nhớ là chồng lời gọi hàm.'],
+ e:['Quên đánh dấu đã thăm nên chạy vòng tròn mãi.','Bản đồ rất lớn làm đệ quy quá sâu. Có thể dùng ngăn xếp tự quản lý.','Tưởng DFS cho đường ngắn nhất.']},
+{id:'topo',p:3,t:'Sắp xếp tô pô',s:'Việc nào phải làm trước, việc nào làm sau.',
+ a:'Phải đi tất rồi mới mang giày, mặc quần rồi mới thắt dây lưng. Từ các quy tắc "cái này trước cái kia", ta tìm một thứ tự làm được tất cả.',
+ b:['Đếm mỗi việc còn phải chờ bao nhiêu việc khác.','Việc nào không phải chờ gì thì cho vào hàng đợi.','Làm một việc, rồi giảm số chờ của những việc phụ thuộc nó.','Việc nào giảm về 0 thì vào hàng đợi.'],
+ w:['Môn học tiên quyết, thứ tự cài đặt phần mềm, các bước dây chuyền.','Kiểm tra các phụ thuộc có tạo thành vòng không.'],x:['O(điểm + đường)','O(điểm + đường)','Mỗi việc và mỗi quy tắc được xét đúng một lần.'],
+ e:['Ngược chiều mũi tên: đọc kỹ đề xem [a, b] nghĩa là a trước hay b trước.','Quên kiểm tra số việc làm được có đủ không để phát hiện vòng.']},
+{id:'unionfind',p:3,t:'Union-Find và cây khung',s:'Hai người có cùng nhóm không?',
+ a:'Mỗi băng nhóm có một trưởng nhóm. Muốn biết hai người có cùng nhóm không, hỏi mỗi người "trưởng nhóm của anh là ai?". Gộp hai nhóm thì chỉ cần một trưởng nhóm nhận người kia làm sếp.',
+ b:['Ban đầu mỗi phần tử là một nhóm và tự làm trưởng nhóm.','<b>find</b>: lần theo mũi tên tới trưởng nhóm.','<b>union</b>: khác trưởng nhóm thì cho trưởng nhóm này chỉ vào trưởng nhóm kia.','<b>Kruskal</b>: xét đường rẻ trước, chỉ nhận đường nối hai nhóm khác nhau.'],
+ w:['Các nhóm gộp dần theo thời gian.','Đường nối nào thừa, tạo ra vòng?','Nối tất cả với chi phí nhỏ nhất (cây khung nhỏ nhất).'],x:['Gần như O(1) mỗi thao tác','O(n)','Đạt được khi rút ngắn đường lúc find và gắn nhóm nhỏ vào nhóm lớn. Kruskal tốn O(E log E) để sắp xếp.'],
+ e:['Nối hai phần tử với nhau thay vì nối hai <b>trưởng nhóm</b>.','Không rút ngắn đường khiến chuỗi mũi tên dài ra và chậm dần.']},
+{id:'dijkstra',p:3,t:'Đường ngắn nhất có trọng số',s:'Dijkstra và Bellman-Ford: khi mỗi đoạn đường tốn khác nhau.',
+ a:'Ứng dụng bản đồ chỉ đường: đường nhiều đoạn chưa chắc đã lâu hơn. Dijkstra luôn đi tiếp từ nơi gần điểm xuất phát nhất mà nó biết.',
+ b:['Điểm xuất phát có quãng đường 0, còn lại là vô cực.','Lấy ra điểm chưa chốt có quãng đường nhỏ nhất (nhờ heap) và chốt nó.','Thử đi qua điểm đó tới các điểm bên cạnh, ngắn hơn thì cập nhật.','<b>Bellman-Ford</b>: xét lại mọi đường n − 1 vòng, chậm hơn nhưng chịu được giá âm.'],
+ w:['Đường có giá khác nhau và không âm: Dijkstra.','Có giá âm, hoặc giới hạn số chặng: Bellman-Ford.','Mọi đường giá như nhau: BFS là đủ.'],x:['O(E log E)','O(V + E)','V là số điểm, E là số đường. Mỗi đường đẩy vào heap nhiều nhất một vài lần. Bellman-Ford tốn O(V · E).'],
+ e:['Dùng Dijkstra khi có giá âm.','Quên bỏ qua các mục cũ trong heap của điểm đã chốt.']},
+{id:'backtrack',p:4,t:'Quay lui',s:'Thử, sai thì lùi lại và thử cách khác.',
+ a:'Thử quần áo trước gương: mặc thử áo, thử tiếp quần, không hợp thì cởi quần ra thử cái khác, hết quần thì đổi áo. Quan trọng là phải "cởi ra" trước khi thử cái mới.',
+ b:['Đủ điều kiện hoàn thành thì ghi lại kết quả.','Với mỗi lựa chọn hợp lệ: <b>chọn</b> nó.','Đi tiếp bằng lời gọi đệ quy.','<b>Bỏ chọn</b> để trả lại trạng thái cũ, rồi thử lựa chọn sau.'],
+ w:['"Liệt kê <b>mọi</b> cách", tổ hợp, hoán vị.','Giải đố: Sudoku, quân hậu.','n nhỏ, thường không quá 20.'],x:['O(2ⁿ) hoặc O(n!)','O(n)','Số cách vốn đã nhiều như vậy. Cắt sớm các nhánh chắc chắn sai giúp nhanh hơn nhiều.'],
+ e:['Quên bỏ chọn sau khi đệ quy.','Ghi <code>path</code> thay vì bản sao <code>path[:]</code>, cuối cùng mọi kết quả đều rỗng.']},
+{id:'greedy',p:4,t:'Tham lam',s:'Mỗi bước lấy cái tốt nhất trước mắt.',
+ a:'Trả lại tiền thừa: lấy tờ lớn nhất có thể, rồi tờ lớn tiếp theo. Với tiền Việt Nam cách này luôn dùng ít tờ nhất, nhưng với bộ mệnh giá lạ thì có thể sai. Tham lam nhanh, nhưng phải có lý do để tin là đúng.',
+ b:['Tìm tiêu chí để biết lựa chọn nào tốt nhất lúc này.','Thường là sắp xếp theo tiêu chí đó.','Đi một lượt, nhận nếu hợp lệ, bỏ nếu không.','Thử tìm ví dụ phản chứng trước khi tin.'],
+ w:['Chọn nhiều nhất hoặc ít nhất các khoảng thời gian.','Lựa chọn trước mắt không làm hỏng cơ hội về sau.'],x:['O(n log n)','O(1)','Chủ yếu là thời gian sắp xếp.'],
+ e:['Chọn sai tiêu chí: xếp theo giờ bắt đầu hoặc theo cuộc họp ngắn nhất đều sai.','Dùng tham lam cho bài cần quy hoạch động, như đổi tiền với xu 1, 3, 4.']},
+{id:'dp1',p:4,t:'Quy hoạch động một chiều',s:'Giải bài nhỏ, ghi lại, dùng để giải bài lớn.',
+ a:'Hỏi "1+1+1+1+1 bằng mấy?", bạn đếm ra 5. Hỏi thêm "+1 nữa?", bạn đáp ngay 6 mà không đếm lại, vì đã nhớ kết quả trước. Quy hoạch động là nhớ kết quả cũ để không tính lại.',
+ b:['<b>Đặt nghĩa</b> cho dp[i] bằng một câu rõ ràng.','<b>Tìm công thức</b>: bước cuối cùng có những lựa chọn nào?','<b>Điền sẵn</b> các ô nhỏ nhất.','Tính lần lượt từ nhỏ đến lớn.'],
+ w:['"Có bao nhiêu cách", "ít nhất", "nhiều nhất" mà mỗi bước có vài lựa chọn.','Viết đệ quy thấy một bài nhỏ bị tính lại nhiều lần.'],x:['O(số ô × số lựa chọn)','O(n)','Mỗi ô tính đúng một lần. Nếu chỉ cần vài ô gần nhất thì bộ nhớ còn O(1).'],
+ e:['Bắt tay viết code khi chưa nói được dp[i] nghĩa là gì.','Điền sai ô khởi đầu, như dp[0].']},
+{id:'dp2',p:4,t:'Quy hoạch động hai chiều',s:'Khi bài nhỏ cần hai con số để mô tả.',
+ a:'Xếp vali: với mỗi món, bạn cân nhắc "bỏ qua" hay "mang theo và mất chỗ". Kết quả phụ thuộc hai điều, đang xét món thứ mấy và vali còn chứa bao nhiêu, nên ta ghi vào một bảng.',
+ b:['dp[i][j] là đáp án khi chỉ xét phần đầu thứ nhất dài i và phần thứ hai cỡ j.','Hàng 0 và cột 0 là trường hợp rỗng.','Mỗi ô tính từ ô trên, ô trái hoặc ô chéo.','Đáp án thường nằm ở góc dưới phải.'],
+ w:['So hai chuỗi.','Đi trên lưới.','Chọn đồ có giới hạn sức chứa (cái túi).'],x:['O(m · n)','O(m · n)','Bảng có m × n ô, mỗi ô tính trong O(1).'],
+ e:['Nhầm <code>a[i]</code> với <code>a[i - 1]</code> do bảng có thêm hàng 0.','Với cái túi, lấy từ hàng hiện tại thay vì hàng trên, khiến một món bị lấy nhiều lần.']},
+{id:'bit',p:4,t:'Thao tác bit',s:'Làm việc thẳng với các bit 0 và 1.',
+ a:'Một dãy công tắc đèn, mỗi cái bật hoặc tắt. XOR là bấm công tắc: bấm hai lần thì đèn trở về như cũ.',
+ b:['<code>a &amp; b</code>: 1 khi cả hai là 1.','<code>a | b</code>: 1 khi ít nhất một bên là 1.','<code>a ^ b</code>: 1 khi hai bên khác nhau.','<code>n &gt;&gt; 1</code> chia đôi, <code>n &lt;&lt; 1</code> nhân đôi.','<code>n &amp; (n - 1)</code> xóa bit 1 bên phải nhất.'],
+ w:['Các số xuất hiện theo cặp, tìm số lẻ loi.','Đề bắt dùng O(1) bộ nhớ.','Lưu tập hợp nhỏ trong một số nguyên.'],x:['O(1) mỗi phép','O(1)','Máy tính xử lý cả 64 bit trong một lệnh.'],
+ e:['Quên dấu ngoặc: <code>n &amp; 1 == 0</code> bị hiểu thành <code>n &amp; (1 == 0)</code>.']},
+{id:'kmp',p:4,t:'Tìm chuỗi với KMP',s:'So lệch cũng không uổng công đã so.',
+ a:'Đang dò "ababd" và đã khớp "abab" thì gặp chữ lệch. Phần cuối "ab" vừa khớp cũng chính là phần đầu của mẫu, nên không cần dò lại từ đầu.',
+ b:['Dựng bảng <b>lps</b>: với mỗi vị trí, phần đầu dài nhất trùng với phần cuối.','Quét văn bản từ trái sang phải, không bao giờ lùi.','Khớp thì j tăng. Lệch thì j lùi về lps[j − 1].','j bằng độ dài mẫu là tìm thấy.'],
+ w:['Tìm một chuỗi trong chuỗi rất dài.','Hỏi về đoạn lặp hoặc phần đầu trùng phần cuối.'],x:['O(n + m)','O(m)','So tuần tự thông thường có thể tốn O(n · m) trong trường hợp xấu.'],
+ e:['Đây là bài khó nhất khóa. Chưa hiểu ngay là bình thường, hãy chạy sơ đồ vài lần.']}];
+const HINTS=[['Dãy đã sắp xếp, tìm một giá trị','binary'],['Tìm cặp trong dãy đã sắp xếp','twoptr'],['"Đã gặp chưa?", đếm số lần xuất hiện','hash'],['Đoạn liên tiếp dài nhất hoặc ngắn nhất','window'],['Tổng của nhiều đoạn, đếm đoạn có tổng k','prefix'],['Ngoặc, hoàn tác, phần tử lớn hơn tiếp theo','stack'],['k phần tử lớn nhất hoặc nhỏ nhất','heap'],['Nhiều từ, hỏi về phần đầu của từ','trie'],['Ít bước nhất, mỗi bước tốn như nhau','bfs'],['Đếm vùng, đi hết mọi nơi','dfs'],['Đường ngắn nhất, mỗi đoạn tốn khác nhau','dijkstra'],['Việc này phải làm trước việc kia','topo'],['Gộp nhóm, kiểm tra cùng nhóm','unionfind'],['Liệt kê mọi cách, n nhỏ','backtrack'],['Có bao nhiêu cách, tốt nhất là bao nhiêu','dp1'],['So hai chuỗi, đi trên lưới, cái túi','dp2'],['Chọn các khoảng thời gian','greedy']];
+
+const PROBLEMS=[{"l": "python", "n": 1480, "t": "Running Sum of 1d Array", "s": "running-sum-of-1d-array", "d": "Dễ", "code": "class Solution:\n    def runningSum(self, nums):\n        total = 0\n        result = []\n        for x in nums:\n            total += x            # cộng thêm số hiện tại\n            result.append(total)  # ghi lại tổng đến lúc này\n        return result", "q": "Cho một dãy số. Trả về dãy mới, trong đó ô thứ i là tổng của tất cả các số từ đầu đến ô i.", "g": "Bạn có cần cộng lại từ đầu mỗi lần không, hay chỉ cần nhớ tổng đang có?", "y": "Giữ một biến total. Đi qua từng số, cộng vào total rồi ghi total vào kết quả.", "o": "O(n)|O(n)"},
+{"l": "python", "n": 1672, "t": "Richest Customer Wealth", "s": "richest-customer-wealth", "d": "Dễ", "code": "class Solution:\n    def maximumWealth(self, accounts):\n        best = 0\n        for row in accounts:\n            money = sum(row)\n            if money > best:\n                best = money\n        return best", "q": "Mỗi hàng là số tiền một khách gửi ở các ngân hàng. Tìm tổng tiền của người giàu nhất.", "g": "Tính tổng từng hàng, và nhớ tổng lớn nhất đã thấy.", "y": "Biến best giữ kỷ lục. Mỗi hàng tính tổng, nếu lớn hơn best thì thay kỷ lục.", "o": "O(số ô)|O(1)"},
+{"l": "python", "n": 412, "t": "Fizz Buzz", "s": "fizz-buzz", "d": "Dễ", "code": "class Solution:\n    def fizzBuzz(self, n):\n        result = []\n        for i in range(1, n + 1):\n            if i % 15 == 0:\n                result.append(\"FizzBuzz\")\n            elif i % 3 == 0:\n                result.append(\"Fizz\")\n            elif i % 5 == 0:\n                result.append(\"Buzz\")\n            else:\n                result.append(str(i))\n        return result", "q": "Đếm từ 1 đến n. Số chia hết cho 3 ghi \"Fizz\", cho 5 ghi \"Buzz\", cho cả hai ghi \"FizzBuzz\", còn lại ghi chính số đó.", "g": "Nên kiểm tra trường hợp nào trước để không bị trường hợp khác \"cướp\" mất?", "y": "Kiểm tra chia hết cho 15 trước, vì số đó cũng chia hết cho 3 và cho 5.", "o": "O(n)|O(n)"},
+{"l": "bigo", "n": 217, "t": "Contains Duplicate", "s": "contains-duplicate", "d": "Dễ", "code": "class Solution:\n    def containsDuplicate(self, nums):\n        seen = set()\n        for x in nums:\n            if x in seen:\n                return True\n            seen.add(x)\n        return False", "q": "Cho một dãy số. Trả về True nếu có số nào xuất hiện từ hai lần trở lên.", "g": "So mọi cặp là O(n²). Nếu có một cuốn sổ ghi các số đã gặp thì sao?", "y": "Dùng set làm sổ. Gặp số đã có trong sổ là trùng. Tra set trung bình chỉ mất O(1), nên cả bài là O(n).", "o": "O(n)|O(n)"},
+{"l": "bigo", "n": 268, "t": "Missing Number", "s": "missing-number", "d": "Dễ", "code": "class Solution:\n    def missingNumber(self, nums):\n        n = len(nums)\n        full = n * (n + 1) // 2\n        return full - sum(nums)", "q": "Dãy có n số khác nhau lấy từ 0 đến n, nên thiếu đúng một số. Tìm số đó.", "g": "Nếu không thiếu số nào thì tổng phải bằng bao nhiêu?", "y": "Tổng 0 + 1 + ... + n bằng n(n+1)/2. Lấy tổng đủ trừ tổng thật là ra số thiếu.", "o": "O(n)|O(1)"},
+{"l": "bigo", "n": 1512, "t": "Number of Good Pairs", "s": "number-of-good-pairs", "d": "Dễ", "code": "class Solution:\n    def numIdenticalPairs(self, nums):\n        count = {}\n        pairs = 0\n        for x in nums:\n            pairs += count.get(x, 0)   # ghép với các số x đã gặp\n            count[x] = count.get(x, 0) + 1\n        return pairs", "q": "Đếm số cặp vị trí (i, j) với i < j mà hai số ở đó bằng nhau.", "g": "Khi gặp số x lần thứ 4, nó ghép được với bao nhiêu số x phía trước?", "y": "Nhớ mỗi số đã xuất hiện mấy lần. Số mới ghép được với tất cả các số giống nó ở phía trước.", "o": "O(n)|O(n)"},
+{"l": "linear", "n": 485, "t": "Max Consecutive Ones", "s": "max-consecutive-ones", "d": "Dễ", "code": "class Solution:\n    def findMaxConsecutiveOnes(self, nums):\n        best = 0\n        run = 0\n        for x in nums:\n            if x == 1:\n                run += 1\n                best = max(best, run)\n            else:\n                run = 0\n        return best", "q": "Dãy chỉ gồm 0 và 1. Tìm độ dài đoạn số 1 liên tiếp dài nhất.", "g": "Khi gặp số 0 thì chuỗi đang đếm phải làm sao?", "y": "Đếm chuỗi 1 hiện tại. Gặp 0 thì đếm lại từ 0. Luôn nhớ kỷ lục.", "o": "O(n)|O(1)"},
+{"l": "linear", "n": 1295, "t": "Find Numbers with Even Number of Digits", "s": "find-numbers-with-even-number-of-digits", "d": "Dễ", "code": "class Solution:\n    def findNumbers(self, nums):\n        count = 0\n        for x in nums:\n            if len(str(x)) % 2 == 0:\n                count += 1\n        return count", "q": "Đếm xem có bao nhiêu số trong dãy có số chữ số là số chẵn.", "g": "Đổi số thành chuỗi thì đếm chữ số rất dễ.", "y": "Xem từng số một, đổi thành chuỗi, độ dài chẵn thì cộng 1.", "o": "O(n)|O(1)"},
+{"l": "linear", "n": 121, "t": "Best Time to Buy and Sell Stock", "s": "best-time-to-buy-and-sell-stock", "d": "Dễ", "code": "class Solution:\n    def maxProfit(self, prices):\n        lowest = prices[0]\n        best = 0\n        for p in prices:\n            lowest = min(lowest, p)\n            best = max(best, p - lowest)\n        return best", "q": "Cho giá cổ phiếu từng ngày. Mua một ngày, bán một ngày sau đó. Tìm lãi lớn nhất, không lãi thì trả về 0.", "g": "Nếu bán hôm nay, bạn muốn đã mua vào ngày nào?", "y": "Đi một lượt, nhớ giá thấp nhất từ đầu đến giờ. Mỗi ngày thử bán và so với lãi tốt nhất.", "o": "O(n)|O(1)"},
+{"l": "hash", "n": 1, "t": "Two Sum", "s": "two-sum", "d": "Dễ", "code": "class Solution:\n    def twoSum(self, nums, target):\n        seen = {}                    # số -> vị trí\n        for i, x in enumerate(nums):\n            need = target - x\n            if need in seen:\n                return [seen[need], i]\n            seen[x] = i", "q": "Tìm hai vị trí có tổng hai số bằng target. Đề bảo đảm có đúng một đáp án.", "g": "Đang cầm số x, bạn cần tìm số nào? Làm sao biết đã gặp nó chưa mà không tìm lại từ đầu?", "y": "Số cần tìm là target - x. Dùng dict nhớ \"số nào ở vị trí nào\" nên tra được ngay.", "o": "O(n)|O(n)"},
+{"l": "hash", "n": 242, "t": "Valid Anagram", "s": "valid-anagram", "d": "Dễ", "code": "from collections import Counter\n\nclass Solution:\n    def isAnagram(self, s, t):\n        return Counter(s) == Counter(t)", "q": "Kiểm tra xem chuỗi t có phải là chuỗi s bị xáo trộn chữ cái không.", "g": "Hai chuỗi xáo trộn của nhau thì có điểm gì giống hệt nhau?", "y": "Đếm số lần xuất hiện của từng chữ. Hai bảng đếm giống nhau là được.", "o": "O(n)|O(1) vì chỉ có 26 chữ"},
+{"l": "hash", "n": 49, "t": "Group Anagrams", "s": "group-anagrams", "d": "Trung bình", "code": "class Solution:\n    def groupAnagrams(self, strs):\n        groups = {}\n        for word in strs:\n            key = \"\".join(sorted(word))\n            if key not in groups:\n                groups[key] = []\n            groups[key].append(word)\n        return list(groups.values())", "q": "Gom các từ là đảo chữ của nhau vào cùng một nhóm.", "g": "Cần một \"nhãn\" giống nhau cho mọi từ trong nhóm. Sắp xếp chữ cái trong từ thì được gì?", "y": "\"eat\" và \"tea\" sắp xếp lại đều thành \"aet\". Dùng chuỗi đã sắp xếp làm khóa của dict.", "o": "O(n · k log k), k là độ dài từ|O(n · k)"},
+{"l": "hash", "n": 128, "t": "Longest Consecutive Sequence", "s": "longest-consecutive-sequence", "d": "Trung bình", "code": "class Solution:\n    def longestConsecutive(self, nums):\n        s = set(nums)\n        best = 0\n        for x in s:\n            if x - 1 not in s:       # x là đầu của một chuỗi\n                length = 1\n                while x + length in s:\n                    length += 1\n                best = max(best, length)\n        return best", "q": "Cho dãy lộn xộn. Tìm độ dài chuỗi số liên tiếp dài nhất (như 1, 2, 3, 4) trong thời gian O(n).", "g": "Chỉ nên bắt đầu đếm từ số nào để không đếm lại nhiều lần?", "y": "Cho tất cả vào set. Chỉ đếm từ số x mà x-1 không có, vì đó là đầu chuỗi. Mỗi số được đi qua tối đa vài lần.", "o": "O(n)|O(n)"},
+{"l": "twoptr", "n": 167, "t": "Two Sum II - Input Array Is Sorted", "s": "two-sum-ii-input-array-is-sorted", "d": "Trung bình", "code": "class Solution:\n    def twoSum(self, numbers, target):\n        left, right = 0, len(numbers) - 1\n        while left < right:\n            total = numbers[left] + numbers[right]\n            if total == target:\n                return [left + 1, right + 1]\n            if total < target:\n                left += 1\n            else:\n                right -= 1", "q": "Dãy đã sắp xếp tăng. Tìm hai số có tổng bằng target, trả về vị trí tính từ 1.", "g": "Tổng đang lớn quá thì nên bỏ số bên trái hay bên phải?", "y": "Đặt hai con trỏ ở hai đầu. Tổng nhỏ thì dời trái sang phải, tổng lớn thì dời phải sang trái.", "o": "O(n)|O(1)"},
+{"l": "twoptr", "n": 125, "t": "Valid Palindrome", "s": "valid-palindrome", "d": "Dễ", "code": "class Solution:\n    def isPalindrome(self, s):\n        left, right = 0, len(s) - 1\n        while left < right:\n            if not s[left].isalnum():\n                left += 1\n            elif not s[right].isalnum():\n                right -= 1\n            elif s[left].lower() != s[right].lower():\n                return False\n            else:\n                left += 1\n                right -= 1\n        return True", "q": "Bỏ hết dấu câu và khoảng trắng, không phân biệt hoa thường. Kiểm tra chuỗi đọc xuôi và ngược có giống nhau không.", "g": "So chữ đầu với chữ cuối, rồi tiến dần vào giữa.", "y": "Hai con trỏ đi vào giữa. Ký tự không phải chữ hoặc số thì bỏ qua. Lệch nhau một lần là sai.", "o": "O(n)|O(1)"},
+{"l": "twoptr", "n": 283, "t": "Move Zeroes", "s": "move-zeroes", "d": "Dễ", "code": "class Solution:\n    def moveZeroes(self, nums):\n        slow = 0\n        for fast in range(len(nums)):\n            if nums[fast] != 0:\n                nums[slow], nums[fast] = nums[fast], nums[slow]\n                slow += 1", "q": "Dồn hết số 0 về cuối dãy, giữ nguyên thứ tự các số khác, làm ngay trên dãy cũ.", "g": "Một con trỏ đi đọc, một con trỏ nhớ chỗ trống tiếp theo cần điền.", "y": "Con trỏ slow là chỗ đặt số khác 0 tiếp theo. Gặp số khác 0 thì đổi chỗ với ô slow rồi tăng slow.", "o": "O(n)|O(1)"},
+{"l": "twoptr", "n": 11, "t": "Container With Most Water", "s": "container-with-most-water", "d": "Trung bình", "code": "class Solution:\n    def maxArea(self, height):\n        left, right = 0, len(height) - 1\n        best = 0\n        while left < right:\n            water = min(height[left], height[right]) * (right - left)\n            best = max(best, water)\n            if height[left] < height[right]:\n                left += 1\n            else:\n                right -= 1\n        return best", "q": "Mỗi số là chiều cao một vách. Chọn hai vách để chứa được nhiều nước nhất.", "g": "Mực nước do vách thấp hơn quyết định. Vậy giữ vách nào thì vô ích?", "y": "Bắt đầu ở hai đầu. Luôn dời vách thấp hơn, vì giữ nó mà thu hẹp lại thì nước không thể nhiều hơn.", "o": "O(n)|O(1)"},
+{"l": "twoptr", "n": 15, "t": "3Sum", "s": "3sum", "d": "Trung bình", "code": "class Solution:\n    def threeSum(self, nums):\n        nums.sort()\n        result = []\n        for i in range(len(nums) - 2):\n            if i > 0 and nums[i] == nums[i - 1]:\n                continue                     # tránh lặp số đầu\n            left, right = i + 1, len(nums) - 1\n            while left < right:\n                total = nums[i] + nums[left] + nums[right]\n                if total < 0:\n                    left += 1\n                elif total > 0:\n                    right -= 1\n                else:\n                    result.append([nums[i], nums[left], nums[right]])\n                    left += 1\n                    while left < right and nums[left] == nums[left - 1]:\n                        left += 1            # tránh lặp số thứ hai\n        return result", "q": "Tìm mọi bộ ba số khác nhau có tổng bằng 0, không lặp lại bộ nào.", "g": "Cố định một số, phần còn lại chính là bài Two Sum trên dãy đã sắp xếp.", "y": "Sắp xếp dãy. Với mỗi số đầu, dùng hai con trỏ tìm hai số còn lại. Gặp số trùng thì bỏ qua để không lặp bộ.", "o": "O(n²)|O(n) do sắp xếp"},
+{"l": "window", "n": 643, "t": "Maximum Average Subarray I", "s": "maximum-average-subarray-i", "d": "Dễ", "code": "class Solution:\n    def findMaxAverage(self, nums, k):\n        total = sum(nums[:k])\n        best = total\n        for i in range(k, len(nums)):\n            total += nums[i] - nums[i - k]\n            best = max(best, total)\n        return best / k", "q": "Tìm đoạn gồm đúng k số liên tiếp có trung bình lớn nhất.", "g": "Khi khung dời sang phải 1 ô, có bao nhiêu số thay đổi?", "y": "Tính tổng k số đầu. Mỗi lần dời, cộng số mới vào, trừ số cũ ra.", "o": "O(n)|O(1)"},
+{"l": "window", "n": 3, "t": "Longest Substring Without Repeating Characters", "s": "longest-substring-without-repeating-characters", "d": "Trung bình", "code": "class Solution:\n    def lengthOfLongestSubstring(self, s):\n        window = set()\n        left = 0\n        best = 0\n        for right in range(len(s)):\n            while s[right] in window:\n                window.remove(s[left])\n                left += 1\n            window.add(s[right])\n            best = max(best, right - left + 1)\n        return best", "q": "Tìm độ dài đoạn liên tiếp dài nhất không có ký tự nào lặp lại.", "g": "Khi ký tự mới bị trùng, phải thu khung từ bên trái đến lúc nào?", "y": "Khung mở rộng sang phải. Nếu ký tự mới đã có trong khung, bỏ dần bên trái đến khi hết trùng.", "o": "O(n)|O(số ký tự khác nhau)"},
+{"l": "window", "n": 209, "t": "Minimum Size Subarray Sum", "s": "minimum-size-subarray-sum", "d": "Trung bình", "code": "class Solution:\n    def minSubArrayLen(self, target, nums):\n        left = 0\n        total = 0\n        best = len(nums) + 1\n        for right in range(len(nums)):\n            total += nums[right]\n            while total >= target:\n                best = min(best, right - left + 1)\n                total -= nums[left]\n                left += 1\n        return best if best <= len(nums) else 0", "q": "Dãy số dương. Tìm đoạn liên tiếp ngắn nhất có tổng lớn hơn hoặc bằng target, không có thì trả về 0.", "g": "Khi tổng đã đủ, thử bớt bên trái xem còn đủ không.", "y": "Mở rộng bên phải đến khi đủ tổng, rồi thu bên trái hết mức có thể và ghi độ dài.", "o": "O(n)|O(1)"},
+{"l": "window", "n": 424, "t": "Longest Repeating Character Replacement", "s": "longest-repeating-character-replacement", "d": "Trung bình", "code": "class Solution:\n    def characterReplacement(self, s, k):\n        count = {}\n        left = 0\n        best = 0\n        for right in range(len(s)):\n            count[s[right]] = count.get(s[right], 0) + 1\n            while (right - left + 1) - max(count.values()) > k:\n                count[s[left]] -= 1\n                left += 1\n            best = max(best, right - left + 1)\n        return best", "q": "Được đổi tối đa k chữ trong chuỗi. Tìm đoạn dài nhất có thể biến thành toàn một chữ.", "g": "Trong một khung, cần đổi ít nhất bao nhiêu chữ để cả khung giống nhau?", "y": "Số chữ cần đổi bằng độ dài khung trừ số lần của chữ nhiều nhất. Nếu vượt quá k thì thu bên trái.", "o": "O(26 · n)|O(26)"},
+{"l": "prefix", "n": 303, "t": "Range Sum Query - Immutable", "s": "range-sum-query-immutable", "d": "Dễ", "code": "class NumArray:\n    def __init__(self, nums):\n        self.pre = [0]\n        for x in nums:\n            self.pre.append(self.pre[-1] + x)\n\n    def sumRange(self, left, right):\n        return self.pre[right + 1] - self.pre[left]", "q": "Cho một dãy cố định. Trả lời thật nhanh nhiều câu hỏi \"tổng từ vị trí left đến right là bao nhiêu?\".", "g": "Chuẩn bị trước một lần để mỗi câu hỏi chỉ cần một phép trừ.", "y": "pre[i] là tổng i số đầu tiên. Tổng từ left đến right bằng pre[right+1] - pre[left].", "o": "Chuẩn bị O(n), mỗi câu hỏi O(1)|O(n)"},
+{"l": "prefix", "n": 724, "t": "Find Pivot Index", "s": "find-pivot-index", "d": "Dễ", "code": "class Solution:\n    def pivotIndex(self, nums):\n        total = sum(nums)\n        left = 0\n        for i, x in enumerate(nums):\n            if left == total - left - x:\n                return i\n            left += x\n        return -1", "q": "Tìm vị trí mà tổng các số bên trái bằng tổng các số bên phải.", "g": "Biết tổng cả dãy và tổng bên trái thì suy ra bên phải thế nào?", "y": "Tổng phải = tổng cả dãy - tổng trái - số hiện tại. Đi một lượt và cập nhật tổng trái.", "o": "O(n)|O(1)"},
+{"l": "prefix", "n": 560, "t": "Subarray Sum Equals K", "s": "subarray-sum-equals-k", "d": "Trung bình", "code": "class Solution:\n    def subarraySum(self, nums, k):\n        count = {0: 1}          # tổng 0 có sẵn một lần, khi chưa lấy số nào\n        total = 0\n        answer = 0\n        for x in nums:\n            total += x\n            answer += count.get(total - k, 0)\n            count[total] = count.get(total, 0) + 1\n        return answer", "q": "Đếm số đoạn liên tiếp có tổng đúng bằng k.", "g": "Tổng một đoạn là hiệu của hai tổng tiền tố. Vậy cần tìm tổng tiền tố nào đã gặp?", "y": "Đang có tổng total, cần đếm số lần đã gặp total - k. Dùng dict để đếm các tổng tiền tố.", "o": "O(n)|O(n)"},
+{"l": "binary", "n": 704, "t": "Binary Search", "s": "binary-search", "d": "Dễ", "code": "class Solution:\n    def search(self, nums, target):\n        left, right = 0, len(nums) - 1\n        while left <= right:\n            mid = (left + right) // 2\n            if nums[mid] == target:\n                return mid\n            if nums[mid] < target:\n                left = mid + 1\n            else:\n                right = mid - 1\n        return -1", "q": "Dãy đã sắp xếp tăng. Tìm vị trí của target, không có thì trả về -1.", "g": "Nhìn số ở giữa, bạn bỏ được bao nhiêu số?", "y": "Giữ vùng tìm kiếm từ left đến right. Mỗi lần so với số giữa rồi bỏ đi một nửa.", "o": "O(log n)|O(1)"},
+{"l": "binary", "n": 35, "t": "Search Insert Position", "s": "search-insert-position", "d": "Dễ", "code": "class Solution:\n    def searchInsert(self, nums, target):\n        left, right = 0, len(nums) - 1\n        while left <= right:\n            mid = (left + right) // 2\n            if nums[mid] < target:\n                left = mid + 1\n            else:\n                right = mid - 1\n        return left", "q": "Tìm vị trí của target trong dãy tăng. Nếu không có, trả về chỗ cần chèn để dãy vẫn tăng.", "g": "Khi vòng lặp kết thúc mà không thấy, left đang đứng ở đâu?", "y": "Tìm kiếm nhị phân như thường. Khi kết thúc, mọi số trước left đều nhỏ hơn target, nên left chính là chỗ chèn.", "o": "O(log n)|O(1)"},
+{"l": "binary", "n": 33, "t": "Search in Rotated Sorted Array", "s": "search-in-rotated-sorted-array", "d": "Trung bình", "code": "class Solution:\n    def search(self, nums, target):\n        left, right = 0, len(nums) - 1\n        while left <= right:\n            mid = (left + right) // 2\n            if nums[mid] == target:\n                return mid\n            if nums[left] <= nums[mid]:            # nửa trái tăng đều\n                if nums[left] <= target < nums[mid]:\n                    right = mid - 1\n                else:\n                    left = mid + 1\n            else:                                  # nửa phải tăng đều\n                if nums[mid] < target <= nums[right]:\n                    left = mid + 1\n                else:\n                    right = mid - 1\n        return -1", "q": "Dãy tăng bị xoay, ví dụ 4 5 6 7 0 1 2. Tìm vị trí target trong O(log n).", "g": "Cắt đôi dãy ở bất kỳ đâu, luôn có ít nhất một nửa còn đúng thứ tự.", "y": "Xác định nửa nào còn tăng đều. Nếu target nằm trong khoảng của nửa đó thì tìm ở đó, không thì sang nửa kia.", "o": "O(log n)|O(1)"},
+{"l": "binary", "n": 875, "t": "Koko Eating Bananas", "s": "koko-eating-bananas", "d": "Trung bình", "code": "class Solution:\n    def minEatingSpeed(self, piles, h):\n        left, right = 1, max(piles)\n        while left < right:\n            k = (left + right) // 2\n            hours = sum((p + k - 1) // k for p in piles)   # chia làm tròn lên\n            if hours <= h:\n                right = k          # kịp, thử ăn chậm hơn\n            else:\n                left = k + 1       # không kịp, phải nhanh hơn\n        return left", "q": "Có nhiều nải chuối và h giờ. Mỗi giờ Koko ăn tối đa k quả của một nải. Tìm k nhỏ nhất để ăn hết kịp giờ.", "g": "Không tìm trong dãy, mà tìm trong các đáp án có thể có: 1, 2, 3, ...", "y": "Ăn nhanh hơn thì luôn kịp hơn. Vì vậy các đáp án chia thành \"không kịp\" rồi \"kịp\", và ta tìm nhị phân chỗ chuyển đổi.", "o": "O(n log m), m là nải to nhất|O(1)"},
+{"l": "recursion", "n": 509, "t": "Fibonacci Number", "s": "fibonacci-number", "d": "Dễ", "code": "class Solution:\n    def fib(self, n, memo=None):\n        if memo is None:\n            memo = {}\n        if n <= 1:\n            return n                 # điểm dừng\n        if n not in memo:\n            memo[n] = self.fib(n - 1, memo) + self.fib(n - 2, memo)\n        return memo[n]", "q": "Dãy Fibonacci: F(0) = 0, F(1) = 1, mỗi số sau bằng tổng hai số trước. Tính F(n).", "g": "Trường hợp nào nhỏ đến mức trả lời được ngay?", "y": "Điểm dừng là n = 0 và n = 1. Còn lại gọi hai bài nhỏ hơn, và ghi nhớ kết quả để không tính lại.", "o": "O(n) nhờ ghi nhớ|O(n)"},
+{"l": "recursion", "n": 344, "t": "Reverse String", "s": "reverse-string", "d": "Dễ", "code": "class Solution:\n    def reverseString(self, s):\n        def swap(left, right):\n            if left >= right:\n                return               # điểm dừng\n            s[left], s[right] = s[right], s[left]\n            swap(left + 1, right - 1)\n        swap(0, len(s) - 1)", "q": "Đảo ngược một dãy ký tự ngay tại chỗ.", "g": "Đổi chỗ ký tự đầu và cuối xong thì phần còn lại là bài toán gì?", "y": "Đổi hai đầu, rồi gọi lại chính hàm đó cho phần ở giữa. Dừng khi hai vị trí gặp nhau.", "o": "O(n)|O(n) do ngăn xếp gọi hàm"},
+{"l": "recursion", "n": 50, "t": "Pow(x, n)", "s": "powx-n", "d": "Trung bình", "code": "class Solution:\n    def myPow(self, x, n):\n        if n < 0:\n            return 1 / self.myPow(x, -n)\n        if n == 0:\n            return 1\n        half = self.myPow(x, n // 2)\n        if n % 2 == 0:\n            return half * half\n        return half * half * x", "q": "Tính x mũ n mà không dùng phép mũ có sẵn. n có thể âm.", "g": "Biết x mũ 5 thì tính x mũ 10 cần mấy phép nhân?", "y": "x^n bằng (x^(n/2))², nên mỗi lần n giảm một nửa. Nếu n lẻ thì nhân thêm một x.", "o": "O(log n)|O(log n)"},
+{"l": "basicsort", "n": 1051, "t": "Height Checker", "s": "height-checker", "d": "Dễ", "code": "class Solution:\n    def heightChecker(self, heights):\n        a = heights[:]                   # bản sao\n        for i in range(1, len(a)):       # sắp xếp chèn\n            x = a[i]\n            j = i - 1\n            while j >= 0 and a[j] > x:\n                a[j + 1] = a[j]\n                j -= 1\n            a[j + 1] = x\n        count = 0\n        for i in range(len(a)):\n            if a[i] != heights[i]:\n                count += 1\n        return count", "q": "Học sinh cần đứng theo thứ tự thấp đến cao. Đếm xem bao nhiêu em đang đứng sai chỗ.", "g": "Nếu biết hàng đúng trông thế nào thì so với hàng hiện tại.", "y": "Sắp xếp một bản sao bằng sắp xếp chèn, rồi đếm những chỗ khác nhau.", "o": "O(n²)|O(n)"},
+{"l": "basicsort", "n": 75, "t": "Sort Colors", "s": "sort-colors", "d": "Trung bình", "code": "class Solution:\n    def sortColors(self, nums):\n        low, i, high = 0, 0, len(nums) - 1\n        while i <= high:\n            if nums[i] == 0:\n                nums[low], nums[i] = nums[i], nums[low]\n                low += 1\n                i += 1\n            elif nums[i] == 2:\n                nums[high], nums[i] = nums[i], nums[high]\n                high -= 1        # chưa tăng i, vì số vừa đổi sang chưa xem\n            else:\n                i += 1", "q": "Dãy chỉ có 0, 1, 2. Sắp xếp ngay tại chỗ, không dùng hàm sort có sẵn.", "g": "Chỉ có ba loại, nên có thể đẩy 0 về đầu, 2 về cuối, 1 tự khắc ở giữa.", "y": "Biến low là chỗ đặt số 0 tiếp theo, high là chỗ đặt số 2 tiếp theo. Đi từ trái, gặp gì đổi chỗ về đúng bên.", "o": "O(n)|O(1)"},
+{"l": "basicsort", "n": 147, "t": "Insertion Sort List", "s": "insertion-sort-list", "d": "Trung bình", "code": "class Solution:\n    def insertionSortList(self, head):\n        dummy = ListNode(0)              # nút giả đứng đầu\n        while head:\n            next_node = head.next\n            p = dummy\n            while p.next and p.next.val < head.val:\n                p = p.next\n            head.next = p.next           # chèn head vào sau p\n            p.next = head\n            head = next_node\n        return dummy.next", "q": "Sắp xếp một danh sách liên kết bằng sắp xếp chèn. Nên làm sau bài Danh sách liên kết.", "g": "Tạo một danh sách mới rỗng, chèn từng nút vào đúng chỗ.", "y": "Với mỗi nút, đi từ đầu danh sách đã xếp để tìm nút cuối cùng nhỏ hơn nó, rồi nối nó vào ngay sau.", "o": "O(n²)|O(1)"},
+{"l": "merge", "n": 912, "t": "Sort an Array", "s": "sort-an-array", "d": "Trung bình", "code": "class Solution:\n    def sortArray(self, nums):\n        if len(nums) <= 1:\n            return nums\n        mid = len(nums) // 2\n        left = self.sortArray(nums[:mid])\n        right = self.sortArray(nums[mid:])\n        result = []\n        i = j = 0\n        while i < len(left) and j < len(right):\n            if left[i] <= right[j]:\n                result.append(left[i])\n                i += 1\n            else:\n                result.append(right[j])\n                j += 1\n        return result + left[i:] + right[j:]   # phần còn dư", "q": "Sắp xếp một dãy số trong O(n log n), không dùng hàm có sẵn.", "g": "Chia đôi, xếp từng nửa, rồi trộn hai nửa đã xếp.", "y": "Đây chính là sắp xếp trộn: dãy 1 phần tử thì đã xếp sẵn, còn lại chia đôi và trộn.", "o": "O(n log n)|O(n)"},
+{"l": "merge", "n": 88, "t": "Merge Sorted Array", "s": "merge-sorted-array", "d": "Dễ", "code": "class Solution:\n    def merge(self, nums1, m, nums2, n):\n        i, j, k = m - 1, n - 1, m + n - 1\n        while j >= 0:\n            if i >= 0 and nums1[i] > nums2[j]:\n                nums1[k] = nums1[i]\n                i -= 1\n            else:\n                nums1[k] = nums2[j]\n                j -= 1\n            k -= 1", "q": "nums1 có m số đã xếp và n ô trống ở cuối. Trộn n số đã xếp của nums2 vào nums1.", "g": "Điền từ đầu sẽ đè mất số chưa đọc. Điền từ cuối thì sao?", "y": "So hai số lớn nhất còn lại, đặt số lớn hơn vào ô cuối cùng còn trống, rồi lùi dần.", "o": "O(m + n)|O(1)"},
+{"l": "merge", "n": 56, "t": "Merge Intervals", "s": "merge-intervals", "d": "Trung bình", "code": "class Solution:\n    def merge(self, intervals):\n        intervals.sort()\n        result = [intervals[0]]\n        for start, end in intervals[1:]:\n            if start <= result[-1][1]:\n                result[-1][1] = max(result[-1][1], end)\n            else:\n                result.append([start, end])\n        return result", "q": "Cho nhiều khoảng thời gian. Gộp các khoảng chồng lên nhau.", "g": "Nếu các khoảng xếp theo giờ bắt đầu, mỗi khoảng chỉ cần so với khoảng vừa gộp.", "y": "Sắp xếp theo điểm đầu. Khoảng mới bắt đầu trước khi khoảng cuối kết thúc thì gộp, không thì thêm mới.", "o": "O(n log n)|O(n)"},
+{"l": "quick", "n": 905, "t": "Sort Array By Parity", "s": "sort-array-by-parity", "d": "Dễ", "code": "class Solution:\n    def sortArrayByParity(self, nums):\n        i = 0\n        for j in range(len(nums)):\n            if nums[j] % 2 == 0:\n                nums[i], nums[j] = nums[j], nums[i]\n                i += 1\n        return nums", "q": "Đưa hết số chẵn lên trước số lẻ.", "g": "Đây là bước phân hoạch của quick sort, chỉ thay điều kiện so sánh.", "y": "Biến i là chỗ đặt số chẵn tiếp theo. Gặp số chẵn thì đổi về i rồi tăng i.", "o": "O(n)|O(1)"},
+{"l": "quick", "n": 2161, "t": "Partition Array According to Given Pivot", "s": "partition-array-according-to-given-pivot", "d": "Trung bình", "code": "class Solution:\n    def pivotArray(self, nums, pivot):\n        small, equal, big = [], [], []\n        for x in nums:\n            if x < pivot:\n                small.append(x)\n            elif x == pivot:\n                equal.append(x)\n            else:\n                big.append(x)\n        return small + equal + big", "q": "Xếp các số nhỏ hơn pivot lên trước, bằng pivot ở giữa, lớn hơn ra sau, và giữ nguyên thứ tự ban đầu trong mỗi nhóm.", "g": "Cần giữ thứ tự thì cứ chia ra ba nhóm riêng.", "y": "Đi một lượt, bỏ mỗi số vào đúng nhóm của nó, cuối cùng ghép ba nhóm lại.", "o": "O(n)|O(n)"},
+{"l": "quick", "n": 215, "t": "Kth Largest Element in an Array", "s": "kth-largest-element-in-an-array", "d": "Trung bình", "code": "import random\n\nclass Solution:\n    def findKthLargest(self, nums, k):\n        pivot = random.choice(nums)\n        big = [x for x in nums if x > pivot]\n        equal = [x for x in nums if x == pivot]\n        small = [x for x in nums if x < pivot]\n        if k <= len(big):\n            return self.findKthLargest(big, k)\n        if k <= len(big) + len(equal):\n            return pivot\n        return self.findKthLargest(small, k - len(big) - len(equal))", "q": "Tìm số lớn thứ k trong dãy mà không cần xếp cả dãy.", "g": "Sau khi chia theo một số chốt, số cần tìm chỉ nằm trong một nhóm.", "y": "Chọn chốt ngẫu nhiên, chia ba nhóm lớn hơn, bằng, nhỏ hơn. Nhìn số lượng để biết đi tiếp vào nhóm nào.", "o": "Trung bình O(n), xấu nhất O(n²)|O(n)"},
+{"l": "stack", "n": 20, "t": "Valid Parentheses", "s": "valid-parentheses", "d": "Dễ", "code": "class Solution:\n    def isValid(self, s):\n        pair = {\")\": \"(\", \"]\": \"[\", \"}\": \"{\"}\n        stack = []\n        for c in s:\n            if c in pair:\n                if not stack or stack.pop() != pair[c]:\n                    return False\n            else:\n                stack.append(c)\n        return not stack", "q": "Kiểm tra các dấu ngoặc ( ) [ ] { } có đóng mở đúng cặp, đúng thứ tự không.", "g": "Dấu đóng phải khớp với dấu mở nào: dấu đầu tiên hay dấu gần nhất?", "y": "Gặp dấu mở thì đặt lên ngăn xếp. Gặp dấu đóng thì lấy dấu trên cùng ra so. Cuối cùng ngăn xếp phải rỗng.", "o": "O(n)|O(n)"},
+{"l": "stack", "n": 155, "t": "Min Stack", "s": "min-stack", "d": "Trung bình", "code": "class MinStack:\n    def __init__(self):\n        self.stack = []\n\n    def push(self, val):\n        low = val\n        if self.stack:\n            low = min(val, self.stack[-1][1])\n        self.stack.append((val, low))\n\n    def pop(self):\n        self.stack.pop()\n\n    def top(self):\n        return self.stack[-1][0]\n\n    def getMin(self):\n        return self.stack[-1][1]", "q": "Làm một ngăn xếp có thêm lệnh lấy số nhỏ nhất, tất cả đều chạy O(1).", "g": "Mỗi lần thêm số, ghi kèm \"số nhỏ nhất tính đến lúc này\".", "y": "Mỗi phần tử lưu cặp (giá trị, nhỏ nhất đến lúc đó). Lấy ra thì số nhỏ nhất cũ tự hiện lại.", "o": "O(1) mỗi lệnh|O(n)"},
+{"l": "stack", "n": 232, "t": "Implement Queue using Stacks", "s": "implement-queue-using-stacks", "d": "Dễ", "code": "class MyQueue:\n    def __init__(self):\n        self.inbox = []\n        self.outbox = []\n\n    def push(self, x):\n        self.inbox.append(x)\n\n    def pop(self):\n        self.peek()\n        return self.outbox.pop()\n\n    def peek(self):\n        if not self.outbox:\n            while self.inbox:\n                self.outbox.append(self.inbox.pop())\n        return self.outbox[-1]\n\n    def empty(self):\n        return not self.inbox and not self.outbox", "q": "Chỉ dùng ngăn xếp, hãy làm ra một hàng đợi (vào trước ra trước).", "g": "Đổ một chồng đĩa sang chồng khác thì thứ tự thay đổi thế nào?", "y": "Một ngăn nhận, một ngăn trả. Khi ngăn trả rỗng, đổ hết ngăn nhận sang: thứ tự đảo lại thành đúng thứ tự hàng đợi.", "o": "Trung bình O(1) mỗi lệnh|O(n)"},
+{"l": "stack", "n": 739, "t": "Daily Temperatures", "s": "daily-temperatures", "d": "Trung bình", "code": "class Solution:\n    def dailyTemperatures(self, temperatures):\n        answer = [0] * len(temperatures)\n        stack = []                          # các ngày đang chờ\n        for i, t in enumerate(temperatures):\n            while stack and temperatures[stack[-1]] < t:\n                day = stack.pop()\n                answer[day] = i - day\n            stack.append(i)\n        return answer", "q": "Với mỗi ngày, cho biết phải chờ bao nhiêu ngày nữa mới có ngày ấm hơn. Không có thì ghi 0.", "g": "Giữ danh sách những ngày còn đang chờ. Ngày nóng xuất hiện thì trả lời cho những ngày nào trước?", "y": "Ngăn xếp giữ các ngày đang chờ, nhiệt độ giảm dần từ dưới lên. Ngày mới nóng hơn đỉnh thì lấy đỉnh ra và trả lời cho nó.", "o": "O(n)|O(n)"},
+{"l": "linked", "n": 206, "t": "Reverse Linked List", "s": "reverse-linked-list", "d": "Dễ", "code": "class Solution:\n    def reverseList(self, head):\n        prev = None\n        cur = head\n        while cur:\n            next_node = cur.next    # nhớ đường đi tiếp\n            cur.next = prev         # bẻ mũi tên\n            prev = cur\n            cur = next_node\n        return prev", "q": "Đảo ngược một danh sách liên kết.", "g": "Trước khi bẻ mũi tên của nút hiện tại, cần nhớ lại điều gì?", "y": "Nhớ nút kế tiếp, bẻ mũi tên về nút trước, rồi cả hai con trỏ tiến một bước.", "o": "O(n)|O(1)"},
+{"l": "linked", "n": 21, "t": "Merge Two Sorted Lists", "s": "merge-two-sorted-lists", "d": "Dễ", "code": "class Solution:\n    def mergeTwoLists(self, list1, list2):\n        dummy = ListNode(0)\n        tail = dummy\n        while list1 and list2:\n            if list1.val <= list2.val:\n                tail.next = list1\n                list1 = list1.next\n            else:\n                tail.next = list2\n                list2 = list2.next\n            tail = tail.next\n        tail.next = list1 or list2\n        return dummy.next", "q": "Trộn hai danh sách liên kết đã xếp thành một danh sách đã xếp.", "g": "Dùng một nút giả đứng đầu để khỏi xử lý riêng nút đầu tiên.", "y": "So hai nút đầu, nối nút nhỏ hơn vào đuôi. Hết một bên thì nối nguyên phần còn lại.", "o": "O(m + n)|O(1)"},
+{"l": "linked", "n": 141, "t": "Linked List Cycle", "s": "linked-list-cycle", "d": "Dễ", "code": "class Solution:\n    def hasCycle(self, head):\n        slow = fast = head\n        while fast and fast.next:\n            slow = slow.next\n            fast = fast.next.next\n            if slow is fast:\n                return True\n        return False", "q": "Kiểm tra danh sách liên kết có bị nối vòng không.", "g": "Hai người chạy trên đường vòng, một nhanh một chậm, chuyện gì sẽ xảy ra?", "y": "slow đi 1 bước, fast đi 2 bước. Có vòng thì chúng sẽ gặp nhau, không có vòng thì fast đi hết đường.", "o": "O(n)|O(1)"},
+{"l": "linked", "n": 19, "t": "Remove Nth Node From End of List", "s": "remove-nth-node-from-end-of-list", "d": "Trung bình", "code": "class Solution:\n    def removeNthFromEnd(self, head, n):\n        dummy = ListNode(0)\n        dummy.next = head\n        front = back = dummy\n        for _ in range(n):\n            front = front.next\n        while front.next:\n            front = front.next\n            back = back.next\n        back.next = back.next.next\n        return dummy.next", "q": "Xóa nút thứ n tính từ cuối danh sách, chỉ đi một lượt.", "g": "Cho một con trỏ chạy trước n bước, rồi cả hai cùng đi.", "y": "Khi con trỏ trước tới cuối, con trỏ sau đứng ngay trước nút cần xóa. Nút giả giúp xóa được cả nút đầu.", "o": "O(n)|O(1)"},
+{"l": "tree", "n": 104, "t": "Maximum Depth of Binary Tree", "s": "maximum-depth-of-binary-tree", "d": "Dễ", "code": "class Solution:\n    def maxDepth(self, root):\n        if not root:\n            return 0\n        return 1 + max(self.maxDepth(root.left), self.maxDepth(root.right))", "q": "Tính số tầng của một cây nhị phân.", "g": "Nếu biết độ sâu của hai cây con thì độ sâu cả cây là bao nhiêu?", "y": "Cây rỗng sâu 0. Còn lại bằng 1 cộng độ sâu lớn hơn của hai cây con.", "o": "O(n)|O(chiều cao cây)"},
+{"l": "tree", "n": 226, "t": "Invert Binary Tree", "s": "invert-binary-tree", "d": "Dễ", "code": "class Solution:\n    def invertTree(self, root):\n        if not root:\n            return None\n        left = self.invertTree(root.left)\n        right = self.invertTree(root.right)\n        root.left, root.right = right, left\n        return root", "q": "Lật cây như soi gương: trái thành phải, phải thành trái.", "g": "Ở mỗi nút chỉ cần làm một việc nhỏ, phần còn lại nhờ đệ quy.", "y": "Lật hai cây con trước, rồi đổi chỗ chúng.", "o": "O(n)|O(chiều cao cây)"},
+{"l": "tree", "n": 94, "t": "Binary Tree Inorder Traversal", "s": "binary-tree-inorder-traversal", "d": "Dễ", "code": "class Solution:\n    def inorderTraversal(self, root):\n        result = []\n        def visit(node):\n            if not node:\n                return\n            visit(node.left)\n            result.append(node.val)\n            visit(node.right)\n        visit(root)\n        return result", "q": "Trả về các giá trị theo thứ tự: trái, gốc, phải.", "g": "Viết đúng câu tiếng Việt đó thành code đệ quy.", "y": "Đi hết cây trái, ghi giá trị nút, rồi đi cây phải.", "o": "O(n)|O(n)"},
+{"l": "tree", "n": 102, "t": "Binary Tree Level Order Traversal", "s": "binary-tree-level-order-traversal", "d": "Trung bình", "code": "from collections import deque\n\nclass Solution:\n    def levelOrder(self, root):\n        if not root:\n            return []\n        result = []\n        queue = deque([root])\n        while queue:\n            level = []\n            for _ in range(len(queue)):\n                node = queue.popleft()\n                level.append(node.val)\n                if node.left:\n                    queue.append(node.left)\n                if node.right:\n                    queue.append(node.right)\n            result.append(level)\n        return result", "q": "Trả về giá trị theo từng tầng, từ trên xuống, từ trái sang phải.", "g": "Dùng hàng đợi. Trước khi xử lý một tầng, hàng đợi đang có bao nhiêu nút?", "y": "Mỗi vòng lấy ra đúng số nút đang có trong hàng đợi, đó là một tầng. Con của chúng được xếp vào cho tầng sau.", "o": "O(n)|O(n)"},
+{"l": "bst", "n": 700, "t": "Search in a Binary Search Tree", "s": "search-in-a-binary-search-tree", "d": "Dễ", "code": "class Solution:\n    def searchBST(self, root, val):\n        while root and root.val != val:\n            if val < root.val:\n                root = root.left\n            else:\n                root = root.right\n        return root", "q": "Tìm nút có giá trị val trong cây tìm kiếm nhị phân.", "g": "Ở mỗi nút, so sánh một lần là biết nên rẽ trái hay phải.", "y": "val nhỏ hơn thì sang trái, lớn hơn thì sang phải, bằng thì trả về.", "o": "O(chiều cao cây)|O(1)"},
+{"l": "bst", "n": 701, "t": "Insert into a Binary Search Tree", "s": "insert-into-a-binary-search-tree", "d": "Trung bình", "code": "class Solution:\n    def insertIntoBST(self, root, val):\n        if not root:\n            return TreeNode(val)\n        if val < root.val:\n            root.left = self.insertIntoBST(root.left, val)\n        else:\n            root.right = self.insertIntoBST(root.right, val)\n        return root", "q": "Thêm một giá trị mới vào cây tìm kiếm nhị phân.", "g": "Đi tìm giá trị đó như thường. Chỗ trống bạn rơi vào chính là chỗ của nó.", "y": "Đệ quy theo hướng trái hoặc phải. Gặp chỗ trống thì tạo nút mới.", "o": "O(chiều cao cây)|O(chiều cao cây)"},
+{"l": "bst", "n": 98, "t": "Validate Binary Search Tree", "s": "validate-binary-search-tree", "d": "Trung bình", "code": "class Solution:\n    def isValidBST(self, root):\n        def check(node, low, high):\n            if not node:\n                return True\n            if not (low < node.val < high):\n                return False\n            return check(node.left, low, node.val) and check(node.right, node.val, high)\n        return check(root, float(\"-inf\"), float(\"inf\"))", "q": "Kiểm tra một cây có đúng là cây tìm kiếm nhị phân không.", "g": "So mỗi nút với cha của nó là chưa đủ. Nút còn bị giới hạn bởi cả ông bà.", "y": "Truyền xuống khoảng cho phép (low, high). Rẽ trái thì high thu lại, rẽ phải thì low tăng lên.", "o": "O(n)|O(chiều cao cây)"},
+{"l": "heap", "n": 1046, "t": "Last Stone Weight", "s": "last-stone-weight", "d": "Dễ", "code": "import heapq\n\nclass Solution:\n    def lastStoneWeight(self, stones):\n        heap = [-s for s in stones]\n        heapq.heapify(heap)\n        while len(heap) > 1:\n            a = -heapq.heappop(heap)     # nặng nhất\n            b = -heapq.heappop(heap)     # nặng nhì\n            if a > b:\n                heapq.heappush(heap, -(a - b))\n        return -heap[0] if heap else 0", "q": "Mỗi lượt lấy hai viên đá nặng nhất đập vào nhau, còn lại phần chênh lệch. Tìm khối lượng viên cuối cùng.", "g": "Cần lấy số lớn nhất lặp đi lặp lại. Đó là việc của heap.", "y": "heapq của Python lấy ra số nhỏ nhất, nên đổi dấu tất cả thành số âm để lấy được số lớn nhất.", "o": "O(n log n)|O(n)"},
+{"l": "heap", "n": 703, "t": "Kth Largest Element in a Stream", "s": "kth-largest-element-in-a-stream", "d": "Dễ", "code": "import heapq\n\nclass KthLargest:\n    def __init__(self, k, nums):\n        self.k = k\n        self.heap = []\n        for x in nums:\n            self.add(x)\n\n    def add(self, val):\n        heapq.heappush(self.heap, val)\n        if len(self.heap) > self.k:\n            heapq.heappop(self.heap)    # bỏ số nhỏ nhất\n        return self.heap[0]", "q": "Số mới cứ được thêm vào liên tục. Sau mỗi lần thêm, cho biết số lớn thứ k.", "g": "Chỉ cần giữ k số lớn nhất. Trong k số đó, số cần trả lời là số nào?", "y": "Giữ một heap nhỏ gồm k số lớn nhất. Số ở đỉnh, tức số nhỏ nhất trong nhóm, chính là số lớn thứ k.", "o": "O(log k) mỗi lần thêm|O(k)"},
+{"l": "heap", "n": 347, "t": "Top K Frequent Elements", "s": "top-k-frequent-elements", "d": "Trung bình", "code": "import heapq\n\nclass Solution:\n    def topKFrequent(self, nums, k):\n        count = {}\n        for x in nums:\n            count[x] = count.get(x, 0) + 1\n        heap = []\n        for x, times in count.items():\n            heapq.heappush(heap, (times, x))\n            if len(heap) > k:\n                heapq.heappop(heap)\n        return [x for times, x in heap]", "q": "Tìm k số xuất hiện nhiều lần nhất.", "g": "Hai việc: đếm bằng dict, rồi chọn k số đứng đầu bằng heap.", "y": "Đẩy cặp (số lần, giá trị) vào heap, giữ tối đa k cặp. Cặp ít lần nhất bị bỏ ra trước.", "o": "O(n log k)|O(n)"},
+{"l": "trie", "n": 208, "t": "Implement Trie (Prefix Tree)", "s": "implement-trie-prefix-tree", "d": "Trung bình", "code": "class Trie:\n    def __init__(self):\n        self.root = {}\n\n    def insert(self, word):\n        node = self.root\n        for c in word:\n            if c not in node:\n                node[c] = {}\n            node = node[c]\n        node[\"end\"] = True            # đánh dấu hết từ\n\n    def walk(self, text):\n        node = self.root\n        for c in text:\n            if c not in node:\n                return None\n            node = node[c]\n        return node\n\n    def search(self, word):\n        node = self.walk(word)\n        return node is not None and \"end\" in node\n\n    def startsWith(self, prefix):\n        return self.walk(prefix) is not None", "q": "Viết cây tiền tố có ba lệnh: thêm từ, tìm từ, kiểm tra có từ nào bắt đầu bằng một đoạn cho trước.", "g": "Mỗi nút là một dict từ chữ cái sang nút con, kèm dấu \"hết từ\".", "y": "Cả ba lệnh đều đi theo từng chữ cái. Tìm từ thì cần thêm dấu hết từ ở nút cuối, tìm tiền tố thì không cần.", "o": "O(độ dài từ) mỗi lệnh|O(tổng số chữ)"},
+{"l": "trie", "n": 14, "t": "Longest Common Prefix", "s": "longest-common-prefix", "d": "Dễ", "code": "class Solution:\n    def longestCommonPrefix(self, strs):\n        first = strs[0]\n        for i in range(len(first)):\n            for word in strs:\n                if i == len(word) or word[i] != first[i]:\n                    return first[:i]\n        return first", "q": "Tìm đoạn đầu dài nhất mà mọi từ đều có.", "g": "Trong cây tiền tố, đó là đoạn đường từ gốc trước khi rẽ nhánh. Bạn có thể làm mà không cần dựng cây.", "y": "So từng cột chữ cái của từ đầu với các từ khác. Gặp chỗ lệch hoặc hết chữ thì dừng.", "o": "O(tổng số chữ)|O(1)"},
+{"l": "trie", "n": 720, "t": "Longest Word in Dictionary", "s": "longest-word-in-dictionary", "d": "Trung bình", "code": "class Solution:\n    def longestWord(self, words):\n        root = {}\n        for w in words:\n            node = root\n            for c in w:\n                node = node.setdefault(c, {})\n            node[\"end\"] = w\n        best = \"\"\n        stack = [root]\n        while stack:\n            node = stack.pop()\n            for c, child in node.items():\n                if c != \"end\" and \"end\" in child:\n                    w = child[\"end\"]\n                    if len(w) > len(best) or (len(w) == len(best) and w < best):\n                        best = w\n                    stack.append(child)\n        return best", "q": "Tìm từ dài nhất có thể ghép dần từng chữ một, mà mọi bước trung gian đều là từ có trong danh sách. Bằng nhau thì lấy từ đứng trước theo bảng chữ cái.", "g": "Đi trên cây tiền tố, chỉ bước vào nút có dấu \"hết từ\".", "y": "Dựng cây, rồi đi từ gốc qua những nút đều kết thúc một từ, nhớ từ tốt nhất.", "o": "O(tổng số chữ)|O(tổng số chữ)"},
+{"l": "bfs", "n": 733, "t": "Flood Fill", "s": "flood-fill", "d": "Dễ", "code": "from collections import deque\n\nclass Solution:\n    def floodFill(self, image, sr, sc, color):\n        old = image[sr][sc]\n        if old == color:\n            return image\n        rows, cols = len(image), len(image[0])\n        image[sr][sc] = color\n        queue = deque([(sr, sc)])\n        while queue:\n            r, c = queue.popleft()\n            for nr, nc in ((r+1, c), (r-1, c), (r, c+1), (r, c-1)):\n                if 0 <= nr < rows and 0 <= nc < cols and image[nr][nc] == old:\n                    image[nr][nc] = color\n                    queue.append((nr, nc))\n        return image", "q": "Giống công cụ đổ màu: từ ô bắt đầu, tô màu mới cho mọi ô cùng màu nối liền nhau.", "g": "Lan ra 4 hướng như nước. Cần nhớ gì để không quay lại ô cũ?", "y": "Hàng đợi chứa các ô vừa tô. Ô đã tô mang màu mới nên không bị tô lại.", "o": "O(số ô)|O(số ô)"},
+{"l": "bfs", "n": 994, "t": "Rotting Oranges", "s": "rotting-oranges", "d": "Trung bình", "code": "from collections import deque\n\nclass Solution:\n    def orangesRotting(self, grid):\n        rows, cols = len(grid), len(grid[0])\n        queue = deque()\n        fresh = 0\n        for r in range(rows):\n            for c in range(cols):\n                if grid[r][c] == 2:\n                    queue.append((r, c))\n                elif grid[r][c] == 1:\n                    fresh += 1\n        minutes = 0\n        while queue and fresh > 0:\n            minutes += 1\n            for _ in range(len(queue)):\n                r, c = queue.popleft()\n                for nr, nc in ((r+1, c), (r-1, c), (r, c+1), (r, c-1)):\n                    if 0 <= nr < rows and 0 <= nc < cols and grid[nr][nc] == 1:\n                        grid[nr][nc] = 2\n                        fresh -= 1\n                        queue.append((nr, nc))\n        return minutes if fresh == 0 else -1", "q": "Mỗi phút, cam hỏng (2) làm hỏng cam tươi (1) ở 4 ô bên cạnh. Sau mấy phút thì hỏng hết? Không thể thì trả về -1.", "g": "Có nhiều điểm xuất phát cùng lúc. Cho tất cả vào hàng đợi ngay từ đầu.", "y": "Mỗi vòng xử lý hết hàng đợi hiện tại là một phút. Đếm số cam tươi còn lại để biết có xong không.", "o": "O(số ô)|O(số ô)"},
+{"l": "bfs", "n": 1091, "t": "Shortest Path in Binary Matrix", "s": "shortest-path-in-binary-matrix", "d": "Trung bình", "code": "from collections import deque\n\nclass Solution:\n    def shortestPathBinaryMatrix(self, grid):\n        n = len(grid)\n        if grid[0][0] == 1 or grid[n-1][n-1] == 1:\n            return -1\n        grid[0][0] = 1\n        queue = deque([(0, 0, 1)])\n        while queue:\n            r, c, steps = queue.popleft()\n            if r == n - 1 and c == n - 1:\n                return steps\n            for dr in (-1, 0, 1):\n                for dc in (-1, 0, 1):\n                    nr, nc = r + dr, c + dc\n                    if 0 <= nr < n and 0 <= nc < n and grid[nr][nc] == 0:\n                        grid[nr][nc] = 1\n                        queue.append((nr, nc, steps + 1))\n        return -1", "q": "Đi từ góc trên trái đến góc dưới phải, chỉ qua ô 0, được đi cả 8 hướng. Tìm số ô ít nhất phải đi qua.", "g": "Mỗi bước tốn như nhau, cần ngắn nhất: nghĩ ngay đến BFS.", "y": "Lần đầu BFS chạm một ô luôn là đường ngắn nhất tới ô đó. Đổi ô đã thăm thành 1 để khỏi thăm lại.", "o": "O(n²)|O(n²)"},
+{"l": "dfs", "n": 200, "t": "Number of Islands", "s": "number-of-islands", "d": "Trung bình", "code": "class Solution:\n    def numIslands(self, grid):\n        rows, cols = len(grid), len(grid[0])\n\n        def sink(r, c):\n            if r < 0 or r >= rows or c < 0 or c >= cols or grid[r][c] != \"1\":\n                return\n            grid[r][c] = \"0\"\n            sink(r + 1, c)\n            sink(r - 1, c)\n            sink(r, c + 1)\n            sink(r, c - 1)\n\n        count = 0\n        for r in range(rows):\n            for c in range(cols):\n                if grid[r][c] == \"1\":\n                    count += 1\n                    sink(r, c)\n        return count", "q": "Bản đồ gồm đất \"1\" và nước \"0\". Đếm số hòn đảo.", "g": "Khi chạm một ô đất mới, làm sao để không đếm lại cùng hòn đảo?", "y": "Gặp đất thì cộng 1 đảo, rồi DFS \"nhấn chìm\" cả hòn đảo đó thành nước.", "o": "O(số ô)|O(số ô)"},
+{"l": "dfs", "n": 695, "t": "Max Area of Island", "s": "max-area-of-island", "d": "Trung bình", "code": "class Solution:\n    def maxAreaOfIsland(self, grid):\n        rows, cols = len(grid), len(grid[0])\n\n        def area(r, c):\n            if r < 0 or r >= rows or c < 0 or c >= cols or grid[r][c] == 0:\n                return 0\n            grid[r][c] = 0\n            return 1 + area(r+1, c) + area(r-1, c) + area(r, c+1) + area(r, c-1)\n\n        best = 0\n        for r in range(rows):\n            for c in range(cols):\n                best = max(best, area(r, c))\n        return best", "q": "Tìm diện tích của hòn đảo lớn nhất.", "g": "Vẫn là bài đếm đảo, nhưng hàm DFS trả về số ô nó đã đi qua.", "y": "Diện tích từ một ô bằng 1 cộng diện tích lan ra từ 4 phía.", "o": "O(số ô)|O(số ô)"},
+{"l": "dfs", "n": 841, "t": "Keys and Rooms", "s": "keys-and-rooms", "d": "Trung bình", "code": "class Solution:\n    def canVisitAllRooms(self, rooms):\n        seen = {0}\n        stack = [0]\n        while stack:\n            room = stack.pop()\n            for key in rooms[room]:\n                if key not in seen:\n                    seen.add(key)\n                    stack.append(key)\n        return len(seen) == len(rooms)", "q": "Phòng 0 mở sẵn. Mỗi phòng chứa chìa khóa của vài phòng khác. Có vào được hết mọi phòng không?", "g": "Xem phòng là điểm, chìa khóa là đường đi. Từ điểm 0 đi được tới đâu?", "y": "DFS từ phòng 0, ghi lại các phòng đã vào, cuối cùng đếm xem đủ chưa.", "o": "O(phòng + chìa)|O(phòng)"},
+{"l": "topo", "n": 207, "t": "Course Schedule", "s": "course-schedule", "d": "Trung bình", "code": "from collections import deque\n\nclass Solution:\n    def canFinish(self, numCourses, prerequisites):\n        after = [[] for _ in range(numCourses)]\n        waiting = [0] * numCourses           # số môn còn phải chờ\n        for course, before in prerequisites:\n            after[before].append(course)\n            waiting[course] += 1\n        queue = deque(c for c in range(numCourses) if waiting[c] == 0)\n        done = 0\n        while queue:\n            c = queue.popleft()\n            done += 1\n            for nxt in after[c]:\n                waiting[nxt] -= 1\n                if waiting[nxt] == 0:\n                    queue.append(nxt)\n        return done == numCourses", "q": "Có các môn học, vài môn phải học môn khác trước. Có thể học hết không?", "g": "Khi nào thì không học hết được? Khi các môn chờ nhau thành vòng.", "y": "Học dần những môn không còn phải chờ gì. Nếu cuối cùng học đủ số môn là được.", "o": "O(môn + điều kiện)|O(môn + điều kiện)"},
+{"l": "topo", "n": 210, "t": "Course Schedule II", "s": "course-schedule-ii", "d": "Trung bình", "code": "from collections import deque\n\nclass Solution:\n    def findOrder(self, numCourses, prerequisites):\n        after = [[] for _ in range(numCourses)]\n        waiting = [0] * numCourses\n        for course, before in prerequisites:\n            after[before].append(course)\n            waiting[course] += 1\n        queue = deque(c for c in range(numCourses) if waiting[c] == 0)\n        order = []\n        while queue:\n            c = queue.popleft()\n            order.append(c)\n            for nxt in after[c]:\n                waiting[nxt] -= 1\n                if waiting[nxt] == 0:\n                    queue.append(nxt)\n        return order if len(order) == numCourses else []", "q": "Như bài trên, nhưng phải trả về một thứ tự học hợp lệ. Không có thì trả về dãy rỗng.", "g": "Thứ tự lấy ra khỏi hàng đợi chính là gì?", "y": "Giữ nguyên thuật toán, chỉ ghi lại thứ tự các môn được lấy ra.", "o": "O(môn + điều kiện)|O(môn + điều kiện)"},
+{"l": "topo", "n": 802, "t": "Find Eventual Safe States", "s": "find-eventual-safe-states", "d": "Trung bình", "code": "from collections import deque\n\nclass Solution:\n    def eventualSafeNodes(self, graph):\n        n = len(graph)\n        back = [[] for _ in range(n)]\n        out = [len(g) for g in graph]        # số đường đi ra\n        for a in range(n):\n            for b in graph[a]:\n                back[b].append(a)\n        queue = deque(i for i in range(n) if out[i] == 0)\n        safe = []\n        while queue:\n            x = queue.popleft()\n            safe.append(x)\n            for a in back[x]:\n                out[a] -= 1\n                if out[a] == 0:\n                    queue.append(a)\n        return sorted(safe)", "q": "Một điểm là an toàn nếu đi kiểu gì từ nó cũng tới điểm cụt, không bao giờ bị kẹt trong vòng. Liệt kê các điểm an toàn.", "g": "Đi ngược từ các điểm cụt. Điểm nào chỉ dẫn tới điểm an toàn thì cũng an toàn.", "y": "Đảo chiều mọi đường đi rồi chạy sắp xếp tô pô từ các điểm cụt. Điểm nào được lấy ra là an toàn.", "o": "O(điểm + đường)|O(điểm + đường)"},
+{"l": "unionfind", "n": 547, "t": "Number of Provinces", "s": "number-of-provinces", "d": "Trung bình", "code": "class Solution:\n    def findCircleNum(self, isConnected):\n        n = len(isConnected)\n        parent = list(range(n))\n\n        def find(x):\n            while parent[x] != x:\n                parent[x] = parent[parent[x]]    # rút ngắn đường\n                x = parent[x]\n            return x\n\n        groups = n\n        for a in range(n):\n            for b in range(a + 1, n):\n                if isConnected[a][b] and find(a) != find(b):\n                    parent[find(a)] = find(b)\n                    groups -= 1\n        return groups", "q": "Cho bảng thành phố nào nối thẳng với thành phố nào. Đếm số nhóm thành phố nối được với nhau.", "g": "Ban đầu có n nhóm. Mỗi lần gộp được hai nhóm khác nhau thì số nhóm giảm mấy?", "y": "Gộp từng cặp có nối. Mỗi lần gộp thành công trừ đi 1 nhóm.", "o": "Khoảng O(n²)|O(n)"},
+{"l": "unionfind", "n": 684, "t": "Redundant Connection", "s": "redundant-connection", "d": "Trung bình", "code": "class Solution:\n    def findRedundantConnection(self, edges):\n        parent = list(range(len(edges) + 1))\n\n        def find(x):\n            while parent[x] != x:\n                parent[x] = parent[parent[x]]\n                x = parent[x]\n            return x\n\n        for a, b in edges:\n            ra, rb = find(a), find(b)\n            if ra == rb:\n                return [a, b]\n            parent[ra] = rb", "q": "Một cây bị thêm thừa một đường nối nên có vòng. Tìm đường thừa đó, nếu có nhiều thì lấy đường xuất hiện cuối.", "g": "Khi nào một đường nối tạo ra vòng?", "y": "Nếu hai đầu đã cùng nhóm từ trước, nối thêm sẽ tạo vòng. Đó là đường cần tìm.", "o": "Khoảng O(n)|O(n)"},
+{"l": "unionfind", "n": 1584, "t": "Min Cost to Connect All Points", "s": "min-cost-to-connect-all-points", "d": "Trung bình", "code": "class Solution:\n    def minCostConnectPoints(self, points):\n        n = len(points)\n        edges = []\n        for a in range(n):\n            for b in range(a + 1, n):\n                cost = abs(points[a][0] - points[b][0]) + abs(points[a][1] - points[b][1])\n                edges.append((cost, a, b))\n        edges.sort()\n        parent = list(range(n))\n\n        def find(x):\n            while parent[x] != x:\n                parent[x] = parent[parent[x]]\n                x = parent[x]\n            return x\n\n        total = 0\n        for cost, a, b in edges:\n            if find(a) != find(b):\n                parent[find(a)] = find(b)\n                total += cost\n        return total", "q": "Nối tất cả các điểm với tổng chi phí nhỏ nhất. Chi phí giữa hai điểm là |x1-x2| + |y1-y2|.", "g": "Đây là cây khung nhỏ nhất. Xét đường rẻ trước.", "y": "Thuật toán Kruskal: xếp mọi đường theo giá, lấy đường nào nối hai nhóm khác nhau, bỏ đường tạo vòng.", "o": "O(n² log n)|O(n²)"},
+{"l": "dijkstra", "n": 743, "t": "Network Delay Time", "s": "network-delay-time", "d": "Trung bình", "code": "import heapq\n\nclass Solution:\n    def networkDelayTime(self, times, n, k):\n        graph = {i: [] for i in range(1, n + 1)}\n        for a, b, t in times:\n            graph[a].append((b, t))\n        dist = {}\n        heap = [(0, k)]\n        while heap:\n            d, x = heapq.heappop(heap)\n            if x in dist:\n                continue                  # đã chốt rồi\n            dist[x] = d\n            for y, t in graph[x]:\n                if y not in dist:\n                    heapq.heappush(heap, (d + t, y))\n        return max(dist.values()) if len(dist) == n else -1", "q": "Tín hiệu phát từ máy k, mỗi đường truyền mất một khoảng thời gian. Bao lâu thì mọi máy nhận được? Không thể thì trả về -1.", "g": "Máy nhận muộn nhất quyết định đáp án. Cần đường ngắn nhất tới từng máy.", "y": "Chạy Dijkstra từ k. Đáp án là thời gian lớn nhất trong các thời gian ngắn nhất.", "o": "O(E log E), E là số đường|O(V + E)"},
+{"l": "dijkstra", "n": 1631, "t": "Path With Minimum Effort", "s": "path-with-minimum-effort", "d": "Trung bình", "code": "import heapq\n\nclass Solution:\n    def minimumEffortPath(self, heights):\n        rows, cols = len(heights), len(heights[0])\n        done = set()\n        heap = [(0, 0, 0)]\n        while heap:\n            effort, r, c = heapq.heappop(heap)\n            if (r, c) in done:\n                continue\n            done.add((r, c))\n            if r == rows - 1 and c == cols - 1:\n                return effort\n            for nr, nc in ((r+1, c), (r-1, c), (r, c+1), (r, c-1)):\n                if 0 <= nr < rows and 0 <= nc < cols and (nr, nc) not in done:\n                    step = abs(heights[nr][nc] - heights[r][c])\n                    heapq.heappush(heap, (max(effort, step), nr, nc))", "q": "Đi từ góc trên trái đến góc dưới phải trên bản đồ độ cao. Độ mệt của đường đi là bước chênh cao lớn nhất. Tìm độ mệt nhỏ nhất.", "g": "Vẫn là Dijkstra, chỉ thay phép cộng bằng phép lấy lớn nhất.", "y": "Luôn mở rộng ô có độ mệt nhỏ nhất. Độ mệt mới = max(độ mệt cũ, chênh lệch của bước này).", "o": "O(số ô · log số ô)|O(số ô)"},
+{"l": "dijkstra", "n": 787, "t": "Cheapest Flights Within K Stops", "s": "cheapest-flights-within-k-stops", "d": "Trung bình", "code": "class Solution:\n    def findCheapestPrice(self, n, flights, src, dst, k):\n        INF = float(\"inf\")\n        price = [INF] * n\n        price[src] = 0\n        for _ in range(k + 1):\n            new = price[:]                       # bản sao\n            for a, b, cost in flights:\n                if price[a] + cost < new[b]:\n                    new[b] = price[a] + cost\n            price = new\n        return price[dst] if price[dst] < INF else -1", "q": "Tìm vé rẻ nhất từ src đến dst với tối đa k điểm dừng giữa đường. Không có thì trả về -1.", "g": "Giới hạn số chặng bay, nên nghĩ đến Bellman-Ford: mỗi vòng cho đi thêm một chặng.", "y": "Lặp k + 1 vòng. Mỗi vòng dùng bản sao của bảng giá vòng trước để không đi quá một chặng trong một vòng.", "o": "O(k · số chuyến bay)|O(n)"},
+{"l": "backtrack", "n": 78, "t": "Subsets", "s": "subsets", "d": "Trung bình", "code": "class Solution:\n    def subsets(self, nums):\n        result = []\n        path = []\n        def choose(i):\n            if i == len(nums):\n                result.append(path[:])    # chép lại, vì path còn thay đổi\n                return\n            path.append(nums[i])          # lấy\n            choose(i + 1)\n            path.pop()                    # quay lui\n            choose(i + 1)                 # không lấy\n        choose(0)\n        return result", "q": "Liệt kê mọi tập con của một dãy số khác nhau.", "g": "Với mỗi số chỉ có hai lựa chọn: lấy hoặc không lấy.", "y": "Thử lấy, đi tiếp, rồi bỏ ra (quay lui) và thử không lấy.", "o": "O(n · 2ⁿ)|O(n), không tính kết quả"},
+{"l": "backtrack", "n": 46, "t": "Permutations", "s": "permutations", "d": "Trung bình", "code": "class Solution:\n    def permute(self, nums):\n        result = []\n        path = []\n        def build():\n            if len(path) == len(nums):\n                result.append(path[:])\n                return\n            for x in nums:\n                if x not in path:\n                    path.append(x)\n                    build()\n                    path.pop()\n        build()\n        return result", "q": "Liệt kê mọi cách sắp xếp thứ tự của một dãy số khác nhau.", "g": "Ở mỗi vị trí, thử lần lượt những số chưa dùng.", "y": "Thêm một số chưa dùng, đi tiếp vị trí sau, rồi lấy ra để thử số khác.", "o": "O(n · n!)|O(n), không tính kết quả"},
+{"l": "backtrack", "n": 39, "t": "Combination Sum", "s": "combination-sum", "d": "Trung bình", "code": "class Solution:\n    def combinationSum(self, candidates, target):\n        result = []\n        path = []\n        def build(start, remain):\n            if remain == 0:\n                result.append(path[:])\n                return\n            for i in range(start, len(candidates)):\n                if candidates[i] <= remain:\n                    path.append(candidates[i])\n                    build(i, remain - candidates[i])   # vẫn là i: được dùng lại\n                    path.pop()\n        build(0, target)\n        return result", "q": "Tìm mọi cách chọn số có tổng bằng target. Mỗi số được dùng lại nhiều lần.", "g": "Làm sao để không ra cả [2,3] lẫn [3,2]?", "y": "Chỉ chọn từ vị trí hiện tại trở đi, không quay lại số trước. Quá tổng thì cắt nhánh ngay.", "o": "Số mũ, tùy dữ liệu|O(target / số nhỏ nhất)"},
+{"l": "backtrack", "n": 51, "t": "N-Queens", "s": "n-queens", "d": "Khó", "code": "class Solution:\n    def solveNQueens(self, n):\n        result = []\n        cols, diag1, diag2 = set(), set(), set()\n        place = []                       # place[r] là cột của hậu ở hàng r\n        def put(r):\n            if r == n:\n                result.append([\".\" * c + \"Q\" + \".\" * (n - c - 1) for c in place])\n                return\n            for c in range(n):\n                if c in cols or r - c in diag1 or r + c in diag2:\n                    continue\n                cols.add(c); diag1.add(r - c); diag2.add(r + c); place.append(c)\n                put(r + 1)\n                cols.remove(c); diag1.remove(r - c); diag2.remove(r + c); place.pop()\n        put(0)\n        return result", "q": "Đặt n quân hậu lên bàn cờ n × n sao cho không quân nào ăn được quân nào. Liệt kê mọi cách.", "g": "Mỗi hàng đúng một quân. Hai ô cùng đường chéo thì r - c hoặc r + c bằng nhau.", "y": "Đặt từng hàng. Ba set nhớ cột và hai loại đường chéo đã bị chiếm. Hết chỗ thì quay lui.", "o": "Khoảng O(n!)|O(n)"},
+{"l": "greedy", "n": 455, "t": "Assign Cookies", "s": "assign-cookies", "d": "Dễ", "code": "class Solution:\n    def findContentChildren(self, g, s):\n        g.sort()\n        s.sort()\n        child = 0\n        for cookie in s:\n            if child < len(g) and cookie >= g[child]:\n                child += 1\n        return child", "q": "Mỗi bé cần bánh cỡ tối thiểu g. Mỗi bé một bánh. Làm vui lòng được nhiều bé nhất là bao nhiêu?", "g": "Bánh nhỏ nhất đủ dùng thì nên cho ai?", "y": "Xếp cả hai theo thứ tự tăng. Bé dễ tính nhất nhận chiếc bánh nhỏ nhất vừa đủ.", "o": "O(n log n)|O(1) ngoài sắp xếp"},
+{"l": "greedy", "n": 55, "t": "Jump Game", "s": "jump-game", "d": "Trung bình", "code": "class Solution:\n    def canJump(self, nums):\n        far = 0\n        for i, step in enumerate(nums):\n            if i > far:\n                return False\n            far = max(far, i + step)\n        return True", "q": "Mỗi ô ghi số bước nhảy tối đa từ đó. Từ ô đầu có tới được ô cuối không?", "g": "Không cần biết nhảy thế nào, chỉ cần biết xa nhất tới được đâu.", "y": "Giữ biến far là ô xa nhất tới được. Nếu đang ở ô vượt quá far thì kẹt.", "o": "O(n)|O(1)"},
+{"l": "greedy", "n": 435, "t": "Non-overlapping Intervals", "s": "non-overlapping-intervals", "d": "Trung bình", "code": "class Solution:\n    def eraseOverlapIntervals(self, intervals):\n        intervals.sort(key=lambda x: x[1])\n        end = float(\"-inf\")\n        removed = 0\n        for start, finish in intervals:\n            if start >= end:\n                end = finish          # giữ lại\n            else:\n                removed += 1          # chồng nhau, bỏ\n        return removed", "q": "Bỏ đi ít khoảng nhất để các khoảng còn lại không chồng lên nhau.", "g": "Bỏ ít nhất nghĩa là giữ nhiều nhất. Nên ưu tiên giữ khoảng nào?", "y": "Xếp theo giờ kết thúc. Khoảng nào bắt đầu sau khi khoảng vừa giữ kết thúc thì giữ, còn lại phải bỏ.", "o": "O(n log n)|O(1) ngoài sắp xếp"},
+{"l": "dp1", "n": 70, "t": "Climbing Stairs", "s": "climbing-stairs", "d": "Dễ", "code": "class Solution:\n    def climbStairs(self, n):\n        a, b = 1, 1            # số cách tới bậc 0 và bậc 1\n        for _ in range(n - 1):\n            a, b = b, a + b\n        return b", "q": "Mỗi lần leo 1 hoặc 2 bậc. Có bao nhiêu cách lên tới bậc n?", "g": "Bước cuối cùng của bạn xuất phát từ những bậc nào?", "y": "Tới bậc n từ bậc n-1 hoặc n-2, nên số cách bằng tổng số cách của hai bậc đó.", "o": "O(n)|O(1)"},
+{"l": "dp1", "n": 198, "t": "House Robber", "s": "house-robber", "d": "Trung bình", "code": "class Solution:\n    def rob(self, nums):\n        two_back, one_back = 0, 0\n        for money in nums:\n            best = max(one_back, two_back + money)\n            two_back, one_back = one_back, best\n        return one_back", "q": "Chọn các nhà để lấy được nhiều tiền nhất, không được lấy hai nhà sát nhau.", "g": "Tới mỗi nhà chỉ có hai lựa chọn. So xem cái nào hơn.", "y": "Bỏ nhà này: giữ nguyên kết quả trước. Lấy nhà này: cộng với kết quả của hai nhà trước. Chọn cái lớn hơn.", "o": "O(n)|O(1)"},
+{"l": "dp1", "n": 322, "t": "Coin Change", "s": "coin-change", "d": "Trung bình", "code": "class Solution:\n    def coinChange(self, coins, amount):\n        INF = amount + 1\n        dp = [0] + [INF] * amount\n        for a in range(1, amount + 1):\n            for c in coins:\n                if c <= a:\n                    dp[a] = min(dp[a], dp[a - c] + 1)\n        return dp[amount] if dp[amount] < INF else -1", "q": "Dùng ít đồng xu nhất để đủ số tiền amount. Không thể thì trả về -1.", "g": "Nếu đồng cuối cùng là c thì phần trước đó phải đổi được bao nhiêu tiền?", "y": "dp[a] là số xu ít nhất cho số tiền a. Thử mọi đồng cuối: dp[a] = min(dp[a - c] + 1).", "o": "O(amount · số loại xu)|O(amount)"},
+{"l": "dp1", "n": 300, "t": "Longest Increasing Subsequence", "s": "longest-increasing-subsequence", "d": "Trung bình", "code": "class Solution:\n    def lengthOfLIS(self, nums):\n        dp = [1] * len(nums)\n        for i in range(len(nums)):\n            for j in range(i):\n                if nums[j] < nums[i]:\n                    dp[i] = max(dp[i], dp[j] + 1)\n        return max(dp)", "q": "Tìm độ dài dãy con tăng dài nhất. Dãy con được phép bỏ qua số nhưng không đổi thứ tự.", "g": "Nếu dãy con kết thúc ở vị trí i, số đứng ngay trước nó có thể là những số nào?", "y": "dp[i] là dãy tăng dài nhất kết thúc tại i. Xem mọi j trước i có số nhỏ hơn, lấy dp[j] + 1 lớn nhất.", "o": "O(n²)|O(n)"},
+{"l": "dp2", "n": 62, "t": "Unique Paths", "s": "unique-paths", "d": "Trung bình", "code": "class Solution:\n    def uniquePaths(self, m, n):\n        dp = [[1] * n for _ in range(m)]\n        for r in range(1, m):\n            for c in range(1, n):\n                dp[r][c] = dp[r - 1][c] + dp[r][c - 1]\n        return dp[m - 1][n - 1]", "q": "Robot ở góc trên trái, chỉ đi phải hoặc xuống. Có bao nhiêu đường tới góc dưới phải?", "g": "Robot vào một ô từ những ô nào?", "y": "Số đường tới mỗi ô bằng số đường tới ô trên cộng ô trái. Hàng đầu và cột đầu đều là 1.", "o": "O(m · n)|O(m · n)"},
+{"l": "dp2", "n": 1143, "t": "Longest Common Subsequence", "s": "longest-common-subsequence", "d": "Trung bình", "code": "class Solution:\n    def longestCommonSubsequence(self, text1, text2):\n        m, n = len(text1), len(text2)\n        dp = [[0] * (n + 1) for _ in range(m + 1)]\n        for i in range(1, m + 1):\n            for j in range(1, n + 1):\n                if text1[i - 1] == text2[j - 1]:\n                    dp[i][j] = dp[i - 1][j - 1] + 1\n                else:\n                    dp[i][j] = max(dp[i - 1][j], dp[i][j - 1])\n        return dp[m][n]", "q": "Tìm độ dài dãy con chung dài nhất của hai chuỗi.", "g": "So hai chữ cuối. Giống nhau thì sao, khác nhau thì sao?", "y": "Giống thì lấy ô chéo cộng 1. Khác thì lấy ô lớn hơn trong hai ô trên và trái.", "o": "O(m · n)|O(m · n)"},
+{"l": "dp2", "n": 416, "t": "Partition Equal Subset Sum", "s": "partition-equal-subset-sum", "d": "Trung bình", "code": "class Solution:\n    def canPartition(self, nums):\n        total = sum(nums)\n        if total % 2 == 1:\n            return False\n        half = total // 2\n        can = {0}                        # các tổng tạo được\n        for x in nums:\n            can |= {s + x for s in can if s + x <= half}\n        return half in can", "q": "Có chia được dãy thành hai nhóm có tổng bằng nhau không?", "g": "Mỗi nhóm phải có tổng bằng nửa tổng cả dãy. Đây là bài cái túi.", "y": "Giữ tập các tổng tạo được. Mỗi số mới cho thêm các tổng mới. Xem có chạm tới nửa tổng không.", "o": "O(n · tổng)|O(tổng)"},
+{"l": "bit", "n": 136, "t": "Single Number", "s": "single-number", "d": "Dễ", "code": "class Solution:\n    def singleNumber(self, nums):\n        result = 0\n        for x in nums:\n            result ^= x\n        return result", "q": "Mọi số đều xuất hiện hai lần, trừ một số. Tìm số đó mà không dùng thêm bộ nhớ.", "g": "x XOR x bằng 0, x XOR 0 bằng x. Vậy XOR tất cả lại thì còn gì?", "y": "Các cặp giống nhau tự triệt tiêu, chỉ còn số lẻ loi.", "o": "O(n)|O(1)"},
+{"l": "bit", "n": 191, "t": "Number of 1 Bits", "s": "number-of-1-bits", "d": "Dễ", "code": "class Solution:\n    def hammingWeight(self, n):\n        count = 0\n        while n:\n            n &= n - 1       # xóa bit 1 bên phải nhất\n            count += 1\n        return count", "q": "Đếm số bit 1 khi viết một số ở dạng nhị phân.", "g": "Phép n & (n - 1) làm gì với bit 1 ở bên phải nhất?", "y": "Mỗi lần n & (n - 1) xóa đúng một bit 1. Đếm số lần xóa đến khi n bằng 0.", "o": "O(số bit 1)|O(1)"},
+{"l": "bit", "n": 338, "t": "Counting Bits", "s": "counting-bits", "d": "Dễ", "code": "class Solution:\n    def countBits(self, n):\n        result = [0] * (n + 1)\n        for i in range(1, n + 1):\n            result[i] = result[i >> 1] + (i & 1)\n        return result", "q": "Với mỗi số từ 0 đến n, cho biết nó có bao nhiêu bit 1.", "g": "Bỏ bit cuối của i (chia đôi) thì được một số nhỏ hơn mà bạn đã biết đáp án.", "y": "Số bit 1 của i bằng số bit 1 của i // 2, cộng thêm 1 nếu i lẻ.", "o": "O(n)|O(n)"},
+{"l": "kmp", "n": 28, "t": "Find the Index of the First Occurrence in a String", "s": "find-the-index-of-the-first-occurrence-in-a-string", "d": "Dễ", "code": "class Solution:\n    def strStr(self, haystack, needle):\n        lps = [0] * len(needle)\n        k = 0\n        for i in range(1, len(needle)):\n            while k > 0 and needle[i] != needle[k]:\n                k = lps[k - 1]\n            if needle[i] == needle[k]:\n                k += 1\n            lps[i] = k\n        j = 0\n        for i, c in enumerate(haystack):\n            while j > 0 and c != needle[j]:\n                j = lps[j - 1]\n            if c == needle[j]:\n                j += 1\n            if j == len(needle):\n                return i - j + 1\n        return -1", "q": "Tìm vị trí đầu tiên mà chuỗi needle xuất hiện trong haystack, không có thì trả về -1.", "g": "Khi so lệch giữa chừng, phần đã khớp có giúp ta nhảy xa hơn không?", "y": "Dựng bảng lps cho needle, rồi quét haystack một lượt. Lệch thì j lùi theo bảng, không cần lùi trong haystack.", "o": "O(n + m)|O(m)"},
+{"l": "kmp", "n": 459, "t": "Repeated Substring Pattern", "s": "repeated-substring-pattern", "d": "Dễ", "code": "class Solution:\n    def repeatedSubstringPattern(self, s):\n        n = len(s)\n        lps = [0] * n\n        k = 0\n        for i in range(1, n):\n            while k > 0 and s[i] != s[k]:\n                k = lps[k - 1]\n            if s[i] == s[k]:\n                k += 1\n            lps[i] = k\n        return lps[-1] > 0 and n % (n - lps[-1]) == 0", "q": "Chuỗi s có phải do một đoạn ngắn lặp lại nhiều lần tạo thành không?", "g": "Giá trị lps cuối cùng cho biết phần đầu trùng phần cuối dài bao nhiêu.", "y": "Gọi p = n - lps cuối. Nếu lps cuối lớn hơn 0 và n chia hết cho p thì đoạn dài p chính là đoạn lặp.", "o": "O(n)|O(n)"},
+{"l": "kmp", "n": 1392, "t": "Longest Happy Prefix", "s": "longest-happy-prefix", "d": "Khó", "code": "class Solution:\n    def longestPrefix(self, s):\n        lps = [0] * len(s)\n        k = 0\n        for i in range(1, len(s)):\n            while k > 0 and s[i] != s[k]:\n                k = lps[k - 1]\n            if s[i] == s[k]:\n                k += 1\n            lps[i] = k\n        return s[:lps[-1]]", "q": "Tìm đoạn đầu dài nhất của s mà cũng là đoạn cuối của s (không tính cả chuỗi).", "g": "Đọc lại định nghĩa của bảng lps.", "y": "Đáp án có độ dài đúng bằng giá trị cuối của bảng lps.", "o": "O(n)|O(n)"}];
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const byL=id=>PROBLEMS.filter(p=>p.l==id),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let done=new Set;try{done=new Set(JSON.parse(localStorage.getItem('algo-done')||'[]'))}catch{}
+const save=()=>{try{localStorage.setItem('algo-done',JSON.stringify([...done]))}catch{}};
+const paint=s=>s.split(/(#.*$|"[^"]*"|'[^']*')/).map((q,i)=>i%2?`<span class="${q[0]=='#'?'cm':'st'}">${esc(q)}</span>`:esc(q).replace(/\b(def|class|return|for|while|if|elif|else|in|not|and|or|import|from|True|False|None|break|continue|lambda|is)\b/g,'<span class="kw">$1</span>')).join('');
+const code=s=>s.split('\n').map(paint).join('\n');
+
+// ----- Trình chiếu sơ đồ -----
+const NS='http://www.w3.org/2000/svg',el=(n,p)=>p.appendChild(document.createElementNS(NS,n));
+let live={},A,F=[],at=0,timer=0;
+function draw(){
+  const f=F[at],seen=new Set;
+  for(const q of f.s){seen.add(q.k);let g=live[q.k];
+    if(!g){g=live[q.k]=el('g',$(q.t=='seg'?'ge':'gn'));g.shape=q.t=='box'?el('rect',g):q.t=='circ'?el('circle',g):q.t=='seg'?el('path',g):null;g.txt=el('text',g)}
+    g.setAttribute('class','k s '+q.c);
+    if(q.t=='seg'){const {x1,y1,x2,y2}=q,a=Math.atan2(y2-y1,x2-x1),h=b=>`L${x2-9*Math.cos(a+b)} ${y2-9*Math.sin(a+b)}`;
+      g.shape.setAttribute('d',`M${x1} ${y1}L${x2} ${y2}`+(q.dir?h(.5)+`M${x2} ${y2}`+h(-.5):''));g.txt.textContent=q.v;g.txt.setAttribute('class','wt');g.txt.setAttribute('x',(x1+x2)/2);g.txt.setAttribute('y',(y1+y2)/2)}
+    else{g.style.transform=`translate(${q.x}px,${q.y}px)`;g.txt.textContent=q.v;
+      if(q.t=='box'){g.shape.setAttribute('width',q.w);g.shape.setAttribute('height',q.h);g.shape.setAttribute('rx',3);g.txt.setAttribute('x',q.w/2);g.txt.setAttribute('y',q.c.includes('bar')&&q.h>24?q.h-13:q.h/2+1);const n=String(q.v).length;g.txt.style.fontSize=n*8>q.w-4?Math.max(9.5,(q.w-4)/n*1.65)+'px':''}
+      if(q.t=='circ')g.shape.setAttribute('r',q.r)}}
+  for(const k in live)if(!seen.has(k)){live[k].remove();delete live[k]}
+  $('cap').innerHTML=f.c;$('seek').value=at;$('cnt').textContent=`${at+1} / ${F.length}`;$('prev').disabled=!at;$('next').disabled=at==F.length-1;
+  const box=$('code');[...box.children].forEach((d,i)=>d.classList.toggle('on',f.l.includes(i+1)));
+  const on=box.querySelector('.on');if(on&&box.scrollHeight>box.clientHeight)box.scrollTop=on.offsetTop-box.offsetTop-60;
+  $('play').textContent=timer?'Dừng':at==F.length-1?'Chạy lại':'Chạy'}
+const stop=()=>{clearInterval(timer);timer=0};
+const step=d=>{at=Math.max(0,Math.min(F.length-1,at+d));if(at==F.length-1)stop();draw()};
+const play=()=>{if(timer){stop();draw();return}if(at==F.length-1)at=0;timer=setInterval(()=>step(1),+$('spd').value);draw()};
+function load(i,r){stop();A=ANIMS[cur.id][i];F=A.run(r);at=0;for(const k in live)live[k].remove();live={};
+  $('svg').setAttribute('viewBox',`0 0 ${W} ${A.h}`);$('rnd').hidden=!A.rnd;$('seek').max=F.length-1;
+  $('code').innerHTML=A.code.split('\n').map(l=>`<div>${paint(l)||' '}</div>`).join('');
+  [...$('tabs').children].forEach((b,j)=>b.setAttribute('aria-pressed',j==i));draw()}
+$('play').onclick=play;$('prev').onclick=()=>{stop();step(-1)};$('next').onclick=()=>{stop();step(1)};
+$('seek').oninput=e=>{stop();at=+e.target.value;draw()};$('spd').onchange=()=>{if(timer){stop();play()}};
+$('rnd').onclick=()=>load(ANIMS[cur.id].indexOf(A),1);
+$('tabs').onclick=e=>{const b=e.target.closest('button');if(b)load(+b.dataset.i)};
+addEventListener('keydown',e=>{if($('lesson').hidden||/INPUT|SELECT|TEXTAREA/.test(e.target.tagName)||e.target.id=='code')return;if(e.key=='ArrowRight'){stop();step(1)}if(e.key=='ArrowLeft'){stop();step(-1)}});
+
+// ----- Trang bài học -----
+let cur=LESSONS[0];
+function lesson(L){cur=L;const li=a=>a.map(x=>`<li>${x}</li>`).join(''),i=LESSONS.indexOf(L);
+  $('lt').textContent=L.t;$('ls').textContent=L.s;$('la').textContent=L.a;$('lb').innerHTML=li(L.b);$('lw').innerHTML=li(L.w);$('le').innerHTML=li(L.e);
+  $('lx').innerHTML=`<div>Thời gian<b>${L.x[0]}</b></div>`+(L.x[1]?`<div>Bộ nhớ thêm<b>${L.x[1]}</b></div>`:'');$('lxw').textContent=L.x[2];
+  const an=ANIMS[L.id];$('tabs').innerHTML=an.length>1?an.map((a,j)=>`<button data-i="${j}">${a.n}</button>`).join(''):'';load(0);
+  $('pl').innerHTML=byL(L.id).map(p=>`<div class="pb"><div class="h"><h3>${p.n}. ${esc(p.t)}</h3><label><input type="checkbox" id="d-${L.id}-${p.n}" data-n="${p.n}" ${done.has(p.n)?'checked':''}>Đã làm</label></div>
+<p class="m"><b>${p.d}</b> &nbsp; <a href="https://leetcode.com/problems/${p.s}/" target="_blank" rel="noopener">Mở trên LeetCode</a></p><p>${esc(p.q)}</p>
+<details><summary>Gợi ý</summary><p>${esc(p.g)}</p></details><details><summary>Lời giải</summary><p>${esc(p.y)}</p><pre>${code(p.code)}</pre><p class="m">Thời gian: ${esc(p.o.split('|')[0])}. Bộ nhớ: ${esc(p.o.split('|')[1])}.</p><button class="cp" data-c="${PROBLEMS.indexOf(p)}">Chép code</button></details></div>`).join('');
+  const a=LESSONS[i-1],b=LESSONS[i+1];$('nav').innerHTML=(a?`<a class="btn" href="#${a.id}">Bài trước: ${a.t}</a>`:'<span></span>')+(b?`<a class="btn go" href="#${b.id}">Bài tiếp: ${b.t}</a>`:'<a class="btn go" href="#ban-do">Về bản đồ khóa học</a>')}
+$('pl').onchange=e=>{const n=+e.target.dataset.n;if(!n)return;e.target.checked?done.add(n):done.delete(n);save()};
+$('pl').onclick=async e=>{const b=e.target.closest('.cp');if(!b)return;try{await navigator.clipboard.writeText(PROBLEMS[b.dataset.c].code);b.textContent='Đã chép'}catch{b.textContent='Không chép được, hãy bôi đen code'}setTimeout(()=>b.textContent='Chép code',2000)};
+
+// ----- Trang bản đồ -----
+$('jump').innerHTML='<option value="ban-do">Chọn bài học</option>'+PARTS.map((p,i)=>`<optgroup label="${p[0]}">${LESSONS.filter(l=>l.p==i).map(l=>`<option value="${l.id}">${l.t}</option>`).join('')}</optgroup>`).join('');
+$('jump').onchange=e=>location.hash=e.target.value;
+$('hints').innerHTML=HINTS.map(([h,id])=>`<a href="#${id}"><span>${h}</span><b>${LESSONS.find(l=>l.id==id).t}</b></a>`).join('');
+function home(){$('sum').textContent=`${LESSONS.length} bài học, ${PROBLEMS.length} bài tập LeetCode, mỗi ngày khoảng 45 phút.`+(done.size?` Bạn đã làm ${done.size} bài tập.`:'');
+  $('parts').innerHTML=PARTS.map(([t,w,d],i)=>`<div class="part"><h3>${t}<span>${w}</span></h3><p>${d}</p><div class="les">${LESSONS.filter(l=>l.p==i).map(l=>{const q=byL(l.id),k=q.filter(p=>done.has(p.n)).length;return `<a href="#${l.id}"><b>${l.t}</b><span>${l.s}</span><i>${k?`Đã làm ${k}/${q.length} bài tập`:q.length+' bài tập'}</i></a>`}).join('')}</div></div>`).join('')}
+
+const cv=$('map'),cx=cv.getContext('2d');let M,C,Rw,S0,G0,dist,prev,order,shown,pathC,raf=0,cw,flash=[];
+const id=(r,c)=>r*C+c,col=n=>{const p=document.createElement('i');p.style.color=`var(${n})`;document.body.append(p);const v=getComputedStyle(p).color;p.remove();return v};
+let K={};const pick=()=>{K={bg:col('--bg'),sea:col('--sea'),mag:col('--mag'),br:col('--brown'),ink:col('--ink'),line:col('--line')}};
+function solve(){dist=Array(C*Rw).fill(-1);prev=[];order=[S0];dist[S0]=0;for(let h=0;h<order.length;h++){const x=order[h];if(x==G0)break;const r=x/C|0,c=x%C;for(const [a,b] of [[0,1],[1,0],[0,-1],[-1,0]]){const y=r+a,z=c+b;if(y<0||z<0||y>=Rw||z>=C||M[id(y,z)]||dist[id(y,z)]>=0)continue;dist[id(y,z)]=dist[x]+1;prev[id(y,z)]=x;order.push(id(y,z))}}
+  pathC=[];if(dist[G0]>=0){let x=G0;while(x!=null){pathC.push(x);x=prev[x]}pathC.reverse()}return pathC.length}
+function setup(fresh){const w=cv.clientWidth,h=cv.clientHeight,d=Math.min(2,devicePixelRatio||1);if(!w)return;cv.width=w*d;cv.height=h*d;cx.setTransform(d,0,0,d,0,0);
+  const s=w<900?26:32,c=Math.ceil(w/s),r=Math.ceil(h/s);if(!fresh&&M&&c==C&&r==Rw){cw=w/C;render();return}C=c;Rw=r;cw=w/C;
+  const left=w<900?1:Math.ceil((Math.max(w*.05,16)+430)/cw);S0=id(Rw-3,left+(w<900?0:1));G0=id(2,C-3);
+  for(let t=0;t<60;t++){M=Array(C*Rw).fill(0);const n=Math.round(C*Rw/(w<900?26:38));for(let k=0;k<n;k++){const y=R(Rw),x=left+R(C-left),q=.8+Math.random()*1.5;for(let i=-2;i<3;i++)for(let j=-2;j<3;j++)if(Math.hypot(i,j*.75)<q){const a=y+i,b=x+j;if(a>=0&&b>=0&&a<Rw&&b<C)M[id(a,b)]=1}}
+    for(const p of [S0,G0])for(let i=-1;i<2;i++)for(let j=-1;j<2;j++){const a=(p/C|0)+i,b=p%C+j;if(a>=0&&b>=0&&a<Rw&&b<C)M[id(a,b)]=0}
+    if(solve()>(Rw+C-left)*.8)break}
+  run()}
+function render(){const h=cv.clientHeight/Rw,w=cw;cx.fillStyle=K.bg;cx.fillRect(0,0,cv.clientWidth,cv.clientHeight);
+  const n=Math.min(shown,order.length),max=dist[G0]>0?dist[G0]:Math.max(...dist,1);
+  for(let k=0;k<n;k++){const x=order[k],r=x/C|0,c=x%C;cx.globalAlpha=.1+.34*dist[x]/max;cx.fillStyle=K.br;cx.fillRect(c*w,r*h,w+.6,h+.6)}cx.globalAlpha=1;
+  // đường đồng mức mỗi 5 bước
+  cx.strokeStyle=K.br;cx.lineWidth=1.3;cx.beginPath();for(let k=0;k<n;k++){const x=order[k],r=x/C|0,c=x%C,b=dist[x]/5|0;if(c+1<C&&dist[x+1]>=0&&(dist[x+1]/5|0)!=b){cx.moveTo((c+1)*w,r*h);cx.lineTo((c+1)*w,(r+1)*h)}if(r+1<Rw&&dist[x+C]>=0&&(dist[x+C]/5|0)!=b){cx.moveTo(c*w,(r+1)*h);cx.lineTo((c+1)*w,(r+1)*h)}}cx.stroke();
+  cx.strokeStyle=cx.fillStyle=K.sea;cx.lineCap=cx.lineJoin='round';cx.lineWidth=Math.min(w,h)*.96;cx.beginPath();
+  for(let r=0;r<Rw;r++)for(let c=0;c<C;c++)if(M[id(r,c)]){const x=(c+.5)*w,y=(r+.5)*h;cx.moveTo(x,y);cx.lineTo(x+.01,y);if(c+1<C&&M[id(r,c+1)]){cx.moveTo(x,y);cx.lineTo(x+w,y)}if(r+1<Rw&&M[id(r+1,c)]){cx.moveTo(x,y);cx.lineTo(x,y+h)}if(c+1<C&&r+1<Rw&&M[id(r,c+1)]&&M[id(r+1,c)]&&M[id(r+1,c+1)]){cx.moveTo(x,y);cx.lineTo(x+w,y+h)}}cx.stroke();
+  const m=Math.min(pathC.length,Math.max(0,shown-order.length));if(m>1){cx.strokeStyle=K.mag;cx.lineWidth=6;cx.beginPath();for(let k=0;k<m;k++){const x=pathC[k];cx[k?'lineTo':'moveTo']((x%C+.5)*w,((x/C|0)+.5)*h)}cx.stroke()}
+  for(const [p,t] of [[S0,'Đi'],[G0,'Đến']]){const x=(p%C+.5)*w,y=((p/C|0)+.5)*h;cx.beginPath();cx.arc(x,y,17,0,7);cx.fillStyle=K.bg;cx.fill();cx.strokeStyle=K.mag;cx.lineWidth=5;cx.stroke();cx.fillStyle=K.ink;cx.font='800 12px Overpass,sans-serif';cx.textAlign='center';cx.textBaseline='middle';cx.fillText(t,x,y+1)}}
+function run(){cancelAnimationFrame(raf);const end=order.length+pathC.length+1;shown=calm?end:0;const v=Math.max(1,order.length/210);
+  const tick=()=>{shown+=shown<order.length?v:.6;render();if(shown<end&&!$('home').hidden)raf=requestAnimationFrame(tick);else if(shown>=end)$('mapnote').textContent=pathC.length?`BFS đã xem ${order.length} ô và tìm ra đường ngắn nhất: ${pathC.length-1} bước. Chạm vào bản đồ để thêm hoặc bớt nước.`:'Nước đã chặn hết lối. Chạm vào một ô nước để mở đường.'};tick()}
+cv.onclick=e=>{const b=cv.getBoundingClientRect(),x=id(Math.min(Rw-1,(e.clientY-b.top)/b.height*Rw|0),Math.min(C-1,(e.clientX-b.left)/b.width*C|0));if(x==S0||x==G0)return;M[x]=M[x]?0:1;solve();run()};
+$('newmap').onclick=()=>setup(1);
+const ro=new ResizeObserver(()=>setup());ro.observe(cv);
+const re=()=>{pick();if(M&&!$('home').hidden)render()};const mo=new MutationObserver(re);mo.observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});matchMedia('(prefers-color-scheme:dark)').addEventListener('change',re);pick();
+
+function route(first){const h=location.hash.slice(1),L=LESSONS.find(l=>l.id==h);stop();$('home').hidden=!!L;$('lesson').hidden=!L;$('jump').value=L?h:'ban-do';if(L)lesson(L);else home();if(!first||L)scrollTo(0,0)}
+addEventListener('hashchange',()=>route());route(1);
+
+}
+</script></body></html>

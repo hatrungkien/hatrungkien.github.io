@@ -31,4 +31,11 @@ export const PROJECTS: Project[] = [
     color: 'radial-gradient(circle at 50% 35%,#5a3a00,#120800 75%)',
     description: 'Thiệp Giáng sinh 3D: cây thông bằng hạt sáng, điều khiển bằng cử chỉ tay',
   },
+  {
+    name: 'Học thuật toán từ số 0',
+    href: '/hoc-thuat-toan/',
+    emoji: '🧭',
+    color: 'linear-gradient(160deg,#bfe3ee,#3b8fa8 60%,#13242e)',
+    description: 'Khóa học thuật toán cho người mới: sơ đồ chạy từng bước, code Python và bài tập LeetCode',
+  },
 ];
