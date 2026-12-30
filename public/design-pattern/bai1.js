@@ -1,9 +1,9 @@
 /* Mỗi câu hỏi: [câu, [đáp án đúng, ba đáp án sai], giải thích]. Đáp án đầu luôn đúng, trang tự xáo. Giữ thứ tự câu khi sửa. */
-const CH=[['Nền tảng','Pattern giải quyết điều gì, và cách viết interface khi chỉ có C.'],['Hành vi','Ai làm việc gì, khi nào, và báo cho ai.'],['Cấu trúc','Ghép các khối có sẵn mà không phải sửa chúng.'],['Tạo đối tượng','Ai được quyền biết tên loại cụ thể.'],['Firmware và ghép lại','Bộ nhớ cố định, nhiều luồng, rồi một dự án dùng tất cả.']];
+const CH=[['Nền tảng','Pattern giải quyết điều gì, và cách viết interface khi chỉ có C.'],['Hành vi','Ai làm việc gì, khi nào, và báo cho ai.'],['Cấu trúc','Ghép các khối có sẵn mà không phải sửa chúng.'],['Tạo đối tượng','Ai được quyền biết tên loại cụ thể.'],['Firmware và ghép lại','Bộ nhớ cố định, nhiều luồng, một dự án ghép lại, rồi event-driven.']];
 const B=[
 {id:'b1',c:0,ten:'Pattern là gì, và giá của nó',ph:15,muc:'Sau bài này bạn nhìn vào một đoạn code và chỉ ra được phần nào hay đổi, phần nào nên đứng yên.',ma:['01-truoc-sau.c'],
 html:`<p>Design pattern là một cách sắp xếp code đã được nhiều người dùng lại để giải một loại vấn đề lặp đi lặp lại. Nó không phải thư viện, cũng không phải đoạn mã để chép. Thứ bạn mang theo là <b>lý do</b>: chỗ nào hay thay đổi thì tách ra, để phần còn lại không phải sửa theo.</p>
-<p>Cuốn sách gốc của Gamma, Helm, Johnson và Vlissides (1994, hay gọi là GoF) ghi lại 23 pattern, chia ba nhóm: tạo đối tượng, cấu trúc và hành vi. Bộ này dạy đủ 23, cộng năm mẫu rất hay gặp trong firmware mà sách đó không có.</p>
+<p>Cuốn sách gốc của Gamma, Helm, Johnson và Vlissides (1994, hay gọi là GoF) ghi lại 23 pattern, chia ba nhóm: tạo đối tượng, cấu trúc và hành vi. Bộ này dạy đủ 23, cộng sáu mẫu rất hay gặp trong firmware mà sách đó không có.</p>
 <h3>Một câu hỏi dùng cho mọi pattern</h3>
 <p>Trước khi nghĩ tới tên pattern, hãy hỏi: <b>cái gì ở đây sẽ đổi, và khi nó đổi thì tôi phải mở bao nhiêu file?</b> Pattern tốt làm con số đó nhỏ lại. Nếu câu trả lời là "chẳng có gì đổi cả", bạn chưa cần pattern nào.</p>
 <p>Trong ví dụ dưới, cách định dạng là phần hay đổi. Bản đầu bắt bạn mở hàm ra sửa mỗi khi thêm một kiểu. Bản sau nhận cách định dạng từ ngoài, nên thêm JSON mà <code>ghi_sau()</code> không đổi dòng nào.</p>
