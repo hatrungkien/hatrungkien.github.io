@@ -99,7 +99,7 @@ export const PROJECT_GROUPS: ProjectGroup[] = [
         href: '/design-pattern/',
         emoji: '🧩',
         color: 'linear-gradient(160deg,#ffe2a8,#1f8a86 60%,#101c1d)',
-        description: '23 pattern GoF và năm mẫu cho firmware, code C, C++ và Zephyr',
+        description: '23 pattern GoF và sáu mẫu cho firmware, có event-driven, code C, C++ và Zephyr',
       },
       {
         name: 'Rattle',
