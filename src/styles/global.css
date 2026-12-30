@@ -142,7 +142,7 @@ button.chip[aria-pressed='true'] {
 :root[data-theme='dark'] .astro-code span { background-color: var(--shiki-dark-bg) !important; color: var(--shiki-dark) !important; }
 
 /* =====================================================================
-   Phong cách (data-style trên <html>): basic (mặc định) / vintage / space.
+   Phong cách (data-style trên <html>): basic (không có thuộc tính) / vintage / space (mặc định, đặt trong Base.astro).
    Độc lập với sáng/tối: mỗi phong cách có bản sáng và bản tối.
    Thứ tự selector quan trọng — khối phong cách phải đứng SAU khối basic.
    ===================================================================== */

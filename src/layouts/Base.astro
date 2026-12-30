@@ -25,7 +25,7 @@ const tabs = [
 ---
 
 <!doctype html>
-<html lang={lang}>
+<html lang={lang} data-theme="dark" data-style="space">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -46,7 +46,8 @@ const tabs = [
           var t = localStorage.getItem('theme');
           if (t === 'light' || t === 'dark') root.dataset.theme = t;
           var st = localStorage.getItem('style');
-          if (st === 'vintage' || st === 'space') root.dataset.style = st;
+          if (st === 'basic') delete root.dataset.style;
+          else if (st === 'vintage' || st === 'space') root.dataset.style = st;
         } catch (e) {}
       })();
     </script>

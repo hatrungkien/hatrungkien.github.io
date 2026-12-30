@@ -70,7 +70,7 @@ Ten more pages (`hoc-lam-game`, `co-vua`, `tieng-han`, `kien-truc-phan-mem`, `de
 ### Styling and theming
 
 - Design tokens live in `src/styles/global.css`.
-- Dark mode follows `prefers-color-scheme` unless overridden by `html[data-theme]`. The toggle in `Base.astro` saves the choice in `localStorage`.
+- The site defaults to dark + space (owner's choice): `Base.astro` renders `<html data-theme="dark" data-style="space">`, and an inline head script overrides it with the visitor's saved choice. The toggle in `Base.astro` saves the choice in `localStorage`. The `prefers-color-scheme` rules only apply if `data-theme` is removed.
 - Every token is defined three times: in `:root`, in the dark media query guarded by `:root:not([data-theme='light'])`, and in `:root[data-theme='dark']`. Keep all three in sync.
 - Shiki renders code blocks with a dual theme, switched by the same CSS.
 - **Visual style** (`html[data-style]`): basic (no attribute), `vintage` or `space`. It is independent of light/dark, so each style defines a light and a dark token set, using the same three selectors (`:root[data-style='x']`, the dark media query with `:not([data-theme='light'])`, and `[data-theme='dark']`). These blocks sit at the end of `global.css`; their order and specificity depend on coming after the basic blocks.
