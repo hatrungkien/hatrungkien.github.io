@@ -1,0 +1,69 @@
+<div class="luu"><p>Bộ này dùng hình tải từ ngoài nên không có dự án đóng gói sẵn. Bạn làm thẳng trên bản sao của game <a href="#bo-03">Nhảy nhặt xu</a>.</p></div>
+<section data-b="Lấy hình ở đâu cho hợp pháp">
+<p>Hình trên Google hay từ game khác thường có bản quyền. Dùng các nguồn dưới đây, và luôn đọc giấy phép của <b>từng</b> gói.</p>
+<div class="scroll"><table class="stack"><thead><tr><th>Nguồn</th><th>Có gì</th><th>Giấy phép</th></tr></thead><tbody>
+<tr><td><a href="https://kenney.nl/assets">Kenney</a></td><td>Hàng nghìn hình 2D, 3D, giao diện, âm thanh cùng phong cách</td><td>CC0: dùng cả thương mại, không bắt ghi nguồn</td></tr>
+<tr><td><a href="https://quaternius.com/">Quaternius</a></td><td>Mô hình 3D ít đa giác, có hoạt ảnh</td><td>Dùng miễn phí trong game, không bán lại gói hình</td></tr>
+<tr><td><a href="https://opengameart.org/">OpenGameArt</a></td><td>Đủ loại, chất lượng không đều</td><td>Mỗi gói một kiểu, phải xem</td></tr>
+<tr><td><a href="https://itch.io/game-assets/free">itch.io</a></td><td>Rất nhiều gói pixel art</td><td>Mỗi gói một kiểu, phải xem</td></tr></tbody></table></div>
+<p>Ba nhãn cần nhớ: <b>CC0</b> dùng tự do. <b>CC BY</b> dùng được nhưng phải ghi tên tác giả. <b>CC BY-NC</b> không được dùng trong game kiếm tiền.</p>
+<p>Tạo file <code>nguon.txt</code> trong dự án ngay từ hình đầu tiên, ghi tên gói, link, giấy phép. Tìm lại sau vài tháng rất mệt.</p></section>
+<section data-b="Đưa nhân vật có hoạt ảnh vào game"><ol>
+<li>Chép thư mục game Nhảy nhặt xu thành bản mới, nhập vào Godot.</li>
+<li>Tải <a href="https://kenney.nl/assets/pixel-platformer">Pixel Platformer</a> (CC0, ô 18×18), giải nén, kéo thư mục <code>Tiles</code> vào khung FileSystem.</li>
+<li>Hình pixel bị nhòe là do bộ lọc. Vào <b>Project Settings → Rendering → Textures → Default Texture Filter</b>, chọn <b>Nearest</b>.</li>
+<li>Mở <code>player.tscn</code>, thêm node con <b>AnimatedSprite2D</b>, đặt Scale (2, 2) và Position (0, -4) để chân chạm đúng đáy vùng va chạm.</li>
+<li>Ở Inspector, ô Sprite Frames chọn <b>New SpriteFrames</b>, bấm vào nó để mở bảng dưới đáy.</li>
+<li>Đổi tên <code>default</code> thành <code>idle</code>, kéo hình đứng vào. Thêm hoạt ảnh <code>run</code> với hai hình chân khác nhau, Speed 10 FPS, bật lặp. Thêm <code>jump</code>.</li></ol>
+<p>Trong <code>player.gd</code>, xóa cả hàm <code>_draw()</code> lẫn dòng <code>queue_redraw()</code>, rồi thêm vào cuối <code>_physics_process</code>:</p>
+<pre data-t="player.gd (thêm)">	var sprite: AnimatedSprite2D = $AnimatedSprite2D
+	sprite.flip_h = facing > 0.0    # đảo dấu nếu hình gốc nhìn sang phải
+	if not is_on_floor():
+		sprite.play("jump")
+	elif absf(velocity.x) > 20.0:
+		sprite.play("run")
+	else:
+		sprite.play("idle")</pre>
+<div class="thu"><b>Phải thấy</b>Nhân vật đổi dáng khi đứng, chạy, nhảy và quay mặt đúng hướng. Hình sắc cạnh, không nhòe.</div></section>
+<section data-b="Tô màn chơi bằng TileMapLayer"><ol>
+<li>Mở <code>level.tscn</code>, thêm node <b>TileMapLayer</b>.</li>
+<li>Ô Tile Set chọn <b>New TileSet</b>, mở ra, đặt <b>Tile Size</b> là 18×18 <b>trước khi</b> thêm hình.</li>
+<li>Vẫn trong TileSet, mở <b>Physics Layers</b>, bấm Add Element.</li>
+<li>Dưới đáy mở bảng <b>TileSet</b>, kéo file <code>tilemap_packed.png</code> vào, trả lời Yes khi được hỏi tự tạo ô.</li>
+<li>Chọn các ô đất, vào mục Physics của ô, nhấn <kbd>F</kbd> để ô thành khối đặc.</li>
+<li>Chuyển sang bảng <b>TileMap</b>, chọn ô rồi tô bằng chuột trái, xóa bằng chuột phải.</li>
+<li>Đặt Scale của TileMapLayer để ô khớp cỡ nhân vật, ví dụ (2, 2) cho ô 36 pixel.</li></ol>
+<p>Khi màn tô tay đã xong, xóa các dấu <code>#</code> trong <code>MAP</code>, giữ lại P, F, o, e để đặt vật thể. Ô vẽ 36 pixel còn bản đồ chữ dùng ô 40, nên đổi <code>TILE</code> thành 36, và đổi <b>Limit Right</b> của Camera2D trong <code>player.tscn</code> thành 2160 (60 ô × 36).</p>
+<h3>Cách nhanh hơn: để code tô hộ</h3>
+<p>Bản đồ chữ đã có sẵn, sao phải tô lại? Giữ nguyên dấu <code>#</code>, sửa <code>level.gd</code> bốn chỗ:</p><ol>
+<li>Thêm hai hằng số ghi vị trí ô cỏ và ô đất trong hình, tính theo cột và hàng từ 0. Rê chuột lên ô trong bảng TileSet để xem số của nó.</li>
+<li>Xóa dòng <code>build_ground(row)</code> và cả hàm <code>build_ground</code>: va chạm nay nằm sẵn trong từng ô.</li>
+<li>Trong <code>match</code>, thêm dòng cho dấu <code>#</code>.</li>
+<li>Trong <code>_draw()</code>, xóa vòng lặp vẽ đất, giữ đồi và lá cờ.</li></ol>
+<pre data-t="level.gd (thêm)">const GRASS := Vector2i(1, 0)      # sửa theo bộ hình của bạn
+const DIRT := Vector2i(4, 0)
+
+# trong match của _ready():
+#		"#": paint_tile(row, column)
+
+func paint_tile(row: int, column: int) -> void:
+	var top: bool = row == 0 or MAP[row - 1][column] != "#"
+	$TileMapLayer.set_cell(Vector2i(column, row), 0, GRASS if top else DIRT)</pre>
+<p>Lý do bộ 3 phải gộp ô thành khối dài: nhân vật dễ vấp ở khe giữa hai ô vuông rời. Từ bản 4.5, TileMapLayer tự gộp các ô liền nhau theo cụm nên bạn không phải tự làm nữa.</p>
+<div class="thu"><b>Phải thấy</b>Màn chơi y như cũ nhưng lát gạch, nhân vật đi qua mọi khe không khựng. Nếu rơi xuyên đất, các ô chưa có hình va chạm ở mục Physics.</div>
+<div class="luu"><p><b>Terrain.</b> Khi quen tay, tìm hiểu mục Terrains trong TileSet: bạn chỉ quét vùng đất, Godot tự chọn đúng viên góc, viên cạnh.</p></div></section>
+<section data-b="Đưa mô hình 3D vào game"><ol>
+<li>Dùng định dạng <b>glTF</b> (<code>.glb</code>). Godot đọc thẳng, giữ được vật liệu và hoạt ảnh.</li>
+<li>Kéo file <code>.glb</code> vào FileSystem, rồi kéo vào cảnh như mọi cảnh khác.</li>
+<li>Muốn sửa: bấm phải, <b>New Inherited Scene</b>. Sửa trên cảnh kế thừa, đừng sửa file gốc.</li>
+<li>Mô hình không tự có va chạm. Chọn MeshInstance3D, menu <b>Mesh → Create Collision Shape</b>.</li>
+<li>Hoạt ảnh nằm trong node AnimationPlayer, chạy bằng <code>$AnimationPlayer.play("tên")</code>.</li></ol>
+<p>Thử ngay với <a href="#bo-08">Lăn bóng</a>: thay MeshInstance3D của viên ngọc bằng một mô hình đồng xu tải từ Kenney.</p>
+<p>Muốn tự dựng hình 3D thì học <a href="https://www.blender.org/">Blender</a>, miễn phí. Godot nhận cả file <code>.blend</code> khi máy đã cài Blender.</p></section>
+<section data-b="Đẹp dù không biết vẽ"><ol>
+<li><b>Một nguồn, một phong cách.</b> Hình bình thường mà đồng bộ vẫn đẹp hơn hình xịn nhặt mỗi nơi một ít.</li>
+<li><b>Tối đa 5 màu chính.</b> Lấy bảng màu có sẵn ở <a href="https://lospec.com/palette-list">Lospec</a>.</li>
+<li><b>Nhân vật nổi khỏi nền.</b> Nheo mắt nhìn ảnh chụp game: nếu không thấy nhân vật ngay, hãy làm nền nhạt đi.</li>
+<li><b>Một cỡ pixel.</b> Đừng để nhân vật phóng 2 lần đứng cạnh nền phóng 3 lần.</li></ol>
+<div class="thu"><b>Sản phẩm của bộ này</b>Chụp ảnh game trước và sau, đặt cạnh nhau. Luật chơi không đổi một dòng, nhưng nhìn như hai game khác.</div>
+<p>Đọc thêm: <a href="https://docs.godotengine.org/en/stable/tutorials/2d/2d_sprite_animation.html">Hoạt ảnh sprite</a>, <a href="https://docs.godotengine.org/en/stable/tutorials/2d/using_tilesets.html">TileSet</a>, <a href="https://docs.godotengine.org/en/stable/tutorials/assets_pipeline/importing_3d_scenes/available_formats.html">Nhập mô hình 3D</a>.</p></section>

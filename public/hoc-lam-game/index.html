@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<title>Học làm game</title>
+<meta name="description" content="Giáo trình tiếng Việt tự học lập trình game, gồm 16 bộ học liệu đi từ cài Godot đến xuất bản. Mỗi bộ theo thể loại có hướng dẫn từng bước, code đầy đủ và game mẫu chơi được ngay trên trang: né thiên thạch, đi cảnh, bắn quái, ghép ba, thủ thành, nhập vai, lăn bóng 3D, bắn súng 3D. Giao diện vàng đen đậm. Còn gọi là khóa học Godot, sổ tay làm game.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Be+Vietnam+Pro:wght@400;600;700&family=JetBrains+Mono&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#16130c);--ink:light-dark(#17130a,#f6efdd);--mo:light-dark(#5d5544,#b9ae95);--ke:light-dark(#dfd8c6,#3a3426);--nen:light-dark(#f7f3e6,#221d12);--vang:#ffc800;--den:#17130a;--do:light-dark(#d3261b,#ff7b6b);--lk:light-dark(#0b57c9,#8db9ff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.62 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
+[hidden]{display:none!important}a{color:var(--lk)}button{font:inherit;color:inherit;cursor:pointer}:focus-visible{outline:3px solid var(--do);outline-offset:2px}
+h1,h2,h3,.so{font-family:"Baloo 2","Be Vietnam Pro",system-ui,sans-serif;line-height:1.12;text-wrap:balance}
+h1{font-size:clamp(34px,5vw,52px);font-weight:800;margin:0 0 12px}h2{font-size:clamp(25px,3vw,34px);margin:0 0 10px}h3{font-size:1.3em;margin:1.5em 0 .4em}h4{margin:1.3em 0 .3em}
+.w{max-width:1200px;margin:auto;padding-inline:max(16px,3vw)}img{max-width:100%;display:block}
+nav{position:sticky;top:0;z-index:5;background:var(--den);color:#fff}nav .w{display:flex;gap:4px;overflow-x:auto}
+nav a{flex:none;color:#fff;text-decoration:none;padding:13px 12px;min-height:48px;font-weight:600}nav a[aria-current]{color:var(--vang)}
+.hero{background:var(--vang);color:var(--den)}.hero .w{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:36px;align-items:center;padding-block:36px}
+.hero p{margin:0 0 18px;max-width:46ch}.hero :focus-visible{outline-color:var(--den)}
+.nut{display:inline-flex;align-items:center;min-height:48px;padding:8px 20px;border:0;border-radius:6px;background:var(--den);color:#fff;font-weight:700;text-decoration:none}
+.nut.t{background:none;box-shadow:inset 0 0 0 2px var(--den);color:var(--den)}.nut.v{background:var(--vang);color:var(--den)}
+.may{background:var(--den);padding:10px;border-radius:12px}.man{position:relative;aspect-ratio:16/9;background:#000;border-radius:5px;overflow:hidden}
+.man img,.man iframe{position:absolute;inset:0;width:100%;height:100%;border:0;object-fit:cover}
+.man .nut{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-size:18px;box-shadow:0 4px 0 rgba(0,0,0,.45)}
+.ds{display:flex;gap:8px;overflow-x:auto;padding-top:10px;scrollbar-width:thin;scrollbar-color:#8a7a4a transparent}.ds button{flex:0 0 100px;padding:0;border:3px solid transparent;border-radius:6px;background:none;overflow:hidden}.ds button[aria-pressed=true]{border-color:var(--vang)}
+.chu{color:#fff;padding:8px 4px 0;font-size:15px;min-height:34px}.chu a{color:var(--vang)}
+.coarse .man.on{aspect-ratio:auto;height:min(118vw,88vh)}
+section.k{padding-block:44px;border-bottom:1px solid var(--ke)}section.k>.w>p{max-width:70ch;margin:0 0 20px}
+.truc{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr);border-top:3px solid var(--ink)}.truc>*{padding:14px 0;border-bottom:1px solid var(--ke)}.truc b{font-size:17px}
+.the{display:flex;flex-wrap:wrap;gap:6px}.the span{background:var(--nen);padding:4px 11px;border-radius:4px;font-size:15px}.the .co{background:var(--vang);color:var(--den);font-weight:600}
+.ch{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:28px;padding-block:30px;border-top:3px solid var(--ink)}.ch p{color:var(--mo);margin:0}
+.bo{list-style:none;margin:0;padding:0}.bo a{display:grid;grid-template-columns:46px minmax(0,1fr) auto;gap:12px;align-items:center;padding:13px 0;text-decoration:none;color:inherit;border-bottom:1px solid var(--ke)}.bo li:first-child a{padding-top:4px}
+.bo .so{font-size:30px;font-weight:800;line-height:1}.bo strong{font-size:17px}.bo a:hover strong{text-decoration:underline}.bo small{display:block;color:var(--mo);font-size:15px}.bo em{font-style:normal;font-size:14px;color:var(--mo);text-align:right}.bo .x{background:var(--vang);color:var(--den);padding:2px 9px;border-radius:4px;font-weight:700}
+.dau{background:var(--vang);color:var(--den)}.dau .w{padding-block:30px}.dau p{margin:0;max-width:66ch}.dau dl{display:flex;flex-wrap:wrap;gap:8px 30px;margin:18px 0 0}.dau dt{font-size:14px}.dau dd{margin:0;font-weight:700}
+.bai{display:grid;grid-template-columns:230px minmax(0,1fr);gap:44px;padding-block:32px}.muc{position:sticky;top:66px;align-self:start;font-size:15px;max-height:calc(100vh - 80px);overflow:auto}.muc a{display:block;padding:7px 0;color:var(--ink);text-decoration:none;border-bottom:1px solid var(--ke)}.muc a.x::after{content:" ✓";color:var(--do);font-weight:700}
+article{max-width:800px}article p,article li{max-width:72ch}article>h2{margin-top:1.7em}article li{margin-block:.3em}
+.b{border-top:3px solid var(--ink);padding-top:16px;margin-top:38px}.b>header{display:flex;gap:14px;align-items:baseline}.b>header h2{flex:1;margin:0}.b>header .so{font-size:34px;font-weight:800;color:var(--do)}
+.tick{display:flex;gap:10px;align-items:center;min-height:48px;margin-top:12px;font-weight:600;cursor:pointer}.tick input{width:24px;height:24px;accent-color:var(--do)}
+.thu{background:var(--vang);color:var(--den);padding:14px 18px;margin-block:18px;border-radius:6px}.thu b:first-child{display:block}.thu a{color:var(--den)}
+.luu{background:var(--nen);padding:14px 18px;margin-block:18px;border-radius:6px}.luu>:first-child{margin-top:0}.luu>:last-child{margin-bottom:0}
+.tep{margin:16px 0;background:light-dark(#201b10,#0d0b06);color:#f8f1df;border-radius:6px;overflow:hidden}.tep div{display:flex;justify-content:space-between;align-items:center;padding:2px 6px 2px 16px;background:#3a3220;font-size:14px}.tep button{min-height:44px;padding:0 12px;border:0;background:none;color:var(--vang);font-weight:600}
+pre{margin:0;padding:14px 16px;overflow-x:auto;font:14px/1.55 "JetBrains Mono",monospace;tab-size:4}pre .c{color:#b5a67f}pre .s{color:#a8e08a}pre .k{color:#ffc800}
+code{font-family:"JetBrains Mono",monospace;font-size:.9em;background:var(--nen);padding:1px 5px;border-radius:3px;overflow-wrap:anywhere}pre code{background:none;padding:0;font-size:1em}
+.canh{border:2px solid var(--ink);border-radius:6px;padding:14px 18px;margin-block:16px}.canh>b{font-size:17px}.canh ol{padding-left:22px;margin:8px 0 0}.cay{font:14px/1.7 "JetBrains Mono",monospace;overflow-x:auto;white-space:pre;background:var(--nen);padding:8px 12px;border-radius:4px;margin:6px 0}.canh ul{padding-left:18px;margin:2px 0 8px}.canh li{margin:.15em 0}
+kbd{font:600 .86em "Be Vietnam Pro",sans-serif;border:1px solid var(--mo);border-bottom-width:3px;border-radius:4px;padding:1px 7px;white-space:nowrap}
+.scroll{overflow-x:auto;margin-block:14px}table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;vertical-align:top;padding:9px 12px 9px 0;border-bottom:1px solid var(--ke)}th{border-bottom:2px solid var(--ink)}
+figure{margin:18px 0}figure img{border-radius:6px;width:100%}figcaption{font-size:14px;color:var(--mo);padding-top:6px}.hai{display:grid;grid-template-columns:1fr 1fr;gap:14px}.hai figure{margin:0}
+details{border-bottom:1px solid var(--ke);padding:4px 0}summary{cursor:pointer;font-weight:600;padding:10px 0;min-height:44px}
+.cuoi{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;margin-top:40px;padding-top:20px;border-top:3px solid var(--ink)}
+#bao{font-size:14px;color:var(--mo)}footer{padding-block:28px}
+.hep .w{padding-block:18px}.hep h1{font-size:32px;margin:0 0 4px}
+.tap{display:grid;grid-template-columns:200px minmax(0,1fr);gap:32px;padding-block:24px}.ds2{font-size:15px;position:sticky;top:66px;align-self:start;max-height:calc(100vh - 80px);overflow:auto;scrollbar-width:thin}.ds2 b{display:block;margin:12px 0 2px;color:var(--mo);font-weight:600}.ds2 b:first-child{margin-top:0}.ds2 a{display:block;padding:7px 8px;color:var(--ink);text-decoration:none;border-radius:4px}.ds2 [aria-current]{background:var(--vang);color:var(--den);font-weight:700}.ds2 .x::after{content:" ✓";font-weight:700}
+.lam h2{margin:0 0 6px}#de p{max-width:78ch;margin:.4em 0}.ban{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;margin-top:14px}
+.soan{display:flex;background:light-dark(#201b10,#0d0b06);color:#f8f1df;border-radius:6px;overflow:auto;min-height:264px;max-height:500px;scrollbar-width:thin;scrollbar-color:#8a7a4a transparent}.soan pre,.soan textarea{font:14px/22px "JetBrains Mono",monospace;font-variant-ligatures:none;tab-size:4;padding:12px 10px;margin:0;border:0;white-space:pre;overflow:visible}
+#so{color:#8a7a4a;text-align:right;position:sticky;left:0;background:inherit;z-index:1;padding-right:6px;height:max-content;min-height:100%;user-select:none}.chong{display:grid;flex:1;min-height:max-content}.chong>*{grid-area:1/1;min-width:100%}.chong textarea{resize:none;background:none;color:transparent;caret-color:#ffc800;outline:0;overflow:hidden;width:100%;height:100%}.soan:focus-within{outline:3px solid var(--vang);outline-offset:1px}
+.hang .nut:not(.v){box-shadow:inset 0 0 0 2px var(--mo)}.hero .nut{margin-bottom:8px}.hang{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:10px}.tron{border:0;background:none;min-height:48px;padding:0 6px;color:var(--lk);text-decoration:underline}.phim2{display:none;gap:4px;margin-top:6px}.phim2 button{flex:1;min-height:44px;padding:0;border:0;border-radius:4px;background:#3a3220;color:#fff}.coarse .phim2{display:flex}
+.hinh{aspect-ratio:16/10;background:var(--nen);border-radius:6px;overflow:hidden;display:grid;place-items:center;text-align:center}.hinh p{padding:20px;color:var(--mo)}.hinh iframe{width:100%;height:100%;border:0}.coarse .hinh:has(iframe){aspect-ratio:auto;height:calc(62vw + 64px)}
+#kq{margin-top:12px}.nho,#kq small{color:var(--mo);font-size:14px}#kq small{display:block}.sai{border-top:2px solid var(--do);padding:8px 0}.sai button{border:0;background:var(--do);color:light-dark(#fff,#17130a);border-radius:4px;padding:3px 9px;font-weight:700}.muc-cham{list-style:none;padding:0;margin:0}.muc-cham li{padding:7px 0 7px 30px;position:relative;border-bottom:1px solid var(--ke)}.muc-cham li::before{position:absolute;left:4px;font-weight:700}.ok::before{content:"✓"}.chua::before{content:"✗";color:var(--do)}.ra{background:var(--nen);border-radius:6px;max-height:200px;overflow:auto;margin-top:10px;white-space:pre-wrap}
+@media(max-width:900px){.tap,.ban{grid-template-columns:minmax(0,1fr)}.tap{gap:16px;padding-top:12px}.ds2{position:static;display:flex;gap:4px;scrollbar-width:none}.ds2 b{display:none}.ds2 a{flex:none}.soan{max-height:400px}.coarse .soan pre,.coarse .soan textarea{font-size:16px}.muc,nav .w{scrollbar-width:none}.hero .w,.ch,.bai{grid-template-columns:minmax(0,1fr)}.hero .w{gap:20px;padding-block:24px}.bai{gap:10px;padding-top:18px}.muc{position:static;display:flex;gap:16px;overflow-x:auto;max-height:none}.muc a{flex:none;border:0;white-space:nowrap}.ch{gap:12px}}
+@media(max-width:600px){.truc{grid-template-columns:minmax(0,1fr)}.truc b{border:0;padding-bottom:0}.truc>div{padding-top:6px}.hai{grid-template-columns:minmax(0,1fr)}.bo a{grid-template-columns:38px minmax(0,1fr)}.bo em{grid-column:2;text-align:left}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--ke)}.stack td{border:0;padding:3px 0}.stack td:first-child{font-weight:700}}
+</style><link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20100%20100%27%3E%3Ctext%20y%3D%27.9em%27%20font-size%3D%2790%27%3E%F0%9F%8E%AE%3C/text%3E%3C/svg%3E"><style>.ve-ideas{flex:none;align-self:center;display:inline-flex;align-items:center;justify-content:center;min-width:40px;min-height:44px;font-size:20px;line-height:1;text-decoration:none;}</style></head><body>
+<nav aria-label="Trang"><div class="w"><a class="ve-ideas" href="/ideas/" aria-label="Quay về Ideas" title="Quay về Ideas">←</a><a href="#trang-chu">Học làm game</a><a href="#bo-00">Bản đồ</a><a href="#bo-01">Cài đặt</a><a href="#san-tap">Sân tập</a><a href="#tra-cuu">Tra cứu</a><a href="#nguon">Nguồn</a></div></nav>
+<main id="m" tabindex="-1"></main>
+<footer class="w"><span id="bao">Tiến độ đang lưu trên máy này.</span></footer>
+<script src="de-cuong.js"></script>
+<script src="tap/bai.js"></script>
+<script src="tap/giao-dien.js"></script>
+<script>{
+const $=i=>document.getElementById(i),m=$('m'),E=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const LS={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
+if(matchMedia('(pointer:coarse)').matches)document.documentElement.classList.add('coarse');
+// Tiến độ: {b:{"02":{"0":giờ bấm (âm là đã bỏ tích)}},tg}. Giữ nguyên số bộ và thứ tự bước khi sửa trang.
+let P=LS.get('hocgame.tiendo',{b:{},tg:0}),ref=null,luuCho=0;
+const da=(id,i)=>(P.b[id]?.[i]||0)>0,dem=id=>{const b=BO.find(x=>x.id===id);let n=0;for(let i=0;i<b.n;i++)n+=da(id,i);return n};
+const tron=q=>{let doi=false;for(const id in q?.b||{}){P.b[id]??={};for(const i in q.b[id]){const v=q.b[id][i];if(typeof v==='number'&&Math.abs(v)>Math.abs(P.b[id][i]||0)){P.b[id][i]=v;doi=true}}}return doi};
+const luu=()=>{P.tg=Date.now();LS.set('hocgame.tiendo',P);clearTimeout(luuCho);if(ref)luuCho=setTimeout(()=>ref.set(JSON.parse(JSON.stringify(P))).then(()=>{$('bao').textContent='Tiến độ đã lưu theo tài khoản, mở máy khác vẫn thấy.'},()=>{$('bao').textContent='Chưa lưu được lên tài khoản, tiến độ vẫn còn trên máy này.'}),500)};
+(async()=>{try{const db=await window.claude?.use?.('db'),u=await window.claude?.use?.('user');if(!db||!u)return;const id=await u.id();if(!id)return;const r=db.doc('data/users/'+id+'/tiendo');noiKhoTap(db.doc('data/users/'+id+'/tap'));
+ r.onSnapshot(s=>{const c=s.exists?s.data():null;if(tron(c)){LS.set('hocgame.tiendo',P);capNhat()}if(!s.metadata?.fromCache&&!ref){ref=r;$('bao').textContent='Tiến độ lưu theo tài khoản, mở máy khác vẫn thấy.';if(Object.keys(P.b).length)luu()}},()=>{})}catch(e){console.warn(e)}})();
+
+// ---------- đọc file dự án Godot rồi viết thành các bước thao tác ----------
+const kho={},lay=p=>kho[p]??=fetch('du-an/'+p+'.json').then(r=>{if(!r.ok)throw Error(p);return r.json()});
+const val=s=>s.trim();
+const doc=t=>{const S=[];let c=null,k=null,buf='';for(const l of t.split('\n')){if(k){buf+='\n'+l;if(/^\}/.test(l)){c.p[k]=buf;k=null}continue}
+ const h=l.match(/^\[(\w+)(.*)\]$/);if(h){const a={};for(const x of h[2].matchAll(/(\w+)=(ExtResource\("[^"]*"\)|\[[^\]]*\]|"[^"]*"|\S+)/g))a[x[1]]=x[2].replace(/^"|"$/g,'');c={t:h[1],a,p:{}};S.push(c);continue}
+ const q=l.match(/^([\w\/]+) = (.*)$/);if(q&&c){if(q[2]==='{'){k=q[1];buf='{'}else c.p[q[1]]=q[2]}}return S};
+const TEN={position:'Transform → Position',rotation_degrees:'Transform → Rotation',scale:'Transform → Scale',text:'Text',z_index:'Ordering → Z Index',visible:'Visibility → Visible',process_mode:'Process → Mode',motion_mode:'Motion Mode',horizontal_alignment:'Horizontal Alignment',vertical_alignment:'Vertical Alignment',autowrap_mode:'Autowrap Mode',focus_mode:'Focus → Mode',size_flags_vertical:'Layout → Container Sizing → Vertical',custom_minimum_size:'Layout → Custom Minimum Size','theme_override_font_sizes/font_size':'Theme Overrides → Font Sizes → Font Size','theme_override_colors/font_color':'Theme Overrides → Colors → Font Color','theme_override_constants/separation':'Theme Overrides → Constants → Separation','theme_override_styles/panel':'Theme Overrides → Styles → Panel',limit_left:'Limit → Left',limit_top:'Limit → Top',limit_right:'Limit → Right',limit_bottom:'Limit → Bottom',position_smoothing_enabled:'Position Smoothing → Enabled',shadow_enabled:'Shadow → Enabled',light_energy:'Light → Energy',light_color:'Light → Color',anchor_mode:'Anchor Mode',angular_damp:'Angular → Damp',one_shot:'Time → One Shot',explosiveness:'Time → Explosiveness',albedo_color:'Albedo → Color',emission_enabled:'Emission → Enabled',emission:'Emission → Emission',background_mode:'Background → Mode',sky:'Sky → Sky',spawn_path:'Spawn Path',replication_config:'Bảng Replication (dưới đáy cửa sổ)',content_margin_left:'Content Margins → Left',content_margin_top:'Content Margins → Top',content_margin_right:'Content Margins → Right',content_margin_bottom:'Content Margins → Bottom',bg_color:'BG Color'};
+const ENUM={process_mode:{3:'Always'},motion_mode:{1:'Floating'},horizontal_alignment:{1:'Center'},vertical_alignment:{1:'Center'},autowrap_mode:{3:'Word (Smart)'},focus_mode:{0:'None'},size_flags_vertical:{3:'Fill, tích thêm Expand'},anchor_mode:{0:'Fixed TopLeft'},background_mode:{2:'Sky'}};
+const nhan=k=>TEN[k]||k.split('_').filter(Boolean).map(w=>w[0].toUpperCase()+w.slice(1)).join(' ');
+const mau=v=>{const n=v.match(/[\d.]+/g).map(Number);return '#'+n.slice(0,3).map(x=>Math.round(x*255).toString(16).padStart(2,'0')).join('')};
+function thuocTinh(p,X,su){ // -> [các dòng html thuộc tính thường, các dòng gán sau khi có script]
+ const a=[],b=[],q={...p};delete q.script;
+ const L=+q.offset_left||0,T=+q.offset_top||0,co=['left','top','right','bottom'].some(k=>'offset_'+k in q);
+ if(co){a.push(`Layout → Transform → <b>Position</b> = (${L}, ${T})`);if('offset_right' in q||'offset_bottom' in q)a.push(`Layout → Transform → <b>Size</b> = (${(+q.offset_right||L)-L}, ${(+q.offset_bottom||T)-T})`);for(const k of['left','top','right','bottom'])delete q['offset_'+k]}
+ for(const [k,v] of Object.entries(q)){let m;const n=`<b>${E(nhan(k))}</b>`;
+  if(k==='_data'){const s=v.match(/\(([^)]*)\)/)[1].split(',').map(Number),o=[];for(let i=0;i<s.length;i+=6)o.push(`(${s[i+4]}, ${s[i+5]})`);a.push(`Mở <b>Points</b>, thêm ${o.length} điểm có <b>Position</b> lần lượt: ${o.join(', ')}`)}
+  else if(k==='point_count')continue;
+  else if(k==='collision_layer'||k==='collision_mask'){const o=+v?`chỉ bật ô ${Math.log2(+v)+1}`:'tắt hết các ô';a.push(`Collision → <b>${k==='collision_layer'?'Layer':'Mask'}</b>: ${o}`)}
+  else if(k==='_spawnable_scenes')a.push('<b>Auto Spawn List</b>: bấm Add Element rồi chọn <code>player.tscn</code>');
+  else if(k==='spawn_path')a.push(`${n}: bấm Assign, chọn node <code>Players</code>`);
+  else if(k==='replication_config')a.push('Chọn node này, ở bảng <b>Replication</b> dưới đáy bấm <b>Add property to sync</b>, chọn node <code>Player</code>, thuộc tính <code>position</code>. Giữ Spawn bật, Replicate là Always');
+  else if(m=v.match(/^SubResource\("(.+)"\)$/)){const r=su[m[1]],[x]=thuocTinh(r.p,X,su);a.push(`${n}: bấm ô trống, chọn <b>New ${E(r.a.type)}</b>${x.length?`, bấm vào nó để mở ra và đặt:<ul>${x.map(i=>`<li>${i}</li>`).join('')}</ul>`:''}`)}
+  else if(m=v.match(/^ExtResource\("(.+)"\)$/))b.push(`${n}: kéo <code>${E(X[m[1]])}</code> từ khung FileSystem thả vào`);
+  else if(/^Array\[/.test(v))b.push(`${n}: bấm vào mảng, thêm phần tử rồi kéo lần lượt ${[...v.slice(v.indexOf(']')).matchAll(/ExtResource\("(.+?)"\)/g)].map(i=>`<code>${E(X[i[1]])}</code>`).join(', ')}`);
+  else if(/^Color/.test(v))a.push(`${n} = <code>${mau(v)}</code>`);
+  else if(v==='true'||v==='false')a.push(`${n}: ${v==='true'?'bật':'tắt'}`);
+  else if(/^Vector/.test(v))a.push(`${n} = ${E(v.replace(/^Vector\d/,''))}`);
+  else a.push(`${n} = ${E(ENUM[k]?.[v]||v.replace(/^"|"$/g,'').replace(/\.0$/,''))}`)}
+ return[a,b]}
+function veCanh(t,ten){const S=doc(t),X={},su={};for(const s of S){if(s.t==='ext_resource')X[s.a.id]=s.a.path.replace('res://','');if(s.t==='sub_resource')su[s.a.id]=s}
+ if(S[0].t==='gd_resource'){const r=S.find(s=>s.t==='resource'),[x]=thuocTinh(r.p,X,su);return `<div class="canh"><b>Tạo file số liệu ${E(ten)}</b><ol><li>Khung FileSystem: bấm phải vào <code>res://</code>, chọn <b>Create New → Resource</b>, tìm <b>${E(S[0].a.script_class)}</b>, bấm Create, đặt tên <code>${E(ten)}</code>.</li><li>Bấm đúp vào file, đặt trong Inspector:<ul>${x.map(i=>`<li>${i}</li>`).join('')}</ul></li><li>Lưu bằng <kbd>Ctrl+S</kbd>.</li></ol></div>`}
+ const N=S.filter(s=>s.t==='node').map(s=>{const pa=s.a.parent,d=pa===undefined?0:pa==='.'?1:pa.split('/').length+1,ins=s.a.instance&&X[s.a.instance.match(/"(.+)"/)[1]],sc=s.p.script&&X[s.p.script.match(/"(.+)"/)[1]];return{ten:s.a.name,d,loai:s.a.type,ins,sc,g:(s.a.groups||'').replace(/[\[\]"]/g,''),tt:thuocTinh(s.p,X,su)}});
+ const goc=N[0],cay=N.map(n=>'    '.repeat(n.d)+n.ten+'  '+(n.ins?`(kéo ${n.ins} vào)`:n.loai===n.ten?'':`(${n.loai})`)).join('\n');
+ const ds=i=>N.filter(n=>n.tt[i].length||(!i&&n.g)).map(n=>`<li>Node <code>${E(n.ten)}</code><ul>${n.tt[i].map(x=>`<li>${x}</li>`).join('')}${!i&&n.g?`<li>Khung <b>Groups</b> (cạnh Inspector): bấm dấu cộng, thêm nhóm <code>${E(n.g)}</code></li>`:''}</ul></li>`).join('');
+ const sc=N.filter(n=>n.sc),t0=ds(0),t1=ds(1);
+ return `<div class="canh"><b>Dựng cảnh ${E(ten)}</b><ol><li>Menu <b>Scene → New Scene</b>. Bấm <b>Other Node</b>, chọn <b>${E(goc.loai)}</b>${goc.loai!==goc.ten?`, đổi tên thành <code>${E(goc.ten)}</code> (<kbd>F2</kbd>)`:''}.</li>${N.length>1?`<li>Thêm node con bằng <kbd>Ctrl+A</kbd> cho tới khi khung Scene giống cây này. Chọn đúng node cha trước khi thêm, và đặt tên đúng như trong cây:<div class="cay">${E(cay)}</div></li>`:''}<li>Lưu cảnh bằng <kbd>Ctrl+S</kbd>, tên <code>${E(ten)}</code>.</li>${t0?`<li>Bấm từng node, đặt trong Inspector:<ul>${t0}</ul></li>`:''}${sc.length?`<li>Gắn script: ${sc.map(n=>`bấm phải node <code>${E(n.ten)}</code> → <b>Attach Script</b>, đặt tên <code>${E(n.sc)}</code>, bấm Create`).join('; ')}. Nếu file đã tạo từ trước, nút Create đổi thành Load, bấm Load. Xóa nội dung có sẵn, dán code bên dưới, lưu lại.</li>`:''}${t1?`<li>Sau khi script đã lưu, Inspector mới hiện các ô này:<ul>${t1}</ul></li>`:''}</ol></div>`}
+const PH={65:'A',68:'D',87:'W',83:'S',69:'E',32:'Space',4194319:'←',4194320:'↑',4194321:'→',4194322:'↓'};
+function veDuAn(t,p){const ten=t.match(/config\/name="(.+)"/)[1],ma=t.match(/main_scene="res:\/\/(.+)"/)[1],D3=/msaa_3d/.test(t),I=[...t.matchAll(/^(\w+)=\{\n"deadzone"[^\n]*\n"events": \[(.*)\]\n\}/gm)].map(x=>[x[1],[...x[2].matchAll(/"physical_keycode":(\d+)|"button_index":(\d)/g)].map(k=>k[2]?'chuột trái':PH[k[1]])]);
+ return `<div class="canh"><b>Tạo dự án</b><ol><li>Mở Godot, bấm <b>Create</b>. Project Name: <code>${E(ten)}</code>, thư mục đặt tên <code>${p}</code>. Renderer chọn <b>Compatibility</b> (chạy được trên máy yếu và trên web). Bấm Create.</li><li>Menu <b>Project → Project Settings</b>, mục <b>Display → Window</b>: Viewport Width <code>960</code>, Viewport Height <code>540</code>, Stretch → Mode <code>canvas_items</code>.${D3?' Vào <b>Rendering → Anti Aliasing</b>: MSAA 3D chọn <code>4x</code> cho cạnh đỡ răng cưa.':''}</li>${I.length?`<li>Vẫn cửa sổ đó, thẻ <b>Input Map</b>: gõ tên hành động vào ô Add New Action, bấm Add, rồi bấm dấu cộng bên phải và nhấn phím cần gán. Tạo đủ:<div class="scroll"><table><tr><th>Hành động</th><th>Phím</th></tr>${I.map(i=>`<tr><td><code>${i[0]}</code></td><td>${i[1].map(k=>`<kbd>${k}</kbd>`).join(' ')}</td></tr>`).join('')}</table></div></li>`:''}<li>Khi chạy lần đầu bằng <kbd>F5</kbd>, Godot hỏi cảnh chính: chọn <code>${E(ma)}</code>.</li></ol></div>`}
+const to=(s,g)=>{s=E(s);if(!g)return s;return s.replace(/(&#34;.*?&#34;)|(^|[^&])(#[^\n]*)|\b(extends|func|var|const|signal|if|elif|else|for|while|in|return|match|when|await|class_name|not|and|or|continue|break|true|false|null)\b|(@\w+)/g,(a,x,p,c,k,o)=>x?`<span class="s">${x}</span>`:c?`${p}<span class="c">${c}</span>`:`<span class="k">${k||o}</span>`)};
+const veCode=(t,ten,g=1)=>`<div class="tep"><div><span>${E(ten)}</span><button type="button" data-cp>Chép</button></div><pre><code>${to(t.replace(/\n$/,''),g)}</code></pre></div>`;
+// zip không nén, đủ để Godot nhập thẳng
+const crcT=[...Array(256)].map((_,n)=>{for(let k=0;k<8;k++)n=n&1?0xedb88320^(n>>>1):n>>>1;return n>>>0});
+function zip(F){const enc=new TextEncoder,A=[],C=[];let off=0;const h=(n,l)=>[...Array(l)].map((_,i)=>n/2**(8*i)&255);
+ for(const[n,t]of Object.entries(F)){const N=enc.encode(n),D=enc.encode(t);let c=0xffffffff;for(const x of D)c=crcT[(c^x)&255]^(c>>>8);c=(c^0xffffffff)>>>0;
+  const H=[...h(20,2),...h(0,2),...h(0,2),...h(0,2),...h(0x5c21,2),...h(c,4),...h(D.length,4),...h(D.length,4),...h(N.length,2),...h(0,2)];
+  A.push(new Uint8Array([80,75,3,4,...H]),N,D);C.push(new Uint8Array([80,75,1,2,20,0,...H,0,0,0,0,0,0,0,0,0,0,...h(off,4)]),N);off+=30+N.length+D.length}
+ const cs=C.reduce((s,x)=>s+x.length,0),n=C.length/2;return new Blob([...A,...C,new Uint8Array([80,75,5,6,0,0,0,0,...h(n,2),...h(n,2),...h(cs,4),...h(off,4),0,0])],{type:'application/zip'})}
+self.taoZip=zip;const tai={save({filename,data}){const a=document.createElement('a');a.href=URL.createObjectURL(data);a.download=filename;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),6e4)}};
+
+// ---------- khung chơi thử ----------
+const may=(p,anh)=>`<div class="may"><div class="man" data-g="${p}"><img src="anh/${anh||p}.jpg" alt="Ảnh chụp game ${E(GAME[p].t)}"><button class="nut v" type="button" data-play>Chơi thử</button></div><div class="chu">${E(GAME[p].d)}</div></div>`;
+const mo=man=>{document.querySelectorAll('.man iframe').forEach(f=>{const c=f.closest('.man');f.remove();c.classList.remove('on');c.querySelectorAll('[hidden]').forEach(x=>x.hidden=false)});
+ const f=document.createElement('iframe');f.src='choi.html#'+man.dataset.g;f.title='Game '+GAME[man.dataset.g].t;f.allow='fullscreen; autoplay; gamepad';man.querySelectorAll('img,button').forEach(x=>x.hidden=true);man.classList.add('on');man.append(f);f.focus()};
+
+// ---------- các màn ----------
+const soB=i=>+i+'';let dangXem='';
+function nha(){const D=Object.keys(GAME).filter(p=>p!=='choi-chung'&&p!=='lam-quen');const xong=BO.filter(b=>dem(b.id)===b.n).length,tiep=BO.find(b=>dem(b.id)<b.n)||BO[0];
+ m.innerHTML=`<div class="hero"><div class="w"><div><h1>Học làm game, mỗi bộ ra một game chơi được</h1><p>16 bộ học liệu, từ cài phần mềm đến đưa game lên mạng. Không cần biết lập trình trước. Các game bên đây chính là sản phẩm bạn sẽ tự làm, bấm vào chơi luôn.</p><a class="nut" id="tiep" href="#bo-${tiep.id}">${xong||dem(tiep.id)?'Học tiếp':'Bắt đầu'}: ${E(tiep.t)}</a> <a class="nut t" href="#san-tap">Gõ code thử ngay</a></div><div id="tu"></div></div></div>
+ <section class="k"><div class="w"><h2>Game không chỉ chia thành 2D và 3D</h2><p>2D hay 3D chỉ là một trong năm cách chia. Cách chia quyết định bạn học gì là <b>thể loại</b>, vì mỗi thể loại có một bộ kỹ thuật riêng. Trang này lấy thể loại làm trục chính; ô vàng là phần có bộ học liệu.</p>
+ <div class="truc">${TRUC.map(([a,b])=>`<b>${a}</b><div class="the">${b.map(x=>`<span${x[0]==='*'?' class="co"':''}>${E(x.replace('*',''))}</span>`).join('')}</div>`).join('')}</div></div></section>
+ <section class="k"><div class="w"><h2>16 bộ học liệu, 4 chặng</h2><p>Học chặng 1 trước, sau đó chọn thể loại bạn thích ở chặng 2. Số giờ là ước chừng cho người mới.</p>${CHANG.map((c,i)=>`<div class="ch"><div><h3 style="margin-top:0">${E(c.t)}</h3><p>${E(c.d)}</p></div><ul class="bo">${BO.filter(b=>b.c===i).map(b=>`<li><a href="#bo-${b.id}"><span class="so">${soB(b.id)}</span><span><strong>${E(b.t)}</strong><small>${E(b.d)}</small></span><em data-td="${b.id}"></em></a></li>`).join('')}</ul></div>`).join('')}</div></section>`;
+ let chon='nhay-nhat-xu';const ve=()=>{const b=BO.find(x=>x.g===chon);$('tu').innerHTML=may(chon).replace('</div></div>',` <a href="#bo-${b.id}">Học làm game này</a></div><div class="ds">${D.map(p=>`<button type="button" data-c="${p}" aria-pressed="${p===chon}" aria-label="${E(GAME[p].t)}"><img src="anh/${p}.jpg" alt=""></button>`).join('')}</div></div>`)};
+ ve();$('tu').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(b){const x=$('tu').querySelector('.ds').scrollLeft;chon=b.dataset.c;ve();$('tu').querySelector('.ds').scrollLeft=x}});document.title='Học làm game'}
+function capNhat(){document.querySelectorAll('[data-td]').forEach(e=>{const b=BO.find(x=>x.id===e.dataset.td),n=dem(b.id);e.className=n===b.n?'x':'';e.textContent=n===b.n?'Đã xong':n?`${n}/${b.n} bước`:b.h});
+ document.querySelectorAll('input[data-i]').forEach(e=>{e.checked=da(e.dataset.b,e.dataset.i)});document.querySelectorAll('.muc a[data-i]').forEach(a=>a.classList.toggle('x',da(dangXem,a.dataset.i)))}
+async function moBo(id){const b=BO.find(x=>x.id===id);dangXem=id;let h;m.innerHTML='<div class="w" style="padding-block:40px">Đang mở bài…</div>';
+ try{h=await fetch('bo/'+id+'.html').then(r=>{if(!r.ok)throw 0;return r.text()})}catch{m.innerHTML='<div class="w" style="padding-block:40px">Chưa tải được bài này. Kiểm tra mạng rồi tải lại trang.</div>';return}
+ if(dangXem!==id)return;const t=document.createElement('article');t.innerHTML=h;
+ try{for(const x of t.querySelectorAll('x-duan')){const p=x.getAttribute('p');x.outerHTML=veDuAn((await lay(p))['project.godot'],p)}
+ for(const x of t.querySelectorAll('x-canh,x-code')){const[p,f]=x.getAttribute('f').split('/'),s=(await lay(p))[f];x.outerHTML=x.localName==='x-canh'?veCanh(s,f):veCode(s,f)}}catch(e){console.error(e)}
+ if(dangXem!==id)return;
+ t.querySelectorAll('pre:not(.tep pre)').forEach(p=>{p.outerHTML=veCode(p.textContent,p.dataset.t||'Ví dụ',p.dataset.k!=='chu')});
+ t.querySelectorAll('x-anh').forEach(x=>{const c=x.getAttribute('c');x.outerHTML=`<figure><img loading="lazy" src="anh/${x.getAttribute('s')}.jpg" alt="${E(c)}"><figcaption>${E(c)}</figcaption></figure>`});
+ const muc=[];t.querySelectorAll('section[data-b]').forEach((s,i)=>{s.className='b';s.id='buoc-'+(i+1);muc.push([s.id,s.dataset.b,i]);s.insertAdjacentHTML('afterbegin',`<header><span class="so">${i+1}</span><h2>${E(s.dataset.b)}</h2></header>`);s.insertAdjacentHTML('beforeend',`<label class="tick"><input type="checkbox" id="t-${id}-${i}" data-b="${id}" data-i="${i}">Đã xong phần này</label>`)});
+ const g=b.g&&GAME[b.g];if(g)t.insertAdjacentHTML('afterbegin',(b.g==='choi-chung'?'':may(b.g))+`<p><button class="nut v" type="button" data-zip="${b.g}" ${tai?'':'hidden'}>Tải dự án hoàn chỉnh (.zip)</button></p>`);
+ const k=BO.indexOf(b),tr=BO[k-1],sa=BO[k+1];t.insertAdjacentHTML('beforeend',`<div class="cuoi">${tr?`<a href="#bo-${tr.id}">Bộ trước: ${E(tr.t)}</a>`:'<span></span>'}${sa?`<a href="#bo-${sa.id}">Bộ sau: ${E(sa.t)}</a>`:''}</div>`);
+ m.innerHTML=`<header class="dau"><div class="w"><h1>${E(b.t)}</h1><p>${E(b.m)}</p><dl>${[['Thời gian ước chừng',b.h],['Cần học trước',b.tr],['Sản phẩm',b.sp]].map(x=>`<div><dt>${x[0]}</dt><dd>${E(x[1])}</dd></div>`).join('')}</dl></div></header><div class="w bai"><div class="muc">${muc.map(x=>`<a href="#bo-${id}" data-to="${x[0]}" data-i="${x[2]}">${x[2]+1}. ${E(x[1])}</a>`).join('')}</div></div>`;
+ m.querySelector('.bai').append(t);document.title=b.t+' · Học làm game';capNhat()}
+const HT={m,E,to,da,dat(b,i){(P.b[b]??={})[i]=Date.now();luu()}};
+const them={'tra-cuu':'Tra cứu nhanh','nguon':'Nguồn và rà soát'};
+async function di(){const h=location.hash.slice(1)||'trang-chu';document.querySelectorAll('nav a').forEach(a=>a.getAttribute('href')==='#'+h.replace(/^san-tap.*/,'san-tap')?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+ if(/^san-tap/.test(h)){dangXem=h;if(!$('ma'))scrollTo(0,0);moTap(HT,h.slice(8));return}
+ scrollTo(0,0);const b=h.match(/^bo-(\d\d)$/);if(b&&BO.some(x=>x.id===b[1]))await moBo(b[1]);else if(them[h]){dangXem=h;const t=await fetch('bo/'+h+'.html').then(r=>r.text()).catch(()=>'Chưa tải được trang này.');if(dangXem!==h)return;m.innerHTML=`<header class="dau"><div class="w"><h1>${them[h]}</h1></div></header><div class="w" style="padding-block:24px"><article>${t}</article></div>`;m.querySelectorAll('pre').forEach(p=>{p.outerHTML=veCode(p.textContent,p.dataset.t||'Ví dụ')});document.title=them[h]+' · Học làm game'}else{dangXem='';nha();capNhat()}}
+m.addEventListener('click',async e=>{const q=s=>e.target.closest(s);let b;
+ if(b=q('[data-play]'))mo(b.closest('.man'));
+ else if(b=q('[data-to]')){e.preventDefault();$(b.dataset.to).scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}
+ else if(b=q('[data-cp]')){const t=b.closest('.tep').querySelector('code');try{await navigator.clipboard.writeText(t.textContent);b.textContent='Đã chép'}catch{getSelection().selectAllChildren(t);b.textContent='Đã bôi đen, bấm Ctrl+C'}setTimeout(()=>b.textContent='Chép',2500)}
+ else if(b=q('[data-zip]')){const p=b.dataset.zip,c=b.textContent;try{await tai.save({filename:p+'.zip',data:zip(await lay(p))});b.textContent='Đã gửi file, mở Godot và bấm Import'}catch(x){b.textContent='Chưa tải được, bấm để thử lại'}setTimeout(()=>b.textContent=c,4000)}});
+m.addEventListener('change',e=>{const t=e.target;if(t.dataset.i===undefined)return;(P.b[t.dataset.b]??={})[t.dataset.i]=t.checked?Date.now():-Date.now();luu();capNhat()});
+addEventListener('hashchange',di);di();
+}</script></body></html>

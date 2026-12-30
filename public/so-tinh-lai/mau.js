@@ -1,0 +1,40 @@
+// Món mẫu lấy từ bản kế hoạch buôn bán và số liệu tra ngày 28/12/2026.
+// cau: số bán và số shop trong 30 ngày theo ShopeeAnalytics (chỉ là phần họ thu thập được).
+const TS = 'https://thitruongsi.com/list/', SA = 'https://www.shopeeanalytics.com/vn/search/market?keywords=';
+const tk = s => encodeURIComponent(s).replace(/%20/g, '+');
+const MAU = [
+  {id: 'm-day-cheo', nhom: 'day', ten: 'Dây đeo điện thoại, bán lẻ 1 dây', nganh: 'phu_kien_dt', gia_ban: 28000, gia_nhap: 6000, cuoc_ve: 500, so_cai: 1, toi_thieu: 100,
+   cau: {ban: 46372, shop: 3719}, rui_ro: [], nguon: [['https://thitruongsi.com/day-deo-dien-thoai-the-962626.html', 'Giá nhập, Tây Hồ, Hà Nội'], [SA + tk('dây đeo điện thoại'), 'Giá bán và sức mua']],
+   ghi: 'Bốn mẫu bán chạy trên Shopee có giá 24.000 đến 31.000đ. Dây đeo chéo loại tốt bán được 39.200 đến 52.260đ: thử gõ 39.200đ vào giá bán. Nơi bán sỉ ở Tây Hồ báo 6.000đ cho dây dài khi lấy 100 cái, nhưng đã hơn 3 tháng không hoạt động: gọi hỏi còn hàng trước.'},
+  {id: 'm-day-2', uoc: true, nhom: 'day', ten: 'Dây đeo điện thoại, combo 2', nganh: 'phu_kien_dt', gia_ban: 48400, gia_nhap: 6000, cuoc_ve: 500, so_cai: 2, toi_thieu: 100,
+   cau: {ban: 46372, shop: 3719}, rui_ro: [], nguon: [['https://thitruongsi.com/day-deo-dien-thoai-the-962626.html', 'Giá nhập, Tây Hồ, Hà Nội'], ['https://metric.autoshopee.com/tu-khoa/day-deo-dien-thoai/', 'Giá bán một dây']], ghi: 'Giá combo là ước tính: tìm lại ngày 29/12 vẫn chưa thấy shop nào bán combo 2 dây. Một dây đeo chéo loại tốt thì có giá bán thật, từ 39.200đ. Nơi bán sỉ ở Tây Hồ đã hơn 3 tháng không hoạt động: gọi hỏi còn hàng trước.'},
+  {id: 'm-thom', uoc: true, ten: 'Túi thơm treo tủ, combo 3', nganh: 'nha_cua', gia_ban: 39000, gia_nhap: 3000, cuoc_ve: 300, so_cai: 3, toi_thieu: 10,
+   cau: {ban: 49635, shop: 1330}, rui_ro: ['chưa rõ xuất xứ hương liệu'], nguon: [['https://thitruongsi.com/tui-thom-ne-co-nhieu-mui-nhe-tui-thom-day-rut-2520003.html', 'Giá nhập, TP.HCM, còn hàng'], [SA + tk('túi thơm'), 'Giá bán lẻ và sức mua'], ['https://chiaki.vn/tui-thom-treo-tu-quan-ao-3-goi-x-10g-huong-hong-ti856-376702', 'Giá bộ 3 gói']],
+   ghi: 'Giá bán là ước tính: trên Shopee một túi 30g loại khác bán 23.900đ, trên Chiaki bộ 3 gói 10g bán 78.900đ. Lấy từ 10 cái nên thử rất rẻ, nhưng trang bán sỉ không ghi thành phần và xuất xứ.'},
+  {id: 'm-hut', ten: 'Túi hút chân không quần áo, 5 cái', nganh: 'nha_cua', gia_ban: 85000, gia_nhap: 10000, cuoc_ve: 300, so_cai: 5, toi_thieu: 100,
+   cau: {ban: 195557, shop: 3611}, rui_ro: [], nguon: [[TS + encodeURIComponent('túi hút chân không'), 'Giá nhập, Hà Nội'], [SA + tk('túi hút chân không'), 'Giá bán và sức mua, lẫn túi đựng thực phẩm']],
+   ghi: 'Bán chạy nhưng giá sỉ 10.000đ là quá cao. Cần tìm nguồn khoảng 6.000đ một cái.'},
+  {id: 'm-op', uoc: true, ten: 'Ốp điện thoại dẻo in hình', nganh: 'phu_kien_dt', gia_ban: 39000, gia_nhap: 10500, cuoc_ve: 500, so_cai: 1, toi_thieu: 100,
+   cau: {ban: 448100, shop: 4801}, rui_ro: ['nhiều đời máy', 'dễ dính bản quyền hình'], nguon: [['https://thitruongsi.com/op-lung-hoat-hinh-deo-nhieu-hinh-1219215.html', 'Giá nhập, TP.HCM'], [SA + tk('ốp điện thoại'), 'Sức mua']],
+   ghi: 'Giá bán là ước tính. Phải ôm nhiều đời máy nên dễ tồn.'},
+  {id: 'm-kep', uoc: true, nhom: 'kep', ten: 'Kẹp tóc hoa, combo 2', nganh: 'phu_kien_tt', gia_ban: 45000, gia_nhap: 6500, cuoc_ve: 500, so_cai: 2, toi_thieu: 100,
+   cau: {ban: 1552676, shop: 15711}, rui_ro: ['hợp mốt ngắn'], nguon: [[TS + encodeURIComponent('kẹp tóc'), 'Giá nhập, Lạng Sơn'], [SA + tk('kẹp tóc'), 'Sức mua, có lẫn máy uốn tóc']], ghi: ''},
+  {id: 'm-kep-10', nhom: 'kep', ten: 'Set kẹp tóc 10 chi tiết', nganh: 'phu_kien_tt', gia_ban: 49000, gia_nhap: 19000, cuoc_ve: 500, so_cai: 1, toi_thieu: 100,
+   cau: {ban: 1552676, shop: 15711}, rui_ro: ['hợp mốt ngắn'], nguon: [[TS + encodeURIComponent('kẹp tóc'), 'Giá nhập, Lạng Sơn'], [SA + tk('kẹp tóc'), 'Sức mua, có lẫn máy uốn tóc']], ghi: ''},
+  {id: 'm-khoa', uoc: true, ten: 'Móc khóa hình dê, combo 2', nganh: 'phu_kien_tt', gia_ban: 44000, gia_nhap: 7000, cuoc_ve: 500, so_cai: 2, toi_thieu: 100,
+   cau: {ban: 10365, shop: 2554}, rui_ro: ['mất giá sau Tết', 'dễ dính bản quyền hình'], nguon: [[TS + encodeURIComponent('móc khóa'), 'Giá nhập móc khóa thường'], [SA + tk('móc khóa dê'), 'Sức mua']],
+   ghi: 'Trong 30 ngày, mỗi shop chỉ bán khoảng 4 cái móc khóa dê.'},
+  {id: 'm-nhiet', ten: 'Miếng dán giữ nhiệt, gói 10', nganh: 'suc_khoe', gia_ban: 53000, gia_nhap: 17500, cuoc_ve: 1000, so_cai: 1, toi_thieu: 50,
+   cau: {ban: 39082, shop: 449}, rui_ro: ['chỉ bán mùa lạnh', 'cần nhãn phụ và giấy tờ'], nguon: [[TS + encodeURIComponent('miếng dán giữ nhiệt'), 'Giá nhập, Lạng Sơn'], [SA + tk('miếng dán giữ nhiệt'), 'Giá bán và sức mua']],
+   ghi: 'Món mới, chưa có trong kế hoạch. Hỏi kỹ nguồn gốc và nhãn phụ tiếng Việt trước khi nhập.'},
+  {id: 'm-nen', ten: 'Nến thơm nhỏ', nganh: 'nha_cua', gia_ban: 27900, gia_nhap: 13000, cuoc_ve: 1000, so_cai: 1, toi_thieu: 30,
+   cau: {ban: 6627, shop: 80}, rui_ro: ['dễ vỡ, dễ chảy'], nguon: [['https://thitruongsi.com/nen-thom-2442366.html', 'Giá nhập, Hà Đông, Hà Nội, còn 688 cái'], [SA + tk('nến thơm mini'), 'Giá bán và sức mua, số ngày 11/11/2026']], ghi: 'Nến nhỏ bán chạy nhất trên Shopee chỉ 19.900đ, loại khác 27.900đ. Loại 69.000đ trở lên là hàng có tên tuổi hoặc hộp quà. Muốn bán được giá đó phải tự đóng thành quà tặng.'},
+  {id: 'm-tat', ten: 'Tất nữ thấp cổ, 5 đôi', nganh: 'thoi_trang', gia_ban: 47000, gia_nhap: 3800, cuoc_ve: 200, so_cai: 5, toi_thieu: 200,
+   cau: {ban: 242797, shop: 3730}, rui_ro: ['cần dấu hợp quy'], nguon: [[TS + encodeURIComponent('tất'), 'Giá nhập, Lạng Sơn'], [SA + tk('tất nữ'), 'Sức mua, gồm cả quần tất']], ghi: ''},
+  {id: 'm-ao', ten: 'Áo thun trơn', nganh: 'thoi_trang', gia_ban: 88000, gia_nhap: 40000, cuoc_ve: 2000, so_cai: 1, toi_thieu: 50, bom: .1, tra: .1,
+   cau: {ban: 111276, shop: 2259}, rui_ro: ['nhiều cỡ, dễ đổi trả', 'cần dấu hợp quy'], nguon: [[TS + encodeURIComponent('áo thun trơn'), 'Giá nhập, Bình Dương'], [SA + tk('áo thun trơn'), 'Sức mua']], ghi: ''},
+  {id: 'm-meo', uoc: true, ten: 'Đồ chơi mèo, combo 3', nganh: 'thu_cung', gia_ban: 45000, gia_nhap: 8000, cuoc_ve: 300, so_cai: 3, toi_thieu: 50,
+   cau: {ban: 20539, shop: 1309}, rui_ro: [], nguon: [[SA + tk('đồ chơi cho mèo'), 'Sức mua']], ghi: 'Cần câu mèo bán chạy nhất chỉ 10.000 đến 23.000đ một cái.'},
+  {id: 'm-gia-do', uoc: true, ten: 'Giá đỡ điện thoại, combo 2', nganh: 'phu_kien_dt', gia_ban: 38000, gia_nhap: 13000, cuoc_ve: 0, so_cai: 2, toi_thieu: 100,
+   cau: {ban: 16299, shop: 1824}, rui_ro: [], nguon: [[TS + encodeURIComponent('giá đỡ điện thoại'), 'Giá nhập'], [SA + tk('chân đỡ điện thoại để bàn'), 'Giá bán và sức mua']], ghi: 'Cước nhập chưa tính.'}
+];

@@ -1,0 +1,31 @@
+<h3>Bạn sẽ học</h3><ul><li>Vòng đời một ván: bắt đầu, chơi, thua, chơi lại</li><li>Sinh vật thể liên tục và dọn khi thừa</li><li>Va chạm bằng Area2D</li><li>Tăng độ khó theo thời gian</li></ul>
+<section data-b="Tạo dự án và hiểu cách chia việc"><x-duan p="ne-thien-thach"></x-duan>
+<p>Game gồm ba cảnh, mỗi cảnh một việc:</p><ul><li><code>player.tscn</code>: con tàu. Biết bay và biết khi nào bị trúng.</li><li><code>meteor.tscn</code>: một viên đá. Biết rơi và biết tự dọn.</li><li><code>main.tscn</code>: trọng tài. Tính điểm, thả đá, xử thua.</li></ul>
+<p>Con tàu không biết gì về điểm số. Nó chỉ phát tín hiệu <code>hit</code>, còn trọng tài quyết định thua hay không. Cách chia này giữ cho game lớn lên mà không rối.</p></section>
+<section data-b="Con tàu"><x-canh f="ne-thien-thach/player.tscn"></x-canh><x-code f="ne-thien-thach/player.gd"></x-code>
+<h3>Vì sao viết như vậy</h3><ul>
+<li><b>Area2D</b> phát hiện chồng lấn nhưng không cản nhau. Trúng đá là thua, không cần dội lại, nên Area2D là đủ.</li>
+<li>Vùng va chạm bán kính 15 <b>nhỏ hơn</b> hình vẽ. Người chơi tha thứ khi thoát hiểm trong gang tấc, và bực khi chết oan. Hầu hết game né đạn đều làm thế.</li>
+<li><code>get_vector</code> tự giới hạn độ dài bằng 1, nên bay chéo không nhanh hơn bay thẳng.</li>
+<li><code>set_deferred</code>: hàm va chạm chạy đúng lúc bộ vật lý đang tính, đổi hình va chạm khi đó sẽ báo lỗi. Lệnh này hoãn việc đổi tới lúc an toàn.</li></ul>
+<div class="thu"><b>Chạy thử</b><kbd>F6</kbd>: tàu ở góc trên bên trái, bay được, nghiêng nhẹ khi sang ngang.</div></section>
+<section data-b="Thiên thạch"><x-canh f="ne-thien-thach/meteor.tscn"></x-canh><x-code f="ne-thien-thach/meteor.gd"></x-code>
+<p>Mỗi viên đá tự tạo hình: đi quanh vòng tròn 10 bước, mỗi bước lấy bán kính ngẫu nhiên. <code>TAU</code> là một vòng tròn đầy đủ tính bằng radian. Vài dòng code cho ra vô số hình đá khác nhau, đây là dạng đơn giản nhất của sinh nội dung tự động.</p>
+<p>Đừng bỏ đoạn <code>queue_free()</code>. Không dọn thì sau vài phút có hàng trăm viên đá vô hình vẫn được tính toán.</p>
+<div class="thu"><b>Chạy thử</b><kbd>F6</kbd>: một viên đá xoay và rơi dọc mép trái. Chạy vài lần, mỗi lần một hình khác.</div></section>
+<section data-b="Trọng tài: điểm, thua, chơi lại"><x-canh f="ne-thien-thach/main.tscn"></x-canh><x-code f="ne-thien-thach/main.gd"></x-code>
+<h3>Điểm cần hiểu</h3><ul>
+<li><b>PackedScene</b> là bản khuôn. <code>instantiate()</code> đúc ra một viên đá mới, <code>add_child()</code> thả nó vào game. Đặt vị trí và tốc độ <b>trước</b> khi thả.</li>
+<li><b>Nhóm</b> <code>meteors</code> cho phép gọi tất cả đá cùng lúc để dọn khi chơi lại.</li>
+<li><b>CanvasLayer</b> giữ chữ đứng yên trên màn hình, kể cả khi sau này có camera di chuyển.</li>
+<li><b>Độ khó</b> nằm ở hai công thức: tốc độ <code>+ score * 5</code> và giãn cách <code>0.7 - score * 0.012</code>, chặn dưới ở 0,18 giây. Đây là hai con số bạn nên nghịch nhiều nhất.</li></ul>
+<div class="thu"><b>Chạy thử</b><kbd>F5</kbd>: đá rơi ngày càng dày, trúng thì hiện điểm, phím cách để chơi lại và điểm về 0.</div>
+<div class="hai"><x-anh s="ne-thien-thach" c="Đang chơi, giây thứ 14."></x-anh><x-anh s="ne-thien-thach-2" c="Màn hình thua có điểm cao nhất."></x-anh></div></section>
+<section data-b="Lỗi hay gặp, thử thách, tự kiểm tra">
+<div class="scroll"><table class="stack"><thead><tr><th>Hiện tượng</th><th>Nguyên nhân thường gặp</th></tr></thead><tbody>
+<tr><td>Không có đá, lỗi <code>instantiate</code> on null</td><td>Chưa kéo <code>meteor.tscn</code> vào ô Meteor Scene của node Main</td></tr>
+<tr><td>Bay xuyên qua đá</td><td>Thiếu CollisionShape2D hoặc ô Shape còn trống</td></tr>
+<tr><td>Vừa vào đã thua</td><td>Tàu và đá đều nằm ở (0, 0). Kiểm tra lại dòng đặt vị trí đá</td></tr>
+<tr><td>Đá che mất chữ</td><td>Label chưa nằm trong CanvasLayer HUD</td></tr></tbody></table></div>
+<h3>Thử thách</h3><ol><li><b>Dễ.</b> Thêm mạng: trúng ba lần mới thua, tàu nhấp nháy một giây sau mỗi lần trúng.</li><li><b>Vừa.</b> Thêm ngôi sao rơi, chạm vào được cộng 5 điểm. Gợi ý: nhân đôi cảnh meteor, cho vào nhóm <code>stars</code>, kiểm tra nhóm trong <code>_on_area_entered</code>.</li><li><b>Khó.</b> Lưu điểm cao nhất ra file để mở lại vẫn còn. Xem cách làm ở <a href="#bo-07">bộ 7</a>.</li></ol>
+<h3>Tự kiểm tra</h3><details><summary>Vì sao tàu phát tín hiệu mà không tự gọi game_over?</summary><p>Để cảnh tàu dùng lại được ở game khác và chạy riêng bằng F6. Nó không cần biết ai đang nghe.</p></details><details><summary>Muốn game dễ hơn cho người mới thì sửa số nào trước?</summary><p>Giãn cách giữa hai viên đá, vì nó quyết định khoảng trống để né. Tốc độ chỉ nên chỉnh sau.</p></details></section>

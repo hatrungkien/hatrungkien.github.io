@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Học ngôn ngữ Rattle</title>
+<meta name="description" content="Bộ tự học tiếng Việt về Rattle, ngôn ngữ lập trình giống Rust có chứng minh hình thức do Anthropic công bố tháng 12/2026. Trang có 13 bài với hình minh họa, hai phòng thử bấm được về hợp đồng và bất biến vòng lặp, mini test, bài thi cuối và bảng thuật ngữ. Nền xanh lá đậm, chữ trắng, lưu tiến độ học.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@700&family=Inter:wght@400;600&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#07201b);--ink:light-dark(#10201c,#e8f2ea);--mo:light-dark(#4c5f59,#a5bcb3);--ke:light-dark(#d3ded8,#24453d);--nen:light-dark(#e6f5c8,#12382f);--xanh:light-dark(#00463c,#b9dfa0);--do:light-dark(#b8331f,#ff8f7c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.62 Inter,"Segoe UI",sans-serif;overflow-x:clip}
+pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}
+code,pre{font-family:"JetBrains Mono",ui-monospace,Consolas,monospace;font-size:.88em;font-variant-ligatures:none}
+.w{max-width:1160px;margin:auto;padding-inline:20px}
+a{color:var(--xanh);text-underline-offset:3px}
+:focus-visible{outline:3px solid #ff6f59;outline-offset:2px}
+h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;font-weight:700;line-height:1.12;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,5vw,50px)}h2{font-size:clamp(24px,3vw,32px)}h3{font-size:22px;margin:38px 0 8px}
+nav{background:#00332c;color:#fff}nav .w{display:flex;overflow-x:auto}nav a{flex:none;color:#fff;text-decoration:none;padding:12px 14px;min-height:46px;font-size:15px;font-weight:600;border-bottom:4px solid transparent}nav a:first-child{margin-left:-14px}nav a[aria-current]{border-color:#ff6f59}
+.hero{background:#00463c;color:#fff;padding:40px 0 44px}.hero p{max-width:60ch;margin:14px 0 22px}
+.nut{display:inline-flex;align-items:center;min-height:46px;padding:10px 20px;background:#ff6f59;color:#1d0a06;font:600 16px/1.2 Inter,sans-serif;text-decoration:none;border:0;border-radius:4px;cursor:pointer}
+.nut.p{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+.chuoi{list-style:none;margin:34px 0 0;padding:0;display:grid;grid-template-columns:1fr 1.1fr 1fr 1.1fr 1fr 1.1fr 1fr 1.1fr 1fr;align-items:center}
+.chuoi .tram{background:#e6f5c8;color:#0c2a23;border-radius:6px;padding:16px 8px;text-align:center;font-weight:600;font-size:15px;line-height:1.25;min-height:92px;display:grid;place-content:center}
+.chuoi small{display:block;font-weight:400;font-size:13px}
+.chuoi button{width:100%;min-height:92px;background:none;border:0;color:#fff;font:600 13px/1.3 Inter,sans-serif;cursor:pointer;padding:0 4px;display:grid;align-content:center;gap:7px;border-radius:4px}
+.chuoi button i{display:block;height:8px;background:#ff6f59}.chuoi button.ok i{background:#c4ec7c}.chuoi button[aria-pressed=true]{background:#0b5f52}
+#chi{background:#0b5f52;border-radius:6px;padding:14px 18px;margin:16px 0 0;max-width:none;min-height:84px}
+.ch{display:grid;grid-template-columns:minmax(0,280px) minmax(0,1fr);gap:8px 48px;padding:34px 0 28px;border-bottom:1px solid var(--ke)}.ch p{color:var(--mo);margin:8px 0 0}
+.ds{list-style:none;margin:0;padding:0}.ds a{display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:10px;padding:13px 0;color:var(--ink);text-decoration:none;font-weight:600;font-size:18px;border-bottom:1px solid var(--ke)}.ds li:last-child a{border:0}.ds b{color:var(--do)}.ds i{font-style:normal;color:var(--mo);font-size:15px}.ds a:hover{color:var(--do)}
+.bai{padding-block:32px 52px;max-width:860px}.bai p,.bai li{max-width:72ch}.dich{font-size:20px;line-height:1.45;margin:14px 0 6px}.tt{color:var(--mo);font-size:15px;margin:0 0 8px}
+li{margin:6px 0}
+.ma{margin:16px 0;background:#00332c;color:#eef8dc;border-radius:6px;overflow:hidden}.ma div{line-height:1.35;display:flex;justify-content:space-between;align-items:center;padding-left:16px;font-size:14px;color:#b7d3c6;border-bottom:1px solid #1a5449}.ma div span{padding-block:8px}.ma button{background:none;border:0;color:#ffb3a6;font:600 15px Inter,sans-serif;min-height:44px;padding:0 16px;cursor:pointer}.ma pre{margin:0;padding:14px 16px;line-height:1.55;font-size:15px}.ma code{overflow-wrap:normal;font-size:inherit}
+.chu{background:var(--nen);padding:14px 18px;margin:20px 0;border-radius:6px}.chu p{margin:0}
+figure{margin:24px 0;padding:18px 16px 14px;border:1px solid var(--ke);border-radius:6px}figcaption{color:var(--mo);font-size:15px;margin-top:10px}
+svg{display:block;width:100%;max-width:480px;height:auto;margin:auto;font:13px Inter,sans-serif}svg text{fill:var(--ink)}
+.luong{list-style:none;margin:0;padding:0;display:flex;gap:26px;flex-wrap:wrap}.luong li{flex:1 1 120px;margin:0;position:relative;background:var(--nen);border-radius:6px;padding:12px;font-size:15px;line-height:1.35}.luong li+li::before{content:"";position:absolute;left:-19px;top:50%;border:7px solid transparent;border-left:11px solid var(--do);margin-top:-7px}.luong.roi li+li::before{display:none}.luong.roi{gap:12px}.luong .x{box-shadow:inset 0 0 0 3px var(--do)}figure h4{margin:0 0 8px;font-size:16px}figure h4:not(:first-child){margin-top:18px}
+table{border-collapse:collapse;width:100%;margin:16px 0;font-size:16px;line-height:1.45}th{text-align:left;border-bottom:3px solid var(--xanh);padding:8px 12px 6px 0}td{border-bottom:1px solid var(--ke);padding:9px 12px 9px 0;vertical-align:top}
+.cot div{display:grid;grid-template-columns:200px minmax(0,1fr) 96px;gap:12px;align-items:center;padding:5px 0;font-size:15px}.cot i{height:20px;width:max(3px,var(--p));background:var(--mo)}.cot .r i{background:#ff6f59}.cot b{text-align:right;font-variant-numeric:tabular-nums}
+.lab{background:var(--nen);border-radius:6px;padding:18px;margin:22px 0}.lab label{display:block;font-weight:600;font-size:15px;margin-bottom:12px}select{display:block;width:100%;min-height:46px;font:16px Inter,sans-serif;color:var(--ink);background:var(--bg);border:2px solid var(--xanh);border-radius:4px;padding:6px 10px;margin-top:4px}
+.o{display:flex;gap:8px;margin:12px 0}.o span{flex:1;max-width:84px;text-align:center;padding:12px 4px;background:var(--bg);border:2px solid var(--xanh);border-radius:4px;font-weight:600}.o .qua{opacity:.4}.o .nay{border-color:#ff6f59;border-width:4px;padding:10px 2px}
+.hoi{border-top:4px solid var(--xanh);margin-top:40px;padding-top:20px}fieldset{border:0;padding:0;margin:24px 0}legend{font-weight:600;font-size:18px;padding:0;margin-bottom:8px}
+.op{display:block;width:100%;text-align:left;font:16px/1.4 Inter,sans-serif;color:var(--ink);background:var(--bg);border:2px solid var(--ke);border-radius:4px;padding:11px 14px;min-height:46px;margin:6px 0;cursor:pointer}.op:hover:enabled{border-color:var(--xanh)}.op:disabled{cursor:default}.op.d{border-color:var(--xanh);background:var(--nen);font-weight:600}.op.s{border-color:var(--do);text-decoration:line-through}
+.cu{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+dl{columns:2;column-gap:48px}dl div{break-inside:avoid;padding:9px 0;border-bottom:1px solid var(--ke)}dt{font-weight:600}dd{margin:0}
+footer{background:#00463c;color:#fff;padding:16px 0;font-size:15px}
+@media(max-width:860px){.ch{grid-template-columns:minmax(0,1fr)}dl{columns:1}.chuoi{grid-template-columns:minmax(0,1fr)}.chuoi .tram{min-height:0;padding:10px}.chuoi button{min-height:56px;grid-template-columns:8px auto;justify-content:center;align-items:center;gap:14px;font-size:15px;text-align:left}.chuoi button i{width:8px;height:44px}}
+@media(max-width:600px){.luong{flex-direction:column}.luong li{flex:none}.luong li+li::before{left:50%;top:-18px;margin:0 0 0 -7px;border:7px solid transparent;border-top:11px solid var(--do)}.cot div{grid-template-columns:1fr auto}.cot i{grid-column:1/-1;grid-row:2;height:12px}
+table{font-size:16px}.stack thead{display:none}.stack tr{display:block;padding-block:10px;border-bottom:1px solid var(--ke)}.stack td{display:block;border:0;padding:2px 0}.stack td:first-child{font-weight:600}}
+</style><link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20100%20100%27%3E%3Ctext%20y%3D%27.9em%27%20font-size%3D%2790%27%3E%F0%9F%94%97%3C/text%3E%3C/svg%3E"><style>.ve-ideas{flex:none;align-self:center;display:inline-flex;align-items:center;justify-content:center;min-width:40px;min-height:44px;font-size:20px;line-height:1;text-decoration:none;}</style></head><body>
+<nav aria-label="Chính"><div class="w"><a class="ve-ideas" href="/ideas/" aria-label="Quay về Ideas" title="Quay về Ideas">←</a><a href="#muc-luc">Mục lục</a><a href="#thi">Bài thi</a><a href="#thuat-ngu">Thuật ngữ</a><a href="#nguon">Nguồn và rà soát</a></div></nav>
+<main id="m"></main>
+<footer><div class="w">Bám theo Rattle commit 3237c14, đọc ngày 28/12/2026. <span id="db">Tiến độ lưu trên máy này.</span></div></footer>
+
+<template id="t-b1">
+<h3>Vấn đề mà Rattle muốn giải</h3>
+<p>AI viết code nhanh hơn người đọc kịp. Khi một ngày có hàng nghìn dòng mới, chỗ nghẽn không còn là gõ code mà là <b>biết chắc code đó đúng</b>. Rattle chuyển phần kiểm tra đó cho máy.</p>
+<figure><h4>Cách làm quen thuộc</h4><ol class="luong"><li>AI viết code</li><li class="x">Người đọc từng dòng, đây là chỗ nghẽn</li><li>Chạy thật</li></ol><h4>Cách của Rattle</h4><ol class="luong"><li>Người đọc và duyệt hợp đồng ngắn</li><li>AI viết code và bằng chứng</li><li>Máy kiểm bằng chứng, sai là không build</li></ol><figcaption>Con người chuyển từ đọc cách làm sang đọc lời hứa.</figcaption></figure>
+<h3>Rattle là gì</h3>
+<p>Rattle là ngôn ngữ lập trình hệ thống có cú pháp giống Rust, do Anthropic đưa lên GitHub ngày 17/12/2026. Mỗi hàm có thể mang theo một <b>hợp đồng</b> nói rõ nó hứa điều gì. Trình biên dịch đòi bằng chứng rằng hàm giữ lời hứa.</p>
+<p>README nêu ba mục tiêu:</p>
+<ul><li><b>Đúng đắn:</b> kiểm chứng xuống tận từng byte của file chạy.</li><li><b>Biên dịch nhanh:</b> bản debug nhanh hơn Rust 10 lần, sửa xong có file chạy mới trong dưới 100 mili giây.</li><li><b>Chạy nhanh:</b> đủ sức làm việc tầng thấp như Rust, tối ưu cạnh tranh với LLVM O3.</li></ul>
+<h3>Rattle có thay Rust không?</h3>
+<p>Chưa. Kho mã ghi rõ đây là bản nghiên cứu, không được bảo trì, không nhận đóng góp, chưa kiểm toán bảo mật và không nên dùng để triển khai. Ba mục tiêu ở trên là mục tiêu, không phải kết quả đã chứng tỏ hết. <a href="#b11">Bài 11</a> có số đo của người ngoài.</p>
+<div class="chu"><p><b>Nghĩ thêm.</b> Nếu AI viết cả code lẫn bằng chứng, việc gì vẫn phải là của con người?</p></div>
+</template>
+
+<template id="t-b2">
+<h3>Ba mức tin tưởng</h3>
+<figure><svg viewBox="0 0 360 158" role="img" aria-label="Test phủ vài điểm, kiểu dữ liệu loại một loại lỗi, chứng minh phủ mọi đầu vào"><g stroke="var(--xanh)" stroke-width="2" fill="none"><rect x="6" y="6" width="104" height="104"/><rect x="128" y="6" width="104" height="104"/><rect x="250" y="6" width="104" height="104" fill="var(--nen)"/></g><g fill="#ff6f59"><circle cx="28" cy="32" r="5"/><circle cx="72" cy="24" r="5"/><circle cx="54" cy="66" r="5"/><circle cx="90" cy="84" r="5"/><circle cx="24" cy="92" r="5"/></g><rect x="129" y="58" width="102" height="51" fill="var(--nen)"/><g text-anchor="middle"><text x="58" y="130" font-weight="600">Test</text><text x="58" y="148">vài điểm</text><text x="180" y="130" font-weight="600">Kiểu dữ liệu</text><text x="180" y="148">một loại lỗi</text><text x="302" y="130" font-weight="600">Chứng minh</text><text x="302" y="148">mọi đầu vào</text></g></svg><figcaption>Ô vuông là mọi đầu vào có thể có. Test chấm vài điểm, chứng minh phủ kín, nhưng chỉ với điều được phát biểu.</figcaption></figure>
+<ul><li><b>Test</b> chạy thử vài đầu vào. Hàm nhận hai số <code>u32</code> có 2<sup>64</sup> cặp đầu vào, không ai thử hết.</li><li><b>Kiểu dữ liệu</b> loại bỏ cả một loại lỗi. Rust chặn dùng bộ nhớ đã giải phóng, nhưng không biết bạn tính sai tiền.</li><li><b>Chứng minh</b> lập luận cho mọi đầu vào cùng lúc, giống chứng minh tổng hai số chẵn là số chẵn mà không cần thử từng cặp.</li></ul>
+<h3>Một lỗi mà test dễ bỏ lọt</h3>
+<p>Ví dụ này lấy từ bài đo của Rumen Dimov: hàm Rust trừ tiền giảm giá, đơn vị cent, mức giảm tính bằng phần vạn.</p>
+<pre data-t="Rust, có lỗi">price_cents - ((price_cents as u64 * discount_bps as u64) / 10000) as u32</pre>
+<p>Với giá 10.000 cent và mức giảm 12.000 phần vạn, tức 120%, phép tính là 10.000 trừ 12.000. Số <code>u32</code> không có âm nên bản tối ưu quay vòng thành <b>4.294.965.296</b> cent. Test ban đầu vẫn qua vì không ai thử mức trên 100%.</p>
+<p>Trong Rattle, dấu trừ tự sinh câu hỏi "có chắc không âm không?". Chưa trả lời được thì không build được. Bạn buộc phải viết ra điều kiện còn thiếu: mức giảm không quá 10.000.</p>
+<div class="chu"><p><b>Nghĩ thêm.</b> Trong code bạn viết gần đây, giả định nào chỉ nằm trong đầu bạn mà không nằm trong code?</p></div>
+</template>
+
+<template id="t-b3">
+<h3>Đường đi của một chương trình</h3>
+<figure><ol class="luong"><li><b>Nguồn</b><br>file <code>.rt</code> kèm hợp đồng</li><li><b>MIR</b><br>dạng trung gian, đơn giản hơn nguồn</li><li><b>Mục tiêu</b><br>những điều phải chứng minh</li><li><b>AnTT</b><br>kiểm từng bằng chứng</li><li><b>File chạy</b><br>byte x86</li></ol><figcaption>Bằng chứng nói về MIR. Phần sau của trình biên dịch có định lý riêng rằng byte x86 giữ đúng nghĩa của MIR.</figcaption></figure>
+<p><b>MIR</b> là bản dịch trung gian, mượn ý từ Rust: các biểu thức lồng nhau được tách thành bước nhỏ, dễ lập luận. Bộ kiểm mượn (borrow checker) tự lo phần lớn chuyện bộ nhớ. Phần còn lại trở thành <b>mục tiêu</b> (goal) cho bạn hoặc AI chứng minh.</p>
+<h3>Mắt xích nào thật sự được chứng minh?</h3>
+<table class="stack"><thead><tr><th>Mắt xích</th><th>Tình trạng</th></tr></thead><tbody><tr><td>Hợp đồng đúng ý bạn</td><td>Chỉ con người xác nhận được</td></tr><tr><td>Nguồn dịch sang MIR</td><td>Được tin, chưa chứng minh. Đã biết có lỗi dịch sai âm thầm</td></tr><tr><td>MIR thỏa hợp đồng</td><td>Đã chứng minh, AnTT kiểm</td></tr><tr><td>MIR thành byte x86</td><td>Đã chứng minh, nếu không gọi mã ngoài</td></tr><tr><td>Mô hình x86 và Linux khớp máy thật</td><td>Đã thử nghiệm, chưa chứng minh</td></tr></tbody></table>
+<h3>Ba phần trong kho mã</h3>
+<ul><li><code>rattle/</code>: trình biên dịch, thư viện, ví dụ.</li><li><code>antt/</code>: AnTT, trợ lý chứng minh tương tự Lean hay Agda. Hợp đồng và bằng chứng viết bằng thứ này.</li><li><code>x86-model/</code>: mô tả toán học của bộ xử lý x86 và tiến trình Linux. Mô hình này khởi động được Linux và chạy được GCC, Python, Doom.</li></ul>
+<h3>Trình biên dịch tự dịch chính nó</h3>
+<p>Trình biên dịch Rattle viết bằng Rattle. Lần đầu, AnTT chạy một trình biên dịch nhỏ để dịch bản thật. Sau đó bản thật tự dịch lại nhiều lần, hai lần cuối phải giống nhau từng byte. Dù vậy, file chạy <code>rattle</code> cuối cùng <b>không</b> được kiểm chứng, vì nó liên kết với AnTT và được build không kèm bằng chứng.</p>
+<div class="chu"><p><b>Nghĩ thêm.</b> Vì sao chứng minh tới tận byte lại có giá trị hơn chứng minh ở mức nguồn rồi tin LLVM?</p></div>
+</template>
+
+<template id="t-b4">
+<h3>Phần giống Rust</h3>
+<p>Quyền sở hữu, mượn <code>&amp;</code> và <code>&amp;mut</code>, struct, enum, so khớp mẫu, generic, trait, closure và <code>async</code> đều có. Bạn có thể bắt đầu gần như viết Rust, nhờ <b>phương ngữ Rust</b>: dùng file <code>.rs</code> hoặc dòng <code>#![dialect(Rust)]</code>.</p>
+<pre data-t="Từ hướng dẫn chính thức">fn normalize(word: &amp;str) -> String {
+    word.chars()
+        .filter(|c| c.is_alphabetic())
+        .collect::&lt;String>()
+        .to_lowercase()
+}</pre>
+<p>Hàm này không có hợp đồng và không cần bằng chứng viết tay. Rattle vẫn chứng minh nó an toàn bộ nhớ. Nhưng chỉ vậy: hàm vẫn có thể dừng đột ngột, chạy mãi hoặc trả kết quả sai.</p>
+<h3>Khác biệt 1: toán tử đòi bằng chứng</h3>
+<figure><h4>Rust: <code>a[i]</code></h4><ol class="luong"><li>Build, không hỏi gì</li><li class="x">Lúc chạy, mỗi lần đều kiểm <code>i</code></li><li>Sai thì panic</li></ol><h4>Rattle: <code>a[i]</code></h4><ol class="luong"><li class="x">Lúc build, đòi bằng chứng <code>i</code> hợp lệ</li><li>Lúc chạy, đọc thẳng</li></ol><figcaption>Việc kiểm tra dời từ lúc chạy sang lúc build. Vì vậy code vừa an toàn vừa bỏ được phép kiểm.</figcaption></figure>
+<table class="stack"><thead><tr><th>Bạn viết</th><th>Phải chứng minh</th></tr></thead><tbody><tr><td><code>a + b</code>, <code>a - b</code>, <code>a * b</code></td><td>Không tràn số</td></tr><tr><td><code>a / b</code>, <code>a % b</code></td><td>Số chia khác 0 và thương không tràn</td></tr><tr><td><code>a[i]</code></td><td>Chỉ số nằm trong mảng</td></tr><tr><td><code>n as u8</code></td><td>Số vừa với kiểu đích</td></tr><tr><td>Phép tính <code>f32</code>, <code>f64</code></td><td>Kết quả không phải NaN</td></tr></tbody></table>
+<p>Nếu muốn quay vòng khi tràn, hãy nói thẳng bằng <code>wrapping_add</code>. Trong phương ngữ Rust, tràn số và chỉ số sai sẽ panic thay vì đòi bằng chứng.</p>
+<h3>Khác biệt 2: kiểu tuyến tính</h3>
+<p>Mặc định, một giá trị phải được <b>dùng đúng một lần</b>. Để nó tự hết phạm vi là lỗi biên dịch. Muốn thoải mái như Rust, hãy khai báo:</p>
+<pre data-t="Từ hướng dẫn chính thức">#[derive(Drop)]
+struct Pause {
+    is_over: bool,
+}</pre>
+<ul><li><b>Tuyến tính</b> (mặc định): phải dùng, không được bỏ quên. Hợp với kết nối hay giao dịch cần đóng.</li><li><b><code>Drop</code></b>: được bỏ, giống phần lớn kiểu Rust.</li><li><b><code>Copy</code></b>: được bỏ và được nhân bản.</li></ul>
+<h3>Khác biệt 3: panic là chết hẳn</h3>
+<p>Không có cuộn ngăn xếp. Panic kết thúc tiến trình ngay bằng tín hiệu <code>SIGILL</code> và không chạy hàm hủy nào. Tràn ngăn xếp dừng bằng <code>SIGTRAP</code>.</p>
+<h3>Thứ còn thiếu</h3>
+<p>Chưa có macro thủ tục, <code>union</code>, <code>static mut</code>, script build và trình quản lý gói. Dự án dùng Bazel, không dùng Cargo.</p>
+<div class="chu"><p><b>Nghĩ thêm.</b> Trong driver bạn từng viết, tài nguyên nào nên là kiểu tuyến tính để không ai quên trả lại?</p></div>
+</template>
+
+<template id="t-b5">
+<h3>Hợp đồng là gì</h3>
+<figure><svg viewBox="0 0 360 212" role="img" aria-label="Bên gọi chứng minh requires, thân hàm chứng minh ensures"><g fill="var(--nen)"><rect x="95" y="6" width="170" height="40" rx="5"/><rect x="95" y="86" width="170" height="40" rx="5"/><rect x="95" y="166" width="170" height="40" rx="5"/></g><g stroke="#ff6f59" stroke-width="3"><path d="M180 46v32"/><path d="M180 126v32"/></g><g fill="#ff6f59"><path d="M173 76h14l-7 10z"/><path d="M173 156h14l-7 10z"/></g><g text-anchor="middle" font-weight="600"><text x="180" y="31">Bên gọi hàm</text><text x="180" y="111">Thân hàm</text><text x="180" y="191">Bên gọi nhận kết quả</text></g><text x="192" y="70">requires: bên gọi lo</text><text x="192" y="150">ensures: thân hàm lo</text></svg><figcaption>Thân hàm được tin vào <code>requires</code>. Đổi lại, bên gọi được tin vào <code>ensures</code>.</figcaption></figure>
+<pre data-t="Hàm max, từ hướng dẫn chính thức">#[total]
+pub fn max(x: u8, y: u8) -> u8
+    ensures { result ≡ specs.larger x y }
+{
+    if x &lt; y { y } else { x }
+}</pre>
+<ul><li>Phần trong ngoặc nhọn là mệnh đề AnTT. Nó <b>không bao giờ chạy</b> và không tốn thời gian lúc chạy.</li><li><code>result</code> là giá trị trả về, <code>≡</code> là bằng nhau.</li><li><code>specs.larger</code> là định nghĩa toán học do bạn viết trong thư mục <code>specs/</code>.</li></ul>
+<h3>requires bỏ được phép kiểm lúc chạy</h3>
+<pre data-t="Truy cập Vec, từ README">#[total]
+pub fn at(&amp;self, index: usize) -> &amp;T
+    requires { index &lt; length self.now }
+    ensures { specs.IsAt self.now index result.now }
+{
+    unsafe { &amp;*self.buffer.as_ptr().add(index) }
+}</pre>
+<p>Có <code>unsafe</code> mà vẫn được chứng minh an toàn, vì mọi bên gọi đã phải chứng minh chỉ số hợp lệ.</p>
+<h3>Trước và sau khi thay đổi</h3>
+<ul><li><code>x.now</code>: giá trị mà <code>&amp;</code> đang trỏ tới.</li><li><code>x.old</code>, <code>x.new</code>: giá trị của <code>&amp;mut</code> trước khi gọi và khi mượn xong.</li></ul>
+<pre data-t="push thêm một phần tử vào cuối">pub fn push(&amp;mut self, value: T)
+    ensures { self.new ≡ self.old ++ [ value ] }</pre>
+<h3>Các nhãn mức độ</h3>
+<table class="stack"><thead><tr><th>Nhãn</th><th>Hứa gì</th></tr></thead><tbody><tr><td>Không ghi gì</td><td>Không có hành vi bất định, không tự ý vào ra. Vẫn có thể panic hay chạy mãi</td></tr><tr><td><code>#[never_panics]</code></td><td>Không panic</td></tr><tr><td><code>#[total]</code></td><td>Không panic và chắc chắn kết thúc. Vì vậy không được vào ra</td></tr><tr><td><code>#[unconfined]</code></td><td>Được thoát và vào ra, ví dụ <code>println!</code></td></tr></tbody></table>
+<h3>Thử: hợp đồng yếu để lọt code sai</h3>
+<div class="lab" id="lab1"><label for="l-than">Thân hàm<select id="l-than"><option value="0">if x &lt; y { y } else { x }</option><option value="1">if x &lt; y { x } else { y }</option><option value="2">y</option><option value="3" selected>255</option></select></label><label for="l-hd">Hợp đồng<select id="l-hd"><option value="0">Kết quả bằng số lớn hơn</option><option value="1" selected>Kết quả không nhỏ hơn x và y</option><option value="2">Kết quả không nhỏ hơn x</option></select></label><p id="l-kq" aria-live="polite"></p><p class="tt">Trang này thử hết 65.536 cặp số u8 ngay trên máy bạn. Đó là cách mô phỏng cho dễ hiểu, còn Rattle dùng chứng minh.</p></div>
+<div class="chu"><p><b>Nghĩ thêm.</b> Hợp đồng đầy đủ của hàm sắp xếp là gì? Chỉ nói "kết quả tăng dần" thì hàm trả danh sách rỗng cũng đạt.</p></div>
+</template>
+
+<template id="t-b6">
+<h3>Vì sao cần thêm một ngôn ngữ nữa</h3>
+<p>Rattle mô tả <b>cách làm</b>. AnTT mô tả <b>điều đúng</b> và bằng chứng của nó. Trong AnTT, mệnh đề là một kiểu, còn bằng chứng là một giá trị thuộc kiểu đó. Kiểm bằng chứng vì thế chính là kiểm kiểu.</p>
+<h3>Đọc một định nghĩa</h3>
+<pre data-t="specs/Lib.antt, từ hướng dẫn chính thức">from Prim.Native.Nat use ℕ
+from native.Bool use ltb
+from std.Bool use cond
+
+abbrev pub larger : ℕ → ℕ → ℕ
+larger x y = cond (ltb x y) y x</pre>
+<figure><svg viewBox="0 0 360 178" role="img" aria-label="Cây biểu thức cond với ba nhánh"><g stroke="var(--xanh)" stroke-width="2"><path d="M180 40L64 92M180 40v52M180 40l116 52"/></g><g fill="var(--nen)"><rect x="135" y="6" width="90" height="36" rx="5"/><rect x="14" y="90" width="100" height="36" rx="5"/><rect x="140" y="90" width="80" height="36" rx="5"/><rect x="256" y="90" width="80" height="36" rx="5"/></g><g text-anchor="middle"><g font-weight="600"><text x="180" y="29">cond</text><text x="64" y="113">ltb x y</text><text x="180" y="113">y</text><text x="296" y="113">x</text></g><text x="64" y="148">x nhỏ hơn y?</text><text x="180" y="148">nếu đúng</text><text x="296" y="148">nếu sai</text></g></svg><figcaption>Gọi hàm không cần ngoặc: <code>cond a b c</code> đọc như <code>cond(a, b, c)</code>.</figcaption></figure>
+<ul><li>Dòng <code>larger : ℕ → ℕ → ℕ</code> là kiểu: nhận hai số tự nhiên, trả một số tự nhiên.</li><li><code>abbrev</code> cho phép bằng chứng mở tên này ra để nhìn định nghĩa bên trong.</li></ul>
+<h3>Bảng ký hiệu đủ để đọc hợp đồng</h3>
+<table><thead><tr><th>Ký hiệu</th><th>Nghĩa</th></tr></thead><tbody><tr><td><code>≡</code></td><td>bằng nhau</td></tr><tr><td><code>×</code></td><td>và</td></tr><tr><td><code>⊎</code></td><td>hoặc</td></tr><tr><td><code>→</code></td><td>suy ra, hoặc kiểu hàm</td></tr><tr><td><code>ℕ</code>, <code>ℤ</code></td><td>số tự nhiên, số nguyên</td></tr><tr><td><code>λ n. n</code></td><td>hàm ẩn danh, như <code>|n| n</code></td></tr><tr><td><code>x ∷ rest</code></td><td>danh sách có đầu là <code>x</code></td></tr><tr><td><code>++</code></td><td>nối danh sách</td></tr></tbody></table>
+<h3>Con số trong hợp đồng là số toán học</h3>
+<p>Một <code>u8</code> hiện ra trong hợp đồng dưới dạng số tự nhiên, một <code>Vec</code> là danh sách. Ở đó 200 + 100 bằng 300, không tràn. Phần "có vừa 8 bit không" được tách thành mục tiêu riêng.</p>
+<div class="chu"><p><b>Nghĩ thêm.</b> Định nghĩa <code>larger</code> gần giống hệt thân hàm <code>max</code>. Khi hai bên giống nhau, bằng chứng còn cho bạn biết thêm điều gì? Với hàm giải nén thì sao?</p></div>
+</template>
+
+<template id="t-b7">
+<h3>Từ hàm tới mục tiêu</h3>
+<p>Khi build <code>max</code>, trình biên dịch để lại đúng một mục tiêu: giá trị trả về thỏa <code>ensures</code>. Hàm có một <code>if</code> nên ta xét hai trường hợp.</p>
+<figure><svg viewBox="0 0 360 206" role="img" aria-label="Chứng minh max chia hai nhánh"><g stroke="#ff6f59" stroke-width="3"><path d="M180 44L88 88M180 44l92 44M88 126v26M272 126v26"/></g><g fill="var(--nen)"><rect x="80" y="6" width="200" height="38" rx="5"/><rect x="8" y="88" width="160" height="38" rx="5"/><rect x="192" y="88" width="160" height="38" rx="5"/><rect x="8" y="152" width="160" height="48" rx="5"/><rect x="192" y="152" width="160" height="48" rx="5"/></g><g text-anchor="middle"><text x="180" y="30" font-weight="600">result ≡ larger x y</text><text x="88" y="112">x nhỏ hơn y</text><text x="272" y="112">x không nhỏ hơn y</text><text x="88" y="172">trả y, larger là y</text><text x="272" y="172">trả x, larger là x</text><g font-weight="600"><text x="88" y="191">khớp</text><text x="272" y="191">khớp</text></g></g></svg><figcaption>Bằng chứng đi theo đúng hình dạng của code: một <code>if</code>, hai nhánh.</figcaption></figure>
+<h3>Bằng chứng viết ra</h3>
+<pre data-t="proofs/Lib.antt, từ hướng dẫn chính thức">from RattleGenerated.Prelude use ThisTarget
+mod proofs ⦃this_target : ThisTarget⦄ where
+
+use Rattle.a.crate.needs as needs
+from std.Logic use inl, inr
+
+pub max {𝓁} : needs.max-needs {𝓁}
+max = record { returns = λ known. elim known.if-x-y.branch [ inl way ↦ grind_qf | inr way ↦ grind_qf ] }</pre>
+<ol><li>Hai dòng đầu là khuôn mẫu, file nào cũng vậy. Chữ <code>a</code> trong <code>Rattle.a.crate.needs</code> là tên crate.</li><li><code>needs.max-needs</code> là bản ghi do trình biên dịch sinh ra, mỗi mục tiêu một trường. Chứng minh giống như điền đủ các trường của một struct.</li><li><code>known</code> chứa những điều đã biết, ví dụ <code>if</code> đã rẽ nhánh nào.</li><li><code>elim</code> giống <code>match</code>: mỗi nhánh một vế.</li><li><code>grind_qf</code> là <b>chiến thuật</b> tự giải các đẳng thức và số học đơn giản.</li></ol>
+<h3>Vòng làm việc hằng ngày</h3>
+<figure><ol class="luong"><li>Đặt dấu <code>?</code> vào chỗ chưa biết</li><li>Build, đọc xem nó cần gì</li><li>Điền một bước, thử lại</li><li>Hết <code>?</code> là xong</li></ol><figcaption>Dấu <code>?</code> là cách hỏi máy: "ở đây tôi còn thiếu điều gì?"</figcaption></figure>
+<p>Nhiều mục tiêu đủ dễ để máy tự làm. Thêm dòng này, chiến thuật mặc định sẽ thử mọi mục tiêu bạn chưa chứng minh:</p>
+<pre data-t="Chiến thuật mặc định">pub from Rattle.core.specs.Lemmas.Auto use auto as default_tactic</pre>
+<h3>Nhắc máy một sự thật ở giữa hàm</h3>
+<pre data-t="prove! không chạy lúc chương trình chạy">let (left, right) = (a / 2, b / 2);
+prove! { left + right &lt; 256 };
+left + right</pre>
+<p>Với <code>a</code>, <code>b</code> kiểu <code>u8</code>, mỗi nửa tối đa là 127, tổng tối đa 254. Dòng <code>prove!</code> thêm một mục tiêu nhỏ, và các mục tiêu sau dùng lại được qua <code>known.prove</code>.</p>
+<div class="chu"><p><b>Nghĩ thêm.</b> Bằng chứng do AI viết có thể rất khó đọc. Vì sao điều đó ít đáng lo hơn code khó đọc?</p></div>
+</template>
+
+<template id="t-b8">
+<h3>Vì sao vòng lặp khó</h3>
+<p>Máy không biết vòng lặp chạy bao nhiêu lần. Vì vậy ta đưa ra một câu <b>đúng ở mọi lượt</b>, gọi là <b>bất biến</b>. Nếu nó đúng lúc đầu và mỗi lượt đều giữ cho nó đúng, thì lúc kết thúc nó vẫn đúng.</p>
+<pre data-t="Đếm số vượt ngưỡng, từ tài liệu tham chiếu">#[total]
+fn count_above(readings: &amp;[u32], limit: u32) -> usize
+    ensures { result ≡ specs.above limit readings.now }
+{
+    let mut count = 0;
+    for &amp;x in readings {
+        if x > limit {
+            count += 1;
+        }
+    }
+    count
+}</pre>
+<pre data-t="specs: định nghĩa toán học của việc đếm">abbrev pub above : ℕ → List ℕ → ℕ
+above _ [] = 0
+above limit (x ∷ rest) = cond (ltb limit x) 1 0 + above limit rest</pre>
+<p>Đọc là: danh sách rỗng thì 0. Còn lại thì cộng 1 nếu phần tử đầu vượt ngưỡng, rồi đếm tiếp phần sau.</p>
+<h3>Bấm từng lượt để thấy bất biến</h3>
+<div class="lab" id="lab2"><b>Ngưỡng là 5</b><div class="o" id="v-o"></div><p id="v-kq" aria-live="polite"></p><button class="nut" type="button" id="v-b">Chạy một lượt</button></div>
+<h3>Viết bất biến cho Rattle</h3>
+<pre data-t="Phần chính của proofs/Invariants.antt">abbrev pub count_above {𝓁} : count_above-given {𝓁, _}
+count_above = record {
+  loop-x = λ now. (now.count + above now.limit now.x-iterator ≡ above now.limit now.readings.now) × (now.count + length now.x-iterator ≤ length now.readings.now);
+}</pre>
+<ul><li><code>loop-x</code>: vòng lặp được đặt tên theo biến <code>x</code> của nó.</li><li><code>now.x-iterator</code>: phần danh sách <b>chưa đọc</b>.</li><li>Vế đầu: số đã đếm cộng số còn phải đếm luôn bằng tổng. Khi hết danh sách, vế này thành đúng <code>ensures</code>.</li><li>Vế sau: số đếm cộng số phần tử còn lại không vượt độ dài. Nhờ vậy <code>count += 1</code> không tràn.</li></ul>
+<h3>Còn chuyện vòng lặp có dừng không?</h3>
+<p>Vòng <code>for</code> trên danh sách đi hết là dừng. Với vòng lặp khác, <code>#[total]</code> cần thêm một <b>thước đo</b>: con số tự nhiên giảm sau mỗi lượt. Số tự nhiên không giảm mãi được nên vòng lặp phải dừng.</p>
+<pre data-t="Ví dụ một thước đo">loop-index-measure = λ now. length now.bytes - now.index</pre>
+<div class="chu"><p><b>Nghĩ thêm.</b> Tìm bất biến cho vòng lặp tính tổng một mảng. Gợi ý: tổng đã cộng, tổng còn lại và tổng tất cả liên hệ thế nào?</p></div>
+</template>
+
+<template id="t-b9">
+<h3>Bất biến của kiểu</h3>
+<p>Có những struct chỉ đúng khi các trường thỏa điều kiện. Rattle cho gắn điều kiện đó vào kiểu bằng trường <code>ghost</code>, tức là chỉ tồn tại trong bằng chứng.</p>
+<pre data-t="Số chẵn, từ hướng dẫn chính thức">use std::marker::Model;
+
+#[derive(Drop)]
+pub struct Even {
+    n: u8,
+    ghost even: { n % 2 ≡ 0 },
+}
+
+impl Model for Even {
+    ghost Value = { ℕ };
+    ghost Even = { λ n. n };
+}
+
+impl Even {
+    #[total]
+    pub fn new() -> Even
+        ensures { result ≡ 0 }
+    {
+        Even { n: 0 }
+    }
+}</pre>
+<figure><svg viewBox="0 0 360 150" role="img" aria-label="Trường n trong bộ nhớ, bất biến even, và số tự nhiên trong hợp đồng"><g fill="var(--nen)"><rect x="6" y="36" width="96" height="60" rx="5"/><rect x="258" y="36" width="96" height="60" rx="5"/></g><rect x="132" y="22" width="96" height="88" rx="5" fill="none" stroke="#ff6f59" stroke-width="3" stroke-dasharray="7 5"/><g stroke="var(--xanh)" stroke-width="3"><path d="M102 66h28M228 66h28"/></g><g text-anchor="middle"><g font-weight="600"><text x="54" y="62">n: u8</text><text x="180" y="62">n chẵn</text><text x="306" y="62">một ℕ</text></g><text x="54" y="82">1 byte</text><text x="180" y="82">bất biến</text><text x="306" y="82">mô hình</text><text x="54" y="136">trong bộ nhớ</text><text x="180" y="136">chỉ khi build</text><text x="306" y="136">trong hợp đồng</text></g></svg><figcaption>Trường <code>ghost</code> không chiếm byte nào. Nó là điều mọi người dùng <code>Even</code> được phép tin.</figcaption></figure>
+<ul><li><b>Ai tạo hay sửa</b> một <code>Even</code> phải chứng minh nó chẵn.</li><li><b>Ai cầm</b> một <code>Even</code> được dùng luôn điều đó.</li><li><b>Mô hình</b> (<code>Model</code>) nói hợp đồng nhìn kiểu này như thế nào. Nhờ coi <code>Even</code> là một số, ta viết được <code>result ≡ 0</code>.</li></ul>
+<h3>Vì sao mô hình quan trọng</h3>
+<p>Bảng băm bên trong rất rối, nhưng với người dùng nó chỉ là ánh xạ từ khóa sang giá trị. Mô hình cho phép hợp đồng nói bằng ngôn ngữ đơn giản đó, còn sự rối rắm nằm lại trong bằng chứng.</p>
+<h3>Bước khó hơn: con trỏ thô</h3>
+<p>Code dùng con trỏ thô cần bằng chứng viết tay theo <b>logic tách biệt</b> (separation logic), tức là lập luận rằng hai vùng nhớ không chồng lên nhau. Tài liệu chính thức nói phần này tốn công hơn nhiều. Khi mới học, hãy ở lại vùng code an toàn.</p>
+<h3>Khóa và luồng</h3>
+<p><code>Mutex</code> thường không cần bằng chứng nhưng có thể khóa chết. <code>Mutex&lt;T, Leveled></code> gắn cho mỗi khóa một mức. Nếu chứng minh được mọi nơi đều lấy khóa từ mức cao xuống thấp thì không thể khóa vòng.</p>
+<div class="chu"><p><b>Nghĩ thêm.</b> Chọn một struct trong dự án của bạn. Điều kiện nào luôn phải đúng giữa các trường? Mô hình đơn giản nhất của nó là gì?</p></div>
+</template>
+
+<template id="t-b10">
+<h3>Máy cần gì</h3>
+<ul><li>Linux x86-64 có AVX2, RAM 16 GiB, trống khoảng 10 GB, có mạng.</li><li>Có <code>gcc</code> và Bazelisk cài dưới tên <code>bazel</code>.</li><li>Chưa có bản cài sẵn: lần đầu bạn <b>phải</b> tự build trình biên dịch từ nguồn, cần 32 GiB RAM, <code>rustup</code> và 4 đến 6 giờ trên 12 nhân.</li></ul>
+<p>Tài liệu chính thức chỉ nói tới Linux. Một trang hướng dẫn không chính thức có mục cài trên Windows qua WSL2, mình chưa kiểm chứng.</p>
+<h3>Chạy thử lần đầu</h3>
+<pre data-t="Trong thư mục rattle/ của kho mã">(cd ../antt &amp;&amp; rustup target add x86_64-unknown-linux-musl)
+./bootstrap.sh
+echo hello | bazel run //tests/programs/cat
+bazel test //tests/runner/stack:stack_test</pre>
+<p>Hai dòng đầu build trình biên dịch. Dòng thứ ba chứng minh rồi chạy một chương trình chép lại đầu vào. Lần chạy đầu kiểm cả phần logic và thư viện chuẩn, khoảng 5 phút trên 12 nhân.</p>
+<h3>Bố cục một crate</h3>
+<table class="stack"><thead><tr><th>Đường dẫn</th><th>Chứa gì</th></tr></thead><tbody><tr><td><code>src/</code></td><td>Code và hợp đồng, file <code>.rt</code></td></tr><tr><td><code>specs/</code></td><td>Định nghĩa mà hợp đồng dùng. Phần người phải đọc</td></tr><tr><td><code>proofs/</code></td><td>Bằng chứng. Máy đọc</td></tr><tr><td><code>lemmas/</code></td><td>Bằng chứng cho crate khác dùng lại</td></tr><tr><td><code>BUILD.bazel</code></td><td>Khai báo cách build</td></tr></tbody></table>
+<pre data-t="BUILD.bazel">load("@rattle//bazel:rules.bzl", "rattle_binary")
+
+rattle_binary(
+    name = "program",
+    deps = ["@rattle//library/std"],
+)</pre>
+<h3>Ba kiểu build, ba mức bảo đảm</h3>
+<table class="stack"><thead><tr><th>Lệnh</th><th>Dùng khi nào</th></tr></thead><tbody><tr><td><code>rattle build --unproved</code></td><td>Lặp nhanh, có <code>--incremental</code> và <code>--watch</code>. <b>Không bảo đảm gì</b>, code an toàn cũng có thể hỏng bộ nhớ</td></tr><tr><td><code>bazel run //GOI:TEN.dev</code></td><td>Kiểm lại phần vừa sửa khi đang viết bằng chứng</td></tr><tr><td><code>bazel build //GOI:TEN</code></td><td>Kiểm toàn bộ. Chỉ kết quả này mới đáng gọi là đã kiểm chứng</td></tr></tbody></table>
+<p>Build thành công không in chữ "đã chứng minh". Nó chỉ in các <b>tiên đề</b> được dùng, nếu có. Muốn bản tối ưu thì thêm <code>o3 = True</code> vào khai báo.</p>
+<h3>Bài tập khi có máy Linux</h3>
+<ol><li>Mở ví dụ <code>max</code> và build: <code>bazel build //tests/programs/separate/a:a</code>.</li><li>Đổi <code>&lt;</code> thành <code>></code> trong thân hàm, build lại, đọc mục tiêu không chứng minh được.</li><li>Trả code về như cũ, thay một <code>grind_qf</code> bằng <code>?</code>, xem máy báo còn thiếu gì.</li></ol>
+<div class="chu"><p><b>Nghĩ thêm.</b> Nếu đồng nghiệp gửi file chạy và nói "đã kiểm chứng", bạn sẽ hỏi họ chạy lệnh nào?</p></div>
+</template>
+
+<template id="t-b11">
+<h3>Biên dịch nhanh, nhưng là bản không chứng minh</h3>
+<p>Con số 10 lần là mục tiêu cho bản debug. Dự án độc lập RattleProof đo trên 5 file, 732 dòng, cùng commit với tài liệu này:</p>
+<figure><h4>Build debug, tính bằng mili giây</h4><div class="cot"><div class="r"><span>Rattle, bỏ chứng minh</span><i style="--p:17.4%"></i><b>46</b></div><div><span>Rust</span><i style="--p:100%"></i><b>265</b></div></div><h4>Build lại sau khi sửa, mức cao nhất đo được</h4><div class="cot"><div class="r"><span>Rattle, bỏ chứng minh</span><i style="--p:7.1%"></i><b>9,9</b></div><div><span>Rust</span><i style="--p:100%"></i><b>140</b></div></div><figcaption>Nhanh hơn 5,7 lần khi build mới. Build lại mất 1,7 đến 9,9 mili giây, so với 100 đến 140 của rustc, nên đạt mốc dưới 100 trên phép thử này.</figcaption></figure>
+<p>Cùng dự án đó, build <b>có chứng minh</b> từ đầu mất <b>39 phút 18 giây</b>. Khi đã có bộ nhớ đệm thì còn 0,45 giây.</p>
+<div class="chu"><p>Vậy điều bạn nghe là đúng một nửa. Vòng sửa và chạy thử rất nhanh, hợp với AI làm nhiều lượt. Còn bước kiểm chứng đầy đủ thì chậm hơn Rust nhiều.</p></div>
+<h3>Chạy có nhanh như Rust không?</h3>
+<ul><li>RattleProof: bản O3 bỏ chứng minh của Rattle chạy nhanh hơn rustc O3 từ 6,6% đến 10,4%. Một bộ lọc chính sách có chứng minh chạy nhanh hơn bản Rust viết tay 19,7%.</li><li>Rumen Dimov: giải nén 50 MB bằng công cụ dòng lệnh thì ngược lại, Rattle chậm hơn.</li></ul>
+<figure><h4>Giải nén 50 MB, tính bằng mili giây, thấp là tốt</h4><div class="cot"><div><span>libdeflate (C)</span><i style="--p:42.8%"></i><b>35,8</b></div><div><span>flate2 (Rust)</span><i style="--p:81.8%"></i><b>68,5</b></div><div class="r"><span>Rattle, bản assembly</span><i style="--p:100%"></i><b>83,7</b></div></div><figcaption>Phần lớn thời gian của Rattle ở đây là gọi hệ thống để đọc và ghi (57,3 mili giây), không phải giải nén.</figcaption></figure>
+<p>README nói zlib của Rattle nhanh hơn libdeflate khoảng 1,5 lần, theo phép đo sơ bộ của chính Anthropic. Hai phép đo khác nhau về máy và cách đo nên không phủ định nhau. Kết luận an toàn: Rattle <b>cùng tầm</b> với Rust và C, chưa đủ dữ liệu để nói hơn.</p>
+<h3>Cái giá của bằng chứng</h3>
+<p>Ví dụ zlib có khoảng 7.500 dòng code và 20.000 dòng bằng chứng, tức gần 2,7 dòng bằng chứng cho mỗi dòng code. Trước đây tỉ lệ này khiến ít ai theo nổi. Cược của Rattle là AI sẽ viết phần đó.</p>
+<div class="chu"><p><b>Nghĩ thêm.</b> Với dự án của bạn, phần nào đáng trả giá 2,7 lần, phần nào chỉ cần test?</p></div>
+</template>
+
+<template id="t-b12">
+<h3>"Đã kiểm chứng" nghĩa là gì</h3>
+<p>Nếu mọi thứ nằm trong vùng tin cậy đều đúng, thì mỗi lần chạy: không có hành vi bất định, giữ đúng hợp đồng của <code>main</code>, và kết thúc nếu <code>main</code> là <code>#[total]</code>.</p>
+<h3>Những thứ không được bảo đảm</h3>
+<ul><li><b>Hết bộ nhớ hay tràn ngăn xếp.</b> Chương trình đã kiểm chứng vẫn có thể dừng vì lý do này.</li><li><b>Thời gian và kênh kề.</b> Không nói gì về tốc độ hay rò rỉ qua thời gian chạy.</li><li><b>Dữ liệu xuống tới đĩa.</b> Hợp đồng vào ra mô tả lời gọi hệ thống, không mô tả ổ cứng.</li><li><b>Hệ nhiều máy.</b> Hiện chỉ kiểm một tiến trình Linux.</li><li><b>Ý định của bạn.</b> Máy không biết bạn viết nhầm hợp đồng.</li></ul>
+<h3>Vùng phải tin</h3>
+<figure><ol class="luong roi"><li><b>AnTT</b><br>lõi còn mới, chưa ai đọc hết từng dòng</li><li><b>Bộ dịch nguồn</b><br>có lỗi dịch sai âm thầm</li><li><b>Định nghĩa</b><br>nghĩa của MIR, phát biểu định lý</li><li><b>Mô hình máy</b><br>x86 và Linux, đã thử nghiệm</li><li><b>Bộ build</b><br>Bazel, bộ nhớ đệm</li></ol><figcaption>Sai ở một ô là lời bảo đảm có thể mất. Borrow checker và bộ sinh bằng chứng không nằm trong vùng này, vì AnTT kiểm lại kết quả của chúng.</figcaption></figure>
+<h3>Lỗ hổng mà chính tác giả công bố</h3>
+<ul><li><b>Bộ nhớ đệm cũ:</b> AnTT từng chấp nhận mệnh đề sai vì đọc file cũ. Khi di chuyển hay đổi thư viện, hãy xóa đệm và build lại.</li><li><b>Hợp đồng dễ hiểu nhầm:</b> viết <code>Some LIMIT</code> trong mẫu không so với hằng <code>LIMIT</code>. Nó tạo biến mới và khớp mọi <code>Some</code>.</li><li><b>Mã ngoài:</b> hợp đồng của hàm C trở thành tiên đề. Một tiên đề sai làm mất mọi bảo đảm, kể cả an toàn bộ nhớ.</li><li><b>Sửa file trong lúc build:</b> kết quả có thể nói về bản cũ.</li></ul>
+<p>Đợt rà soát bằng AI của Anthropic không tìm thấy lỗi dịch sai trong phần sau đã chứng minh, với chương trình không dùng mã ngoài. Nhưng nó tìm thấy hàng chục lỗi ở phần trước, phần mã ngoài và các hợp đồng.</p>
+<div class="chu"><p><b>Nghĩ thêm.</b> Nơi có chứng minh thì không thấy lỗi, nơi không có thì thấy hàng chục. Đó có phải là bằng chứng ủng hộ phương pháp này không, và còn cách giải thích nào khác?</p></div>
+</template>
+
+<template id="t-b13">
+<h3>Chia việc giữa người và AI</h3>
+<figure><ol class="luong"><li><b>Bạn</b><br>nói điều cần đúng</li><li><b>AI</b><br>viết <code>specs/</code>, code, bằng chứng</li><li><b>AnTT</b><br>chấp nhận hoặc từ chối</li><li><b>Bạn</b><br>đọc hợp đồng và danh sách tiên đề</li></ol><figcaption>Bạn không cần tin AI. Bạn cần tin bộ kiểm và tự đọc hợp đồng.</figcaption></figure>
+<p>Kho mã có thư mục <code>skills/</code> với hai kỹ năng dạy AI viết Rattle và AnTT. RattleProof dùng Claude Code với hai kỹ năng này để làm một bộ lọc chính sách: khoảng 40 phút, 30 lượt thử, họ báo 9 trên 10 tính chất được chứng minh, nhưng có một tính chất chỉ ở dạng yếu và một chỉ được một phần. Cả 11 bản cố tình cài lỗi đều bị từ chối.</p>
+<h3>Sáu câu hỏi khi duyệt hợp đồng</h3>
+<ol><li>Hàm vô nghĩa nào vẫn thỏa hợp đồng này? Thử "trả hằng số" và "trả rỗng".</li><li><code>requires</code> có quá chặt tới mức không ai gọi được không?</li><li>Có <code>#[total]</code> không? Nếu không, <code>ensures</code> chỉ đúng <b>khi hàm trả về</b>, và hàm chạy mãi cũng đạt.</li><li>Định nghĩa trong <code>specs/</code> có khớp nghĩa đời thường không?</li><li>Danh sách tiên đề có gì lạ không?</li><li>Có phần nào ghi <code>proved = False</code> không?</li></ol>
+<h3>Bài tự làm: vá hàm giảm giá</h3>
+<p>Nhớ lỗi ở <a href="#b2">bài 2</a>? Hãy tự viết hợp đồng trước khi xem.</p>
+<details><summary>Xem một lời giải</summary>
+<pre data-t="Mình tự viết, chưa biên dịch bằng Rattle">#[total]
+fn apply_discount(price: u32, bps: u32) -> u32
+    requires { bps ≤ 10000 }
+    ensures { result ≤ price }
+{
+    let off = (price as u64 * bps as u64) / 10000;
+    price - off as u32
+}</pre>
+<p>Bỏ điều kiện <code>requires</code> đi, AnTT đưa ngay phản ví dụ: giá 3, mức giảm 13.334 thì số tiền giảm là 4. Bốn điều cần chứng minh: phép nhân không vượt 64 bit, số chia khác 0, <code>off</code> vừa 32 bit, và <code>off</code> không lớn hơn <code>price</code>. Hai điều cuối cần tới <code>requires</code>. Hợp đồng này vẫn yếu: hàm luôn trả 0 cũng đạt. Bản tốt hơn phải nêu công thức của kết quả.</p></details>
+<h3>Rattle đứng ở đâu so với các công cụ khác</h3>
+<table class="stack"><thead><tr><th>Công cụ</th><th>Khác biệt chính</th></tr></thead><tbody><tr><td>Rust</td><td>An toàn bộ nhớ nhờ kiểu, hệ sinh thái lớn, dùng được ngay</td></tr><tr><td>Verus</td><td>Viết đặc tả trong Rust. Vẫn phải tin rustc và LLVM tạo ra file chạy</td></tr><tr><td>Dafny</td><td>Ngôn ngữ có hợp đồng, bộ giải tự động lo nhiều bằng chứng. Dễ học khái niệm hơn</td></tr><tr><td>Lean</td><td>Trợ lý chứng minh tổng quát, mạnh về toán, cộng đồng lớn</td></tr><tr><td>Rattle</td><td>Gộp ngôn ngữ, bộ chứng minh và phần dịch xuống byte đã kiểm chứng</td></tr></tbody></table>
+<h3>Lộ trình tiếp theo</h3>
+<ol><li>Nếu chưa vững Rust, học quyền sở hữu và mượn trước. Phần này dùng được ngay cả khi Rattle không phát triển tiếp.</li><li>Học tư duy hợp đồng và bất biến bằng Dafny hoặc Verus, vì hai công cụ này đang được bảo trì.</li><li>Đọc hướng dẫn chính thức của Rattle, rồi ví dụ <code>exprc</code>, một trình biên dịch nhỏ đã kiểm chứng.</li></ol>
+<div class="chu"><p><b>Nghĩ thêm.</b> Nếu Rattle dừng ở bản nghiên cứu, ý tưởng nào của nó vẫn đáng giữ cho cách bạn làm việc với AI?</p></div>
+</template>
+
+<script>{
+const $=i=>document.getElementById(i),m=$('m');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const G='https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/';
+const S={rm:['README của kho mã','https://github.com/anthropics/rattle'],gd:['Hướng dẫn Rattle (GUIDE.md)',G+'rattle/docs/GUIDE.md'],rf:['Tài liệu tham chiếu (REFERENCE.md)',G+'rattle/docs/REFERENCE.md'],tm:['Mô hình đe dọa (THREAT_MODEL.md)',G+'rattle/docs/THREAT_MODEL.md'],rr:['README của trình biên dịch',G+'rattle/README.md'],dv:['Rumen Dimov: Rattle vs. Rust','https://dev.to/rumendimov/rattle-vs-rust-i-spent-4h-43m-compiling-anthropics-new-ai-programming-language-7fd'],rp:['RattleProof: đo tốc độ và chứng minh bộ lọc','https://wpnews.pro/news/rattleproof-benchmarking-anthropic-s-rattle-and-proving-a-policy-gate'],nw:['The Next Web: tin ra mắt','https://thenextweb.com/news/anthropic-rattle-programming-language-formal-verification'],hn:['HackerNoon: Rattle vs. Rust','https://hackernoon.com/rattle-vs-rust-anthropics-new-programming-language-proves-code-correct-down-to-the-x86-bytes'],fv:['Anthropic: LLM và kiểm chứng hình thức','https://www.anthropic.com/research/formal-verification'],tu:['RattleLang, bài học không chính thức','https://rattlelang.dev/tutorial']};
+const CH=[['Hiểu Rattle là gì','Vì sao nó ra đời và nó bảo đảm bằng cách nào.'],['Đọc và viết code','Phần giống Rust, hợp đồng và chút AnTT.'],['Chứng minh','Từ một câu if tới vòng lặp và kiểu có bất biến.'],['Dùng và đánh giá','Chạy thử, số đo, giới hạn, làm việc cùng AI.']];
+/* Câu hỏi: đáp án đúng luôn viết đầu tiên, trang tự xáo. Giữ id bài và thứ tự câu khi sửa, vì tiến độ lưu theo đó. */
+const B=[
+{id:'b1',c:0,ten:'Rattle là gì và vì sao ra đời',muc:'Một ngôn ngữ giống Rust, nơi code phải kèm bằng chứng rằng nó đúng.',src:['rm','nw'],hoi:[
+['Rattle nhắm vào chỗ nghẽn nào khi AI viết code?',['Biết chắc code đúng mà không phải đọc từng dòng','Gõ code quá chậm','Thiếu thư viện','Máy chủ quá yếu'],'AI gõ nhanh rồi. Phần chậm là con người kiểm tra.'],
+['"Bản debug nhanh hơn Rust 10 lần" hiện là gì?',['Mục tiêu do Anthropic nêu ra','Kết quả đã được bên độc lập xác nhận','Tiêu chuẩn bắt buộc','Tính năng của Rust'],'README ghi là mục tiêu. Bài 11 có số đo thật.'],
+['Có nên dùng Rattle cho sản phẩm thật lúc này không?',['Không, đây là bản nghiên cứu không được bảo trì','Có, vì code đã được chứng minh','Có, nếu dùng Windows','Chỉ khi không viết hợp đồng'],'Kho mã ghi rõ chưa kiểm toán bảo mật và không nên dùng để triển khai.']]},
+{id:'b2',c:0,ten:'Test, kiểu dữ liệu và chứng minh',muc:'Test cho thấy có lỗi. Chứng minh cho thấy không có lỗi, trong phạm vi điều được phát biểu.',src:['dv','fv'],hoi:[
+['Vì sao test không đủ để khẳng định hàm luôn đúng?',['Chỉ thử được một phần nhỏ đầu vào','Test luôn chạy chậm','Test không chạy được trong Rust','Test làm thay đổi code'],'Hai số u32 đã có 2 mũ 64 cặp.'],
+['Vì sao Rust không chặn được lỗi giảm giá 120%?',['Đó là lỗi nghiệp vụ, không phải lỗi bộ nhớ','Rust không có kiểu u32','Vì dùng quá ít unsafe','Vì code không có chú thích'],'Kiểu của Rust lo an toàn bộ nhớ. Nó không biết mức giảm phải dưới 100%.'],
+['Một chương trình "đã chứng minh" vẫn có thể sai khi nào?',['Khi điều được phát biểu không đúng ý người viết','Không bao giờ','Khi đầu vào quá lớn so với test','Khi chạy lần thứ hai'],'Chứng minh chỉ phủ điều bạn đã phát biểu.']]},
+{id:'b3',c:0,ten:'Từ mã nguồn tới từng byte',muc:'Biết mắt xích nào được chứng minh và mắt xích nào chỉ được tin.',src:['rm','rr','tm'],hoi:[
+['Bằng chứng của Rattle nói trực tiếp về dạng nào?',['MIR','File .rt','Mã Python','Tài liệu README'],'Hàm được dịch sang MIR rồi mới sinh mục tiêu.'],
+['Bước nào chỉ được tin, chưa được chứng minh?',['Dịch từ nguồn sang MIR','Dịch từ MIR sang x86','MIR thỏa hợp đồng','Bước nào cũng đã được chứng minh'],'Phần trước của trình biên dịch nằm trong vùng phải tin.'],
+['AnTT đóng vai trò gì?',['Kiểm bằng chứng','Vẽ giao diện','Quản lý gói','Thay thế Linux'],'Hợp đồng và bằng chứng viết bằng AnTT, và nó kiểm chúng.']]},
+{id:'b4',c:1,ten:'Giống Rust ở đâu, khác ở đâu',muc:'Ba khác biệt lớn: toán tử đòi bằng chứng, kiểu tuyến tính, panic là dừng hẳn.',src:['gd'],hoi:[
+['Trong Rattle thường, a[i] được kiểm khi nào?',['Lúc build, bằng chứng minh','Mỗi lần chạy','Không bao giờ kiểm','Chỉ khi viết test'],'Nhờ vậy lúc chạy không cần phép kiểm nữa.'],
+['Một struct không khai báo gì thêm sẽ thế nào khi hết phạm vi mà chưa dùng?',['Lỗi biên dịch, vì mặc định là tuyến tính','Tự được giải phóng','Được sao chép','Panic lúc chạy'],'Muốn được bỏ qua thì thêm derive(Drop).'],
+['Hàm normalize không có hợp đồng được bảo đảm điều gì?',['An toàn bộ nhớ','Kết quả đúng','Luôn kết thúc','Không bao giờ panic'],'Không hợp đồng thì chỉ có an toàn, không có đúng đắn.']]},
+{id:'b5',c:1,ten:'Hợp đồng: requires và ensures',muc:'Viết ra điều hàm cần và điều hàm hứa.',src:['gd','rm'],hoi:[
+['Ai phải chứng minh requires?',['Bên gọi hàm','Thân hàm','Hệ điều hành lúc chạy','Không ai'],'Thân hàm được dùng nó như điều đã biết.'],
+['Hợp đồng "kết quả không nhỏ hơn x và y" cho max có vấn đề gì?',['Hàm luôn trả 255 cũng đạt','Quá chặt, không ai đạt','Không viết được','Làm chương trình chậm đi'],'Hợp đồng yếu để lọt code sai. Thử lại trong phòng thử của bài.'],
+['Với &mut, self.old nghĩa là gì?',['Giá trị trước khi gọi','Giá trị khi mượn xong','Phiên bản cũ của thư viện','Địa chỉ bộ nhớ'],'old là trước, new là sau.']]},
+{id:'b6',c:1,ten:'Đọc được AnTT',muc:'Đủ ký hiệu để đọc hiểu một hợp đồng, chưa cần viết bằng chứng.',src:['gd','rf'],hoi:[
+['larger x y trong AnTT tương đương với gì?',['larger(x, y)','larger nhân x nhân y','Một chuỗi ký tự','Khai báo hai biến'],'AnTT gọi hàm bằng dấu cách.'],
+['cond (ltb x y) y x trả về gì khi x = 3, y = 7?',['7','3','Đúng','10'],'3 nhỏ hơn 7 là đúng nên lấy nhánh đầu, là y.'],
+['P × Q trong hợp đồng đọc là gì?',['P và Q','P nhân Q','P hoặc Q','P suy ra Q'],'Dấu hoặc là ⊎, suy ra là →.']]},
+{id:'b7',c:2,ten:'Bằng chứng đầu tiên: hàm max',muc:'Bằng chứng đi theo hình dạng của code.',src:['gd','tu'],hoi:[
+['Vì sao bằng chứng của max có hai nhánh?',['Vì thân hàm có một if','Vì có hai tham số','Vì u8 có 8 bit','Vì có hai file'],'Mỗi đường đi của code cần một lập luận.'],
+['Dấu ? trong bằng chứng để làm gì?',['Đánh dấu chỗ còn thiếu, máy sẽ báo cần gì','Biến bằng chứng thành tùy chọn','Bỏ qua mục tiêu mãi mãi','Bắt lỗi lúc chạy'],'Build chưa qua khi vẫn còn chỗ trống.'],
+['prove! tốn bao nhiêu thời gian lúc chạy?',['Không tốn, vì nó không chạy','Một phép so sánh','Tùy đầu vào','Một lời gọi hệ thống'],'Nó chỉ thêm một mục tiêu lúc build.']]},
+{id:'b8',c:2,ten:'Vòng lặp và bất biến',muc:'Tìm câu luôn đúng ở mọi lượt, rồi để máy lo phần còn lại.',src:['rf','gd'],hoi:[
+['Bất biến vòng lặp là gì?',['Điều đúng ở mọi lượt lặp','Biến không đổi giá trị','Số lượt lặp tối đa','Dòng cuối của vòng lặp'],'Từng biến có thể đổi, mối liên hệ giữa chúng thì giữ nguyên.'],
+['Thước đo (measure) chứng minh điều gì?',['Vòng lặp sẽ dừng','Kết quả đúng','Bộ nhớ đủ dùng','Tốc độ chạy'],'Một số tự nhiên không thể giảm mãi.'],
+['Vế count + length còn lại ≤ length tất cả dùng để làm gì?',['Cho thấy count += 1 không tràn','Cho thấy limit dương','Làm vòng lặp nhanh hơn','Kiểm kiểu của x'],'count không bao giờ vượt độ dài mảng nên vừa usize.']]},
+{id:'b9',c:2,ten:'Kiểu có bất biến và mô hình',muc:'Gắn điều luôn đúng vào chính kiểu dữ liệu.',src:['gd'],hoi:[
+['Trường ghost chiếm bao nhiêu bộ nhớ lúc chạy?',['Không chiếm','Một byte','Tám byte','Bằng trường nó mô tả'],'Nó chỉ tồn tại trong bằng chứng.'],
+['Ai phải chứng minh bất biến của Even?',['Code tạo hoặc sửa một Even','Code đọc một Even','Người dùng cuối','Không ai'],'Bên cầm sẵn một Even được dùng điều đó miễn phí.'],
+['Model dùng để làm gì?',['Cho hợp đồng nhìn kiểu dưới dạng toán học đơn giản','Huấn luyện AI','Tăng tốc truy cập','Vẽ sơ đồ lớp'],'Ví dụ Vec hiện ra như một danh sách.']]},
+{id:'b10',c:3,ten:'Dựng và chạy Rattle',muc:'Lệnh thật, yêu cầu máy và ba kiểu build cần phân biệt.',src:['rr','gd'],hoi:[
+['Build nào mới được gọi là đã kiểm chứng?',['bazel build đầy đủ và mọi bằng chứng đều qua','rattle build --unproved','bản .dev','Bản nào chạy được'],'Bản .dev chỉ để lặp nhanh, --unproved bỏ hết bằng chứng.'],
+['Thư mục nào con người phải đọc kỹ nhất?',['specs/','proofs/','bộ nhớ đệm','third_party/'],'Bằng chứng để máy kiểm, còn định nghĩa thì máy không biết đúng ý hay không.'],
+['Rattle hiện chạy trên nền nào?',['Linux x86-64 có AVX2','macOS ARM','Mọi vi điều khiển','Trình duyệt'],'README chỉ hỗ trợ x86-64 Linux.']]},
+{id:'b11',c:3,ten:'Có thật nhanh như lời hứa?',muc:'Đối chiếu mục tiêu của Anthropic với số đo của người ngoài.',src:['rp','dv','rm'],hoi:[
+['Phép đo nhanh hơn Rust 5,7 lần áp dụng cho bản nào?',['Bản debug bỏ chứng minh','Bản có chứng minh từ đầu','Bản build trên Windows','Mọi bản'],'Build có chứng minh từ đầu mất 39 phút trong cùng dự án.'],
+['Vì sao vòng build lại dưới 10 mili giây có ích cho AI?',['AI thử và sửa nhiều lượt liên tiếp','AI cần nghỉ giữa các lượt','Nó làm mô hình thông minh hơn','Nó giảm số dòng code'],'Mỗi lượt nhanh hơn thì cùng thời gian thử được nhiều hơn.'],
+['Nên kết luận gì từ hai phép đo zlib khác nhau?',['Máy và cách đo khác nhau, chưa đủ để nói bên nào hơn','Một bên nói dối','Rattle luôn chậm hơn','Rattle luôn nhanh hơn'],'Phép đo 50 MB bị thời gian đọc ghi chi phối.']]},
+{id:'b12',c:3,ten:'Giới hạn và vùng phải tin',muc:'Đã kiểm chứng không có nghĩa là không thể sai.',src:['tm','rm'],hoi:[
+['Chương trình đã kiểm chứng vẫn có thể gặp điều gì?',['Dừng vì tràn ngăn xếp','Đọc bộ nhớ đã giải phóng','Trả kết quả trái hợp đồng dù vùng tin cậy đúng','Không gặp gì cả'],'Cạn tài nguyên nằm ngoài lời bảo đảm.'],
+['Some LIMIT trong hợp đồng thật ra khớp với gì?',['Mọi Some','Chỉ Some của hằng LIMIT','Chỉ None','Không gì cả'],'Nó tạo biến mới tên LIMIT. Đây là bẫy được nêu trong tài liệu.'],
+['Một hợp đồng sai cho hàm C ngoài gây ra gì?',['Mất mọi bảo đảm, kể cả an toàn bộ nhớ','Chỉ hàm đó sai','Build chậm hơn','Không ảnh hưởng'],'Hợp đồng đó trở thành tiên đề. Từ một tiên đề sai có thể suy ra mọi thứ.']]},
+{id:'b13',c:3,ten:'Làm việc cùng AI và bước tiếp theo',muc:'Cách duyệt hợp đồng, một bài tự làm và nên học gì tiếp.',src:['rp','hn','fv'],hoi:[
+['Câu hỏi nào tốt nhất để phát hiện hợp đồng yếu?',['Hàm vô nghĩa nào vẫn thỏa hợp đồng này?','Hợp đồng có ngắn không?','AI nào viết nó?','File dài bao nhiêu dòng?'],'Nếu "luôn trả 0" cũng đạt thì hợp đồng chưa đủ.'],
+['Hàm có ensures nhưng không có #[total] thì sao?',['Có thể chạy mãi mà vẫn không vi phạm','Chắc chắn kết thúc','Không build được','Không cần bằng chứng'],'ensures chỉ nói về trường hợp hàm trả về.'],
+['Vì sao nên học tư duy hợp đồng bằng Dafny hoặc Verus song song?',['Chúng đang được bảo trì, khái niệm dùng chung','Chúng cùng cú pháp với Rattle','Chúng do Anthropic làm','Chúng không cần hợp đồng'],'Hợp đồng, bất biến và thước đo đều chuyển sang được.']]}];
+const THI=[
+['AI gửi bạn 3.000 dòng Rattle kèm bằng chứng và build đầy đủ đã qua. Việc đáng làm nhất là gì?',['Đọc hợp đồng, specs và danh sách tiên đề','Đọc từng dòng bằng chứng','Không cần làm gì','Viết lại bằng Rust'],'Bằng chứng đã có máy kiểm. Phần còn lại là ý định.','b13'],
+['Hợp đồng của hàm sắp xếp chỉ nói "kết quả tăng dần". Hàm nào vẫn đạt?',['Hàm luôn trả danh sách rỗng','Hàm trả nguyên đầu vào chưa xếp','Hàm xếp giảm dần','Không hàm nào'],'Phải nói thêm rằng kết quả là hoán vị của đầu vào.','b5'],
+['Bạn viết a - b với hai số u32 mà không có điều kiện gì. Chuyện gì xảy ra?',['Còn một mục tiêu chưa chứng minh nên build không qua','Kết quả tự quay vòng','Kết quả thành số âm','Panic lúc chạy'],'Phải biết b không lớn hơn a, hoặc dùng phép wrapping.','b4'],
+['Đồng nghiệp khoe build Rattle mất 46 mili giây và "đã kiểm chứng". Bạn nghi điều gì?',['Họ dùng bản bỏ chứng minh','Họ dùng máy quá nhanh','Họ không dùng Linux','Không có gì đáng nghi'],'Con số nhanh thuộc về --unproved. Bản đó không bảo đảm gì.','b11'],
+['Trong count_above, ngay trước lượt đầu tiên, vế đầu của bất biến nói gì?',['0 cộng tổng cần đếm bằng tổng cần đếm','count bằng độ dài mảng','limit bằng 0','Không nói gì'],'Chưa đọc phần tử nào nên phần còn lại chính là tất cả.','b8'],
+['Một lỗi trong borrow checker của Rattle có làm bằng chứng sai được chấp nhận không?',['Không, vì AnTT kiểm lại đầu ra của nó','Có, vì nó nằm trong vùng phải tin','Chỉ trên máy AMD','Chỉ khi bật o3'],'Borrow checker và bộ sinh bằng chứng nằm ngoài vùng phải tin.','b12'],
+['Bạn cần bảo đảm hàm mật mã không rò khóa qua thời gian chạy. Rattle giúp được không?',['Không, nó không nói gì về thời gian','Có, nhờ #[total]','Có, nhờ requires','Có, nếu dùng AVX-512'],'Thời gian và kênh kề nằm ngoài lời bảo đảm.','b12'],
+['Vì sao truy cập at() trong Vec bỏ được phép kiểm chỉ số mà vẫn an toàn?',['Mọi bên gọi đã chứng minh chỉ số hợp lệ','Vec luôn đủ dài','Bộ xử lý tự kiểm','Vì dùng unsafe'],'Trách nhiệm nằm ở requires.','b5'],
+['Bất biến của kiểu Even bị phá trong lúc sửa trường n. Khi nào lỗi lộ ra?',['Lúc build','Lúc chạy lần đầu','Khi đọc giá trị','Không bao giờ'],'Code sửa Even phải chứng minh lại bất biến.','b9'],
+['Vì sao có định lý cho bước MIR sang x86 lại đáng giá?',['Không phải tin bộ tối ưu, nơi có thể có lỗi','Để build nhanh hơn','Để chạy trên ARM','Để không cần hợp đồng'],'Với nhiều công cụ khác, bạn chứng minh xong rồi vẫn phải tin rustc và LLVM.','b3']];
+const TU=[['AnTT','Trợ lý chứng minh đi kèm Rattle, giống Lean và Agda.'],['Bằng chứng (proof)','Lập luận mà máy kiểm được từng bước.'],['Bất biến (invariant)','Điều luôn đúng, ở mọi lượt lặp hoặc với mọi giá trị của một kiểu.'],['Chiến thuật (tactic)','Thủ tục tự tìm bằng chứng, như grind_qf.'],['Đặc tả (specification)','Mô tả toán học của điều cần đúng, đặt trong specs/.'],['ensures','Điều hàm hứa khi trả về.'],['ghost','Thứ chỉ tồn tại lúc chứng minh, không có trong file chạy.'],['Hành vi bất định (undefined behavior)','Tình huống mà ngôn ngữ không nói chuyện gì sẽ xảy ra, như đọc ngoài mảng.'],['Kiểm chứng hình thức','Chứng minh bằng toán rằng chương trình thỏa đặc tả.'],['Kiểu tuyến tính (linear type)','Giá trị phải được dùng đúng một lần.'],['MIR','Dạng trung gian giữa mã nguồn và mã máy.'],['Mô hình (model)','Cách hợp đồng nhìn một kiểu, ví dụ Vec là danh sách.'],['Mục tiêu (goal)','Một điều trình biên dịch yêu cầu chứng minh.'],['Phương ngữ Rust','Chế độ viết gần như Rust thường, chỉ bảo đảm an toàn bộ nhớ.'],['requires','Điều bên gọi phải bảo đảm trước khi gọi.'],['Thước đo (measure)','Con số giảm dần, chứng tỏ vòng lặp sẽ dừng.'],['Tiên đề (axiom)','Điều được chấp nhận mà không chứng minh.'],['#[total]','Hứa không panic và chắc chắn kết thúc.'],['Vùng phải tin (trusted base)','Các phần nếu sai thì lời bảo đảm có thể mất.']];
+const MX=[['Bạn phải đọc',0,'Không máy nào biết bạn muốn gì. Hợp đồng sai ý thì chương trình vẫn được chứng minh, nhưng cho điều sai.','b5'],['Tin, chưa chứng minh',0,'Bước dịch từ mã nguồn sang MIR chưa có định lý. Tài liệu thừa nhận có trường hợp dịch sai âm thầm.','b3'],['Đã chứng minh',1,'AnTT kiểm rằng MIR thỏa hợp đồng, và một định lý bảo đảm byte x86 giữ đúng nghĩa của MIR khi không gọi mã ngoài.','b7'],['Đã thử, chưa chứng minh',0,'Bằng chứng nói về một mô hình của x86 và Linux. Mô hình khớp máy thật tới đâu thì chỉ mới được thử nghiệm.','b12']];
+const TRAM=[['Ý định','trong đầu bạn'],['Mã nguồn','kèm hợp đồng'],['MIR','dạng trung gian'],['Byte x86','file chạy'],['Máy thật','CPU và Linux']];
+
+const LS={get(){try{return JSON.parse(localStorage.getItem('rattle.tiendo'))||{}}catch{return{}}},set(v){try{localStorage.setItem('rattle.tiendo',JSON.stringify(v))}catch{}}};
+/* Tiến độ: h[bài][câu]={c:đáp án gốc,t:lúc chọn}, x[bài]=lúc làm lại, gan=bài gần nhất, tg=lúc mở */
+let P=Object.assign({h:{},x:{},gan:'',tg:0},LS.get());
+const cau=id=>id==='thi'?THI:B.find(b=>b.id===id).hoi;
+const lay=id=>Object.fromEntries(Object.entries(P.h[id]||{}).filter(([,a])=>a.t>(P.x[id]||0)));
+const diem=id=>{const v=Object.values(lay(id));return{n:v.length,d:v.filter(a=>a.c===0).length,t:cau(id).length}};
+const so=b=>+b.id.slice(1);
+const nha=()=>{const g=B.find(b=>b.id===P.gan&&diem(b.id).n<3)||B.find(b=>diem(b.id).n<3)||B[0],t=diem('thi');
+m.innerHTML=`<header class="hero"><div class="w"><h1>Rattle: code phải kèm bằng chứng</h1><p>13 bài về ngôn ngữ mới của Anthropic, từ con số không tới tự đọc và duyệt được một hợp đồng. Bấm vào từng đoạn nối để xem chỗ nào được chứng minh, chỗ nào phải tin.</p><a class="nut" href="#${g.id}">${P.gan?'Học tiếp bài '+so(g):'Bắt đầu bài 1'}</a>
+<ol class="chuoi">${TRAM.map((r,i)=>`<li class="tram">${r[0]}<small>${r[1]}</small></li>${MX[i]?`<li><button type="button" data-x="${i}" class="${MX[i][1]?'ok':''}" aria-pressed="${i===2}"><i></i><span>${MX[i][0]}</span></button></li>`:''}`).join('')}</ol><p id="chi" aria-live="polite"></p></div></header>
+<div class="w">${CH.map((c,i)=>`<section class="ch"><div><h2>${c[0]}</h2><p>${c[1]}</p></div><ul class="ds">${B.filter(b=>b.c===i).map(b=>{const d=diem(b.id);return`<li><a href="#${b.id}"><b>${so(b)}</b><span>${b.ten}</span><i>${d.n?d.d+'/'+d.t:''}</i></a></li>`}).join('')}</ul></section>`).join('')}
+<section class="ch" style="border:0"><div><h2>Bài thi cuối</h2><p>10 tình huống trộn mọi chặng.</p></div><div><p style="margin:0 0 14px;color:inherit">${t.n?`Bạn đã đúng ${t.d} trên ${t.t} câu.`:'Mỗi câu sai sẽ chỉ ra bài cần ôn.'}</p><a class="nut" href="#thi">Mở bài thi</a></div></section></div>`;
+const chon=i=>{m.querySelectorAll('[data-x]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.x===i));$('chi').innerHTML=`<b>${MX[i][0]}.</b> ${MX[i][2]} <a style="color:#fff" href="#${MX[i][3]}">Xem bài ${MX[i][3].slice(1)}</a>`};
+m.querySelectorAll('[data-x]').forEach(b=>b.onclick=()=>chon(+b.dataset.x));chon(2)};
+const xao=(id,i)=>{let s=[...id+'-'+i].reduce((a,c)=>(a*31+c.charCodeAt(0))>>>0,7);const r=[0,1,2,3];for(let k=3;k>0;k--){s=(Math.imul(s,1103515245)+12345)>>>0;const j=(s>>>16)%(k+1);[r[k],r[j]]=[r[j],r[k]]}return r};
+const veHoi=(id,h)=>{const q=cau(id),a=lay(id),d=diem(id);
+h.innerHTML=`<h2>${id==='thi'?'10 tình huống':'Mini test'}</h2>${q.map((x,i)=>{const c=a[i];return`<fieldset><legend>${i+1}. ${esc(x[0])}</legend>${xao(id,i).map(o=>`<button type="button" class="op${c?o===0?' d':o===c.c?' s':'':''}" data-i="${i}" data-o="${o}"${c?' disabled':''}>${esc(x[1][o])}</button>`).join('')}<div role="status">${c?`<p><b>${c.c===0?'Đúng.':'Chưa đúng.'}</b> ${esc(x[2])}${id==='thi'&&c.c!==0?` <a href="#${x[3]}">Ôn bài ${x[3].slice(1)}</a>`:''}</p>`:''}</div></fieldset>`}).join('')}<p><b>${d.n?`Đúng ${d.d} trên ${d.n} câu đã trả lời.`:'Chọn một đáp án để xem giải thích ngay.'}</b></p>${d.n?'<button type="button" class="nut p" data-lai>Làm lại</button>':''}`;
+h.onclick=e=>{const b=e.target.closest('button');if(!b)return;if('lai'in b.dataset){P.x[id]=Date.now();luu();veHoi(id,h);h.scrollIntoView();return}
+const i=+b.dataset.i;if(lay(id)[i])return;(P.h[id]??={})[i]={c:+b.dataset.o,t:Math.max(Date.now(),(P.x[id]||0)+1)};luu();veHoi(id,h);const s=h.querySelectorAll('[role=status]')[i];s.tabIndex=-1;s.focus({preventScroll:true})}};
+const lab1=()=>{const F=[(x,y)=>x<y?y:x,(x,y)=>x<y?x:y,(x,y)=>y,()=>255],H=[(r,x,y)=>r===Math.max(x,y),(r,x,y)=>r>=x&&r>=y,(r,x)=>r>=x],a=$('l-than'),b=$('l-hd');
+const f=()=>{const i=+a.value,j=+b.value;let loi=0,v=null;for(let x=0;x<256;x++)for(let y=0;y<256;y++){const r=F[i](x,y);if(!H[j](r,x,y)){loi++;v??=[x,y,r]}}
+$('l-kq').innerHTML=v?`<b>Bị từ chối.</b> Ví dụ x = ${v[0]}, y = ${v[1]} thì hàm trả ${v[2]}. Có ${loi.toLocaleString('vi-VN')} cặp vi phạm.`:i?'<b>Được chấp nhận, dù code sai.</b> Hợp đồng này quá yếu để phát hiện.':'<b>Được chấp nhận.</b> Code đúng với mọi cặp số.'};a.onchange=b.onchange=f;f()};
+const lab2=()=>{const A=[3,9,5,12];let k=0;const dem=l=>l.filter(x=>x>5).length;
+const f=()=>{const c=dem(A.slice(0,k)),r=dem(A.slice(k)),l=A.length-k;$('v-o').innerHTML=A.map((x,i)=>`<span class="${i<k?'qua':i===k?'nay':''}">${x}</span>`).join('');
+$('v-kq').innerHTML=`${k===0?'Chưa đọc số nào.':k===A.length?'Đã đọc hết, vòng lặp dừng.':`Đã đọc ${k} số.`}<br><b>count ${c}</b> + còn phải đếm ${r} = <b>${c+r}</b>, luôn bằng 2.<br>count ${c} + còn ${l} phần tử = ${c+l}, không vượt quá 4.`;$('v-b').textContent=k===A.length?'Chạy lại từ đầu':'Chạy một lượt'};
+$('v-b').onclick=()=>{k=k===A.length?0:k+1;f()};f()};
+const nguonDs=a=>`<ul>${a.map(k=>`<li><a href="${S[k][1]}">${S[k][0]}</a></li>`).join('')}</ul>`;
+const bai=b=>{if(P.gan!==b.id){P.gan=b.id;P.tg=Date.now();luu()}const i=B.indexOf(b),n=B[i+1],t=B[i-1];
+m.innerHTML=`<article class="w bai"><p class="tt">${CH[b.c][0]}</p><h1>${so(b)}. ${b.ten}</h1><p class="dich">${b.muc}</p>${$('t-'+b.id).innerHTML}<h3>Nguồn</h3>${nguonDs(b.src)}<section class="hoi"></section><div class="cu">${t?`<a class="nut p" href="#${t.id}">Bài ${so(t)}</a>`:''}<a class="nut" href="#${n?n.id:'thi'}">${n?'Bài '+so(n)+': '+n.ten:'Làm bài thi cuối'}</a></div></article>`;
+m.querySelectorAll('pre[data-t]').forEach(p=>{const w=document.createElement('div');w.className='ma';w.innerHTML='<div><span></span><button type="button">Chép</button></div><pre tabindex="0"><code></code></pre>';w.querySelector('span').textContent=p.dataset.t;w.querySelector('code').textContent=p.textContent;const k=w.querySelector('button');k.onclick=()=>navigator.clipboard.writeText(p.textContent).then(()=>k.textContent='Đã chép',()=>k.textContent='Hãy bôi đen để chép');p.replaceWith(w)});
+veHoi(b.id,m.querySelector('.hoi'));if($('lab1'))lab1();if($('lab2'))lab2()};
+const trang={thi(){m.innerHTML='<div class="w bai"><h1>Bài thi cuối</h1><p>Tự trả lời trong đầu trước khi nhìn đáp án.</p><section class="hoi"></section></div>';veHoi('thi',m.querySelector('.hoi'))},
+'thuat-ngu'(){m.innerHTML=`<div class="w" style="padding-block:32px 52px"><h1>Thuật ngữ</h1><dl>${TU.map(t=>`<div><dt>${esc(t[0])}</dt><dd>${esc(t[1])}</dd></div>`).join('')}</dl></div>`},
+nguon(){m.innerHTML=`<div class="w bai"><h1>Nguồn và rà soát</h1><h3>Đã chạy</h3><ul><li>Build AnTT từ mã nguồn và cho nó kiểm 10 mục, tất cả đều qua: hai định nghĩa <code>larger</code> và <code>above</code>, ví dụ đếm ở bài 8 ra đúng 2, hai nhánh của <code>max</code>, tổng hai nửa ở bài 7, bất biến khi đọc thêm một phần tử, hợp đồng yếu của hàm trả 255, và mức giảm giá không vượt giá.</li><li>Đưa hai mệnh đề sai vào để thử: AnTT từ chối cả hai và chỉ ra phản ví dụ.</li></ul>
+<h3>Chưa chạy</h3><p><b>Chưa có file <code>.rt</code> nào được biên dịch bằng trình biên dịch Rattle.</b> Việc đó cần build trình biên dịch với 32 GiB RAM, còn máy mình dùng chỉ có 15. Vì vậy phần toán của các ví dụ đã được kiểm, còn cú pháp Rattle thì mới đối chiếu với bản gốc.</p>
+<h3>Đã đối chiếu</h3><p>Các đoạn code chính thức được so với toàn văn hướng dẫn, tài liệu tham chiếu và mô hình đe dọa ở commit 3237c14. Đã sửa bài 10: phải tự build trình biên dịch trước khi chạy ví dụ. Hai phòng thử ở bài 5 và bài 8 là mô phỏng trên trình duyệt.</p>
+<h3>Độ tin của các con số</h3><ul><li>Mục tiêu 10 lần, 100 mili giây và zlib nhanh hơn 1,5 lần là của Anthropic.</li><li>Số đo ở bài 11 đến từ hai tác giả độc lập, mỗi bên một máy, ít mẫu thử.</li><li>So sánh với Dafny và Lean ở bài 13 là kiến thức chung, không đo.</li></ul>
+<h3>Đã sửa gì khi rà đề mục</h3><ul><li>Đặt bài "được chứng minh tới đâu" lên thứ ba, để không hiểu quá lời ngay từ đầu.</li><li>Tách bài đọc AnTT khỏi bài viết bằng chứng, vì người duyệt chỉ cần đọc.</li><li>Tách riêng bài tốc độ, vì lý do bạn quan tâm tới ngôn ngữ này là biên dịch nhanh.</li><li>Chưa phủ: bằng chứng viết tay cho con trỏ thô, <code>async</code>, SIMD và hợp đồng vào ra.</li></ul>
+<h3>Mọi nguồn</h3>${nguonDs(Object.keys(S))}</div>`}};
+const di=(cuon=true)=>{const h=location.hash.slice(1),b=B.find(x=>x.id===h);if(b)bai(b);else if(Object.hasOwn(trang,h))trang[h]();else nha();
+document.querySelectorAll('nav a').forEach(a=>{const r=a.hash.slice(1);r===h||(r==='muc-luc'&&!b&&!Object.hasOwn(trang,h))?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});if(cuon)scrollTo(0,0)};
+/* Đồng bộ giữa các máy của cùng một người */
+let ref=null,san=false,dang=false,can=false;const bao=s=>$('db').textContent=s;
+const gop=x=>{let d=false;for(const[id,a]of Object.entries(x?.h||{}))for(const[i,v]of Object.entries(a||{}))if(!(P.h[id]?.[i]?.t>=v.t)){(P.h[id]??={})[i]={c:+v.c,t:+v.t||0};d=true}for(const[id,t]of Object.entries(x?.x||{}))if(t>(P.x[id]||0)){P.x[id]=+t;d=true}if((x?.tg||0)>P.tg){P.gan=String(x.gan||'');P.tg=+x.tg;d=true}return d};
+const day=async()=>{if(!ref||!san)return;if(dang){can=true;return}dang=true;try{await ref.set(JSON.parse(JSON.stringify(P)));bao('Tiến độ được đồng bộ giữa các máy bạn đăng nhập.')}catch{bao('Chưa đồng bộ được, tiến độ lưu trên máy này.')}dang=false;if(can){can=false;day()}};
+const luu=()=>{LS.set(P);day()};
+const noi=async()=>{const db=await window.claude?.use?.('db'),u=await window.claude?.use?.('user');if(!db||!u)return;const id=await u.id();if(!id)return;ref=db.doc('data/users/'+id+'/rattle');
+ref.onSnapshot(s=>{if(s.metadata?.fromCache)return;const x=s.exists?s.data():null,d=gop(x),dau=!san;san=true;LS.set(P);bao('Tiến độ được đồng bộ giữa các máy bạn đăng nhập.');if(dau&&JSON.stringify([P.h,P.x])!==JSON.stringify([x?.h||{},x?.x||{}]))day();if(d&&m.querySelector('.hero'))di(false)},()=>bao('Chưa đồng bộ được, tiến độ lưu trên máy này.'))};
+di();addEventListener('hashchange',()=>di());noi().catch(()=>{});
+}</script></body></html>

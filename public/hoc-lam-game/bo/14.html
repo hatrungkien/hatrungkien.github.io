@@ -1,0 +1,24 @@
+<section data-b="Chuẩn bị và tải bộ xuất">
+<ol><li>Đặt tên và biểu tượng: <b>Project Settings → Application → Config</b>.</li><li>Tải bộ xuất: menu <b>Editor → Manage Export Templates</b>, tích Web, Windows và Android nếu cần, bấm <b>Install Selected Templates</b>. Chỉ cần làm một lần cho mỗi phiên bản Godot.</li></ol>
+<h3>Danh sách kiểm tra trước khi đưa ai chơi</h3><ul><li>Chơi từ đầu tới cuối không có dòng đỏ ở Debugger.</li><li>Có cách chơi lại và cách thoát.</li><li>Có một dòng nói phím điều khiển.</li><li>Tắt được tiếng.</li><li>File ghi nguồn hình và âm thanh đầy đủ.</li></ul></section>
+<section data-b="Bản web, đưa lên itch.io"><p>Nên làm đầu tiên: miễn phí, không cần duyệt, người chơi không phải cài gì.</p>
+<ol><li><b>Project → Export → Add → Web</b>. Để <b>Thread Support tắt</b>, cách này chạy được trên cả iPhone và không cần cấu hình máy chủ.</li>
+<li>Bấm Export Project, tạo thư mục trống, đặt tên file đúng là <code>index.html</code>. Bỏ tích Export With Debug.</li>
+<li>Chọn mọi file trong thư mục đó, nén thành một file zip. <code>index.html</code> phải nằm ngay lớp ngoài cùng.</li>
+<li>Tạo tài khoản <a href="https://itch.io/">itch.io</a>, bấm <b>Upload new project</b>. Kind of project chọn <b>HTML</b>.</li>
+<li>Tải zip lên, tích <b>This file will be played in the browser</b>. Kích thước khung 960 × 540, bật nút toàn màn hình.</li>
+<li>Để chế độ Draft, tự chơi thử, rồi chuyển sang Public và gửi link.</li></ol>
+<p>Giới hạn của itch.io cho bản web: tối đa 1.000 file, tổng 500 MB sau giải nén, mỗi file 200 MB. Game mẫu ở đây khoảng 33 MB, gần hết là engine.</p>
+<div class="luu"><p>Mở <code>index.html</code> bằng cách bấm đúp sẽ <b>không chạy</b>, vì trình duyệt chặn. Muốn thử trên máy, dùng nút Remote Deploy ở góc trên bên phải Godot và chọn chạy trong trình duyệt. Bản web chỉ dùng được renderer Compatibility, và dự án C# chưa xuất ra web được.</p></div></section>
+<section data-b="Bản Windows"><ol><li>Export → Add → <b>Windows Desktop</b>.</li><li>Bật <b>Embed PCK</b> để chỉ còn một file <code>.exe</code>.</li><li>Export Project, nén lại, gửi đi.</li></ol>
+<p>Người nhận sẽ thấy cảnh báo “Windows protected your PC” vì file chưa ký số. Đây là chuyện bình thường với game nhỏ. Tải qua itch.io hoặc Steam thì người chơi yên tâm hơn.</p></section>
+<section data-b="Điện thoại Android và iPhone">
+<h3>Android</h3><ol><li>Từ Godot 4.8, bấm Export → Add → <b>Android</b>, rồi bấm vào dòng cảnh báo để Godot tự tải và cài Java với Android SDK.</li><li>Trên điện thoại: Cài đặt → Giới thiệu → bấm 7 lần vào Số phiên bản, rồi bật Gỡ lỗi USB.</li><li>Cắm cáp, bấm nút Remote Deploy trong Godot. Game tự cài và chạy trên máy.</li><li>Thêm nút bấm cảm ứng: node <b>TouchScreenButton</b>, ô Action điền đúng tên hành động như <code>jump</code>. Code nhân vật không phải sửa.</li></ol>
+<p>Lên Google Play cần tài khoản nhà phát triển (phí một lần 25 USD). Tài khoản cá nhân mới còn phải thử kín với <b>ít nhất 12 người trong 14 ngày liên tục</b> trước khi được phát hành. Nên tính trước khoảng thời gian này.</p>
+<h3>iPhone</h3><p>Muốn xuất cho iPhone bắt buộc có máy Mac cài Xcode; lên App Store cần tài khoản Apple 99 USD mỗi năm. Nếu chỉ có Windows, cách thực tế nhất là bản web: mở link itch.io bằng Safari.</p></section>
+<section data-b="Steam và việc cần làm khi ra mắt">
+<ul><li>Phí 100 USD cho mỗi game, được trả lại khi game đạt 1.000 USD doanh thu.</li><li>Sau khi trả phí phải đợi 30 ngày mới được phát hành.</li><li>Trang cửa hàng phải để ở trạng thái “sắp ra mắt” ít nhất 2 tuần.</li><li>Valve duyệt trong khoảng 1 đến 5 ngày.</li></ul>
+<p>Đừng đưa game đầu tay lên Steam. Hãy đăng 3 đến 5 game nhỏ trên itch.io, xem trò nào được chơi nhiều, rồi làm lớn trò đó.</p>
+<h3>Trang giới thiệu game</h3><ul><li>Ảnh đầu tiên phải là <b>lúc đang chơi</b>, không phải màn hình tiêu đề.</li><li>Một ảnh động dài 5 giây đáng giá hơn mười dòng mô tả.</li><li>Dòng mô tả đầu: bạn làm gì trong game, không phải cốt truyện.</li></ul>
+<div class="thu"><b>Sản phẩm của bộ này</b>Một đường link mà bạn bè bấm vào là chơi được. Gửi cho ba người và ghi lại phản hồi theo mẫu ở <a href="#bo-12">bộ 12</a>.</div>
+<p>Nguồn: <a href="https://itch.io/docs/creators/html5">itch.io</a>, <a href="https://support.google.com/googleplay/android-developer/answer/14151465">Google Play</a>, <a href="https://partner.steamgames.com/doc/gettingstarted/appfee">phí Steam</a>, <a href="https://partner.steamgames.com/doc/gettingstarted/onboarding">quy trình Steam</a>, <a href="https://docs.godotengine.org/en/stable/tutorials/export/exporting_projects.html">xuất dự án Godot</a>.</p></section>

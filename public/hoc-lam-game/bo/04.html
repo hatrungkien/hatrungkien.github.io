@@ -1,0 +1,28 @@
+<h3>Bạn sẽ học</h3><ul><li>Quản lý bầy quái, tự tìm mục tiêu gần nhất</li><li>Đạn, máu, thời gian bất tử</li><li>Kinh nghiệm, lên cấp, chọn nâng cấp</li><li>Tạm dừng game mà bảng chọn vẫn bấm được</li></ul>
+<section data-b="Tạo dự án, chia lớp va chạm"><x-duan p="song-sot"></x-duan>
+<div class="scroll"><table><tr><th>Đối tượng</th><th>Layer</th><th>Mask</th><th>Ý nghĩa</th></tr><tr><td>Người chơi</td><td>1</td><td>1</td><td>Không bị quái đẩy</td></tr><tr><td>Quái</td><td>2</td><td>2</td><td>Quái chen nhau nên tự tản ra</td></tr><tr><td>Đạn</td><td>tắt</td><td>2</td><td>Chỉ trúng quái</td></tr></table></div>
+<p>Vẽ bảng này <b>trước khi</b> viết code. Phần lớn lỗi “đạn bắn trúng mình” đến từ việc không vẽ nó.</p></section>
+<section data-b="Viên đạn"><x-canh f="song-sot/bullet.tscn"></x-canh><x-code f="song-sot/bullet.gd"></x-code>
+<p>Đạn tự biến mất sau 1,2 giây nhờ một đồng hồ tạm. Tham số <code>false</code> khiến đồng hồ này <b>dừng theo</b> khi game tạm dừng, nếu không đạn sẽ biến mất trong lúc bạn đang chọn nâng cấp.</p></section>
+<section data-b="Người chơi tự ngắm bắn"><x-canh f="song-sot/player.tscn"></x-canh><x-code f="song-sot/player.gd"></x-code><ul>
+<li><b>Tìm mục tiêu gần nhất</b>: duyệt cả nhóm, giữ lại con gần nhất. Mẫu này dùng lại ở bộ 6, chỉ đổi tiêu chí.</li>
+<li><b>Bất tử 0,8 giây</b> sau khi bị cắn. Không có nó, đứng cạnh một con quái là mất hết máu trong chưa đầy một phần mười giây.</li>
+<li><b>Xòe đạn</b>: công thức <code>i - (n - 1) / 2</code> canh đều quanh hướng ngắm, dù bao nhiêu viên.</li></ul>
+<div class="thu"><b>Chạy thử</b><kbd>F6</kbd>: chấm tròn xanh chạy được, chưa bắn vì chưa có quái.</div></section>
+<section data-b="Quái và viên ngọc"><x-canh f="song-sot/enemy.tscn"></x-canh><x-code f="song-sot/enemy.gd"></x-code><x-canh f="song-sot/gem.tscn"></x-canh><x-code f="song-sot/gem.gd"></x-code>
+<p>Hai cảnh này tìm người chơi qua nhóm <code>player</code>, nên chạy riêng bằng <kbd>F6</kbd> sẽ báo lỗi. Bình thường, đợi bước sau.</p>
+<p><b>Motion Mode = Floating</b> là chế độ cho game nhìn từ trên xuống: không có khái niệm sàn và trần. Quên đổi thì nhân vật trượt kỳ lạ khi chạm nhau.</p></section>
+<section data-b="Trọng tài: đợt quái, lên cấp, bảng chọn"><x-canh f="song-sot/main.tscn"></x-canh><x-code f="song-sot/main.gd"></x-code>
+<h3>Tạm dừng đúng cách</h3><p><code>get_tree().paused = true</code> dừng mọi node. Nút bấm cũng bị dừng, trừ khi HUD đặt <b>Process Mode = Always</b>. Đây là lỗi mà gần như ai cũng gặp ở lần đầu: game treo, bấm nút không ăn.</p>
+<h3>Cân bằng</h3><p>Mỗi giây quái nhanh thêm 0,9 và ra dày hơn; mỗi 20 giây thêm 1 máu. Đổi lại, người chơi lên cấp khoảng 7 đến 9 lần mỗi ván. Muốn chỉnh, hãy ghi lại: chết ở giây thứ mấy, lúc đó cấp mấy. Sửa một số, chơi ba ván, rồi mới sửa số tiếp theo.</p>
+<div class="thu"><b>Chạy thử</b><kbd>F5</kbd>: quái kéo tới từ mọi phía, rơi ngọc, đủ ngọc thì game dừng và hiện ba lựa chọn, hết 60 giây thì thắng.</div>
+<div class="hai"><x-anh s="song-sot" c="Đang chơi, còn 36 giây."></x-anh><x-anh s="song-sot-2" c="Bảng nâng cấp khi lên cấp."></x-anh></div></section>
+<section data-b="Lỗi hay gặp, thử thách, tự kiểm tra">
+<div class="scroll"><table class="stack"><thead><tr><th>Hiện tượng</th><th>Nguyên nhân</th></tr></thead><tbody>
+<tr><td>Hiện bảng nâng cấp nhưng bấm không được</td><td>HUD chưa đặt Process Mode = Always</td></tr>
+<tr><td>Lỗi <code>position on null</code> ở quái</td><td>Player chưa vào nhóm <code>player</code></td></tr>
+<tr><td>Súng không bắn</td><td>Quái chưa vào nhóm <code>enemies</code>, hoặc chưa kéo <code>bullet.tscn</code></td></tr>
+<tr><td>Đạn bay xuyên quái</td><td>Mask của Bullet chưa bật ô 2</td></tr>
+<tr><td>Càng chơi càng giật</td><td>Quá nhiều node. Giảm số quái, hoặc tìm mục tiêu 5 lần mỗi giây thay vì 60</td></tr></tbody></table></div>
+<h3>Thử thách</h3><ol><li><b>Dễ.</b> Thêm nâng cấp “hút ngọc xa hơn”.</li><li><b>Vừa.</b> Thêm loại quái thứ hai: to, chậm, 10 máu, xuất hiện từ giây 30.</li><li><b>Khó.</b> Thêm vũ khí thứ hai: hai quả cầu xoay quanh người, dùng <code>Vector2.from_angle(time * 3)</code>.</li></ol>
+<h3>Tự kiểm tra</h3><details><summary>Vì sao drop_gem dùng call_deferred?</summary><p>Quái chết trong lúc bộ vật lý đang tính va chạm. Thêm node ngay lúc đó có thể gây lỗi, nên hoãn tới cuối khung hình.</p></details><details><summary>Nâng cấp nào mạnh nhất, vì sao?</summary><p>Thường là thêm đạn, vì nó nhân với cả sát thương và tốc độ bắn. Các chỉ số nhân với nhau tăng mạnh hơn cộng thêm.</p></details></section>

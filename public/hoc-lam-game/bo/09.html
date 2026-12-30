@@ -1,0 +1,23 @@
+<h3>Bạn sẽ học</h3><ul><li>Camera góc nhìn thứ nhất và khóa chuột</li><li>Bắn bằng tia (raycast)</li><li>Kẻ địch bay đuổi theo</li><li>Phản hồi khi bắn trúng</li></ul>
+<section data-b="Tạo dự án"><x-duan p="ban-drone"></x-duan>
+<p>Có hai kiểu bắn trong game. <b>Bắn bằng tia</b>: bấm là trúng ngay, dùng cho súng trường. <b>Bắn đạn bay</b>: viên đạn là một vật thể có tốc độ, dùng cho tên lửa, cung (như bộ 4). Bộ này dùng tia.</p></section>
+<section data-b="Người chơi góc nhìn thứ nhất"><x-canh f="ban-drone/player.tscn"></x-canh><x-code f="ban-drone/player.gd"></x-code><ul>
+<li><b>Xoay ngang cả người, gật chỉ cái đầu.</b> Nếu cả hai cùng xoay trên một node, hình sẽ bị nghiêng dần.</li>
+<li><b>Khóa chuột</b> để xoay vô hạn mà con trỏ không chạy khỏi cửa sổ. Luôn cho phím Esc để thả ra.</li>
+<li><code>clampf(..., -1.3, 1.3)</code> chặn góc gật khoảng 75 độ, tránh lộn ngược.</li>
+<li><code>transform.basis * hướng</code> đổi “tiến lên” của người chơi thành hướng thật trong thế giới.</li>
+<li><code>has_method("take_damage")</code>: trúng tường thì bỏ qua, trúng thứ có máu thì trừ.</li></ul></section>
+<section data-b="Drone"><x-canh f="ban-drone/drone.tscn"></x-canh><x-code f="ban-drone/drone.gd"></x-code>
+<p>Drone bay thẳng tới người chơi nên có thể vướng thùng gỗ, và người chơi núp được. Kẻ địch đi bộ thông minh hơn cần <b>NavigationAgent3D</b>: nướng lưới đường đi một lần rồi hỏi điểm kế tiếp mỗi khung hình.</p></section>
+<section data-b="Đấu trường"><x-canh f="ban-drone/arena.tscn"></x-canh><x-code f="ban-drone/arena.gd"></x-code>
+<div class="thu"><b>Chạy thử</b><kbd>F5</kbd>: bấm vào màn hình để khóa chuột. Drone đỏ bay tới, hai phát là nổ, để nó chạm vào mất 1 máu, hết 5 máu thì hiện kết quả.</div>
+<div class="hai"><x-anh s="ban-drone" c="Drone lao tới giữa tâm ngắm."></x-anh><x-anh s="ban-drone-3" c="Hết máu, hiện số drone đã hạ."></x-anh></div></section>
+<section data-b="Lỗi hay gặp, thử thách, tự kiểm tra">
+<div class="scroll"><table class="stack"><thead><tr><th>Hiện tượng</th><th>Nguyên nhân</th></tr></thead><tbody>
+<tr><td>Mất con trỏ chuột</td><td>Đang bị khóa. Nhấn Esc, hoặc F8 để dừng game</td></tr>
+<tr><td>Bắn không trúng gì</td><td>Target Position của Ray phải là (0, 0, -50), và drone phải có CollisionShape3D</td></tr>
+<tr><td>Đẩy chuột lên lại nhìn xuống</td><td>Đổi dấu trừ trước <code>event.relative.y</code>. Có người thích kiểu này, nên cho chọn trong cài đặt</td></tr>
+<tr><td>Chóng mặt khi chơi</td><td>Tăng góc nhìn Fov của camera lên 85 đến 95, bỏ rung màn hình</td></tr></tbody></table></div>
+<h3>Thử thách</h3><ol><li><b>Dễ.</b> Thêm băng đạn 12 viên và phím R để nạp.</li><li><b>Vừa.</b> Hộp máu hồi 2 máu, xuất hiện mỗi 20 giây.</li><li><b>Vừa.</b> Dùng hiệu ứng mảnh vỡ và tiếng nổ từ <a href="#bo-11">bộ 11</a>.</li><li><b>Khó.</b> Biến thành kinh dị: tắt mặt trời, gắn SpotLight3D làm đèn pin, một kẻ địch duy nhất không thể hạ.</li></ol>
+<h3>Tự kiểm tra</h3><details><summary>Tia bắn khác viên đạn bay ở điểm nào khi thiết kế?</summary><p>Tia thưởng cho ngắm chuẩn. Đạn bay cho phép né và đòi đoán hướng, nên thường dùng cho vũ khí của kẻ địch.</p></details><details><summary>Vì sao tâm ngắm luôn trùng với tia?</summary><p>Tia là con của camera và đi thẳng theo hướng nhìn, tức là luôn ở giữa màn hình.</p></details>
+<p>Đọc thêm: <a href="https://docs.godotengine.org/en/stable/tutorials/physics/ray-casting.html">Bắn tia trong Godot</a>.</p></section>

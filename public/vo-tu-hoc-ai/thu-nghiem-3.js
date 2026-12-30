@@ -1,0 +1,23 @@
+// Hình thử nghiệm đợt ba, cho các bài 40 đến 45. Cùng kiểu với thu-nghiem.js.
+{
+const f=(x,n=2)=>x.toLocaleString('vi-VN',{maximumFractionDigits:n}),pt=x=>f(x*100,0)+'%';
+const thanh=(ten,p,so,mau='')=>`<div class="th"><span>${ten}</span><i><b class="${mau}" style="width:${Math.min(100,Math.max(.5,p*100))}%"></b></i><em>${so}</em></div>`;
+const duong=(ds,cls)=>`<path class="${cls}" d="${ds.map((p,i)=>(i?'L':'M')+p[0].toFixed(1)+' '+p[1].toFixed(1)).join('')}"/>`;
+const TEN=['An','Bình','Chi','Dũng','Hà','Khoa','Lan','Minh','Nga','Phúc'],VT=[[70,60],[170,35],[160,130],[270,85],[60,170],[370,40],[380,130],[480,85],[560,40],[560,150]],
+CANH=[[0,1],[0,2],[1,3],[2,3],[2,4],[3,5],[3,6],[5,7],[6,7],[7,8],[7,9]];
+const phi=z=>{const t=1/(1+.2316419*Math.abs(z)),d=.39894228*Math.exp(-z*z/2)*t*(.31938153+t*(-.356563782+t*(1.781477937+t*(-1.821255978+t*1.330274429))));return z>0?1-d:d};
+// Doanh số giả lập 8 tuần, có nhịp cuối tuần, xu hướng tăng nhẹ và nhiễu cố định
+const CHUOI=[...Array(56)].map((_,i)=>100+i*.5+[0,-6,-4,2,14,38,30][i%7]+((i*7919)%13-6)*1.1);
+const DUDOAN=[h=>CHUOI[41],h=>CHUOI.slice(35,42).reduce((a,b)=>a+b)/7,h=>CHUOI[35+h%7],h=>CHUOI[35+h%7]+3.5*(1+Math.floor(h/7))];
+Object.assign(DEMO,{
+mf:{ten:'Đoán số sao bằng độ lệch và gu',o:[['m','Phim hay hơn trung bình',-1,1,.1,.5],['u','Người này chấm rộng tay',-1,1,.1,-.2],['a','Người thích hành động',-1,1,.1,.8],['b','Phim có nhiều hành động',-1,1,.1,-.6]],ve({m,u,a,b}){const g=a*b,s=Math.max(1,Math.min(5,3.7+m+u+g));
+return thanh('Đoán',(s-1)/4,f(s,2)+' sao')+`<p>3,7 (trung bình chung) ${m<0?'−':'+'} ${f(Math.abs(m))} (phim) ${u<0?'−':'+'} ${f(Math.abs(u))} (người) ${g<0?'−':'+'} ${f(Math.abs(g))} (gu) = <b>${f(3.7+m+u+g)}</b>. ${g<-.2?'Gu ngược nhau nên bị trừ.':g>.2?'Gu hợp nhau nên được cộng.':'Gu gần như không ảnh hưởng.'} Mô hình thật có vài chục trục gu, máy tự học ra và không có tên.</p>`}},
+gn:{ten:'Tin lan qua mạng bạn bè',o:[['l','Số tầng của mạng đồ thị',0,5,1,1],['n','Đứng ở nút',TEN,0]],ve({l,n}){const kc=Array(10).fill(99);kc[n]=0;for(let k=0;k<6;k++)for(const[a,b]of CANH){kc[a]=Math.min(kc[a],kc[b]+1);kc[b]=Math.min(kc[b],kc[a]+1)}
+const t=kc.filter(x=>x<=l).length;return`<svg viewBox="0 0 620 210" role="img" aria-label="Đồ thị 10 người, tô đậm ${t} người đã góp tin">${CANH.map(([a,b])=>`<path d="M${VT[a]}L${VT[b]}" style="stroke:var(--ke);stroke-width:2"/>`).join('')}${VT.map(([x,y],i)=>`<circle cx="${x}" cy="${y}" r="17" style="fill:${i===n?'var(--do)':kc[i]<=l?'var(--tim)':'var(--nen)'};stroke:var(--tim);stroke-width:2"/><text x="${x}" y="${y+34}" text-anchor="middle" style="font-size:14px">${TEN[i]}</text>`).join('')}</svg><p>Sau ${l} tầng, vectơ của ${TEN[n]} đã trộn tin từ <b>${t} trên 10</b> người. ${t===10?'Mọi người đều đã nằm trong đó, nên các vectơ bắt đầu giống nhau.':'Mỗi tầng chỉ đi xa thêm một bước.'}</p>`}},
+cb:{ten:'Một ngưỡng, hai nhóm',o:[['k','Ngưỡng duyệt vay',['Chung một ngưỡng','Chỉnh để tỉ lệ duyệt bằng nhau'],0],['t','Ngưỡng của nhóm A',.2,.8,.01,.5]],ve({k,t}){
+const G=[['Nhóm A',.6],['Nhóm B',.35]],duyet=(p,n)=>p*(1-phi((n-.62)/.15))+(1-p)*(1-phi((n-.38)/.15));let nb=t;if(k){const d=duyet(.6,t);let a=0,b=1;for(let i=0;i<40;i++){nb=(a+b)/2;duyet(.35,nb)>d?a=nb:b=nb}}
+return`<div class="scroll"><table><thead><tr><th></th><th>Nhóm A</th><th>Nhóm B</th></tr></thead><tbody>${[['Trả được nợ thật',(p)=>p],['Ngưỡng',(p,n)=>n,1],['Được duyệt',duyet],['Người tốt được duyệt',(p,n)=>1-phi((n-.62)/.15)],['Người được duyệt trả đủ',(p,n)=>p*(1-phi((n-.62)/.15))/duyet(p,n)]].map(([ten,h,so])=>`<tr><td>${ten}</td>${G.map(([,p],i)=>{const v=h(p,i?nb:t);return`<td>${so?f(v):pt(v)}</td>`}).join('')}</tr>`).join('')}</tbody></table></div><p>${k?'Tỉ lệ duyệt đã bằng nhau, đổi lại hai dòng dưới lệch nhau.':'Người trả được nợ ở hai nhóm có cơ hội như nhau, nhưng tỉ lệ duyệt và độ chắc khi duyệt thì lệch.'} Số liệu tự đặt để minh họa.</p>`}},
+ts:{ten:'Đoán doanh số 14 ngày tới',o:[['k','Cách đoán',['Lặp lại hôm nay','Trung bình 7 ngày','Lặp lại cùng thứ tuần trước','Cùng thứ, cộng xu hướng'],0]],ve({k}){const X=i=>10+i*10.6,Y=v=>215-(v-85)*1.95,dd=[...Array(14)].map((_,h)=>DUDOAN[k](h)),mae=dd.reduce((s,v,h)=>s+Math.abs(v-CHUOI[42+h]),0)/14;let q=0;for(let i=7;i<42;i++)q+=Math.abs(CHUOI[i]-CHUOI[i-7])/35;
+return`<svg viewBox="0 0 600 225" role="img" aria-label="Đường doanh số 56 ngày và phần đoán 14 ngày cuối"><path d="M${X(41.5)} 5V220" style="stroke:var(--mo);stroke-width:1;stroke-dasharray:5 5"/>${duong(CHUOI.map((v,i)=>[X(i),Y(v)]),'d1')}${duong(dd.map((v,h)=>[X(42+h),Y(v)]),'d2')}</svg><p>Tím là thật, đỏ là đoán. Sai lệch trung bình <b>${f(mae,1)}</b>. MASE = <b>${f(mae/q)}</b>, tức sai lệch này so với kiểu lặp cùng thứ trên phần đã học. Dưới 1 là tốt hơn mốc.</p>`}}
+});
+}

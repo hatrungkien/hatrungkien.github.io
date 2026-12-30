@@ -1,0 +1,141 @@
+<section data-b="Có nên đổi không">
+<div class="scroll"><table class="stack"><thead><tr><th>Tình huống</th><th>Nên làm</th></tr></thead><tbody>
+<tr><td>Làm game 2D một mình, bán trên Steam hoặc itch.io</td><td>Ở lại Godot</td></tr>
+<tr><td>Muốn xin việc ở studio game điện thoại</td><td>Unity</td></tr>
+<tr><td>Mê đồ họa cao, bắn súng, game lớn</td><td>Unreal, cần máy mạnh</td></tr>
+<tr><td>Đang làm dở một game</td><td>Không đổi giữa chừng. Xong rồi hãy đổi</td></tr></tbody></table></div>
+<p>Đọc tin tuyển dụng của ba studio bạn muốn vào. Họ dùng gì thì học nấy, đó là cách chọn chắc nhất.</p></section>
+<section data-b="Từ điển đối chiếu">
+<div class="scroll"><table><tr><th>Godot</th><th>Unity</th><th>Unreal</th></tr>
+<tr><td>Node</td><td>GameObject + Component</td><td>Actor + Component</td></tr><tr><td>Cảnh dùng lại</td><td>Prefab</td><td>Blueprint Class</td></tr><tr><td>Cảnh chính</td><td>Scene</td><td>Level</td></tr>
+<tr><td><code>_ready</code></td><td><code>Start</code></td><td>BeginPlay</td></tr><tr><td><code>_process</code></td><td><code>Update</code></td><td>Tick</td></tr><tr><td><code>_physics_process</code></td><td><code>FixedUpdate</code></td><td>Tick, physics sub-step</td></tr>
+<tr><td><code>delta</code></td><td><code>Time.deltaTime</code></td><td>Delta Seconds</td></tr><tr><td>Tín hiệu</td><td>UnityEvent, C# event</td><td>Event Dispatcher</td></tr><tr><td><code>@export</code></td><td><code>[SerializeField]</code></td><td>Instance Editable</td></tr>
+<tr><td>Resource</td><td>ScriptableObject</td><td>Data Asset</td></tr><tr><td>Area2D, Area3D</td><td>Collider bật Is Trigger</td><td>Overlap</td></tr><tr><td>CharacterBody3D</td><td>CharacterController</td><td>Character</td></tr>
+<tr><td><code>queue_free()</code></td><td><code>Destroy()</code></td><td>Destroy Actor</td></tr><tr><td>Autoload</td><td>Singleton, DontDestroyOnLoad</td><td>Game Instance</td></tr><tr><td>TileMapLayer</td><td>Tilemap</td><td>Paper2D Tile Map</td></tr></table></div>
+<p>Khác biệt lớn nhất: ở Godot mỗi node một script và ghép bằng cây; ở Unity và Unreal một vật thể mang nhiều thành phần (component).</p></section>
+<section data-b="Bắt đầu với Unity"><ol><li>Tải <a href="https://unity.com/download">Unity Hub</a>, tạo tài khoản, chọn giấy phép Personal (miễn phí khi doanh thu và vốn dưới 200.000 USD).</li><li>Trong Hub, thẻ Installs, cài bản <b>6.7 LTS</b> (ra ngày 9/12/2026, được sửa lỗi trong 2 năm).</li><li>New Project, chọn mẫu Universal 2D hoặc Universal 3D.</li><li>Học khóa chính thức <a href="https://learn.unity.com/course/roll-a-ball?version=6.0">Roll-a-Ball</a>, khoảng 3 giờ. Nó gần giống hệt <a href="#bo-08">bộ 8</a> nên bạn sẽ thấy quen.</li></ol>
+<p>Cùng một việc, tàu bay theo phím, viết bằng C# cho Unity:</p>
+<pre data-t="Player.cs" data-k="chu">using UnityEngine;
+using UnityEngine.InputSystem;
+
+public class Player : MonoBehaviour
+{
+    [SerializeField] float speed = 5f;      // mét mỗi giây, không phải pixel
+
+    void Update()
+    {
+        var key = Keyboard.current;
+        if (key == null) return;
+        var direction = new Vector2(
+            key.rightArrowKey.value - key.leftArrowKey.value,
+            key.upArrowKey.value - key.downArrowKey.value);
+        direction = Vector2.ClampMagnitude(direction, 1f);
+        transform.position += (Vector3)(direction * speed * Time.deltaTime);
+    }
+}</pre>
+<p>Đoạn C# trên đã qua trình biên dịch, chưa bấm Play trong Unity thật. Game hoàn chỉnh ở phần 5. Unity 7 dự kiến ra đầu năm 2027; cứ học trên 6.7 LTS.</p></section>
+<section data-b="Bắt đầu với Unreal"><ol><li>Kiểm tra máy: Epic khuyên Windows 11, RAM 32 GB, card đồ họa từ 8 GB. Máy yếu hơn vẫn mở được nhưng rất chậm.</li><li>Tải Epic Games Launcher, thẻ Unreal Engine, cài bản <b>5.9</b>. Chừa ổ cứng rộng.</li><li>Tạo dự án từ mẫu <b>First Person</b> hoặc <b>Third Person</b>, chọn Blueprint. Bấm Play là đi lại được ngay.</li><li>Học <b>Blueprint</b> trước, nối khối bằng chuột. C++ để sau.</li><li>Bài tập: thêm bia bắn vào mẫu First Person, bắn trúng thì biến mất và cộng điểm. Đây chính là <a href="#bo-09">bộ 9</a>.</li></ol>
+<p>Về tiền: miễn phí khi học; khi bán game, trả 5% phần doanh thu vượt 1 triệu USD đầu tiên của mỗi sản phẩm.</p>
+<div class="thu"><b>Sản phẩm của bộ này</b>Làm lại Né thiên thạch ở engine mới. Bạn đã biết rõ luật chơi, nên toàn bộ sức lực dành cho việc học công cụ.</div>
+<p>Nguồn: <a href="https://unity.com/products/pricing-updates">giá Unity</a>, <a href="https://unity.com/blog/unity-6.7-lts-is-now-available">Unity 6.7 LTS</a>, <a href="https://dev.epicgames.com/documentation/unreal-engine/hardware-and-software-specifications-for-unreal-engine">cấu hình Unreal</a>, <a href="https://www.gamingonlinux.com/2026/12/epic-games-get-more-generous-with-the-new-unreal-engine-5-9-eula/">điều khoản Unreal 5.9</a>.</p></section>
+<section data-b="Làm lại Né thiên thạch bằng Unity">
+<p>Cùng luật chơi với <a href="#bo-02">bộ 2</a>, cùng công thức độ khó. Mở hai bản cạnh nhau, bạn sẽ thấy phần khác nhau chủ yếu là tên gọi.</p>
+<ol><li>Trong Unity Hub tạo dự án mẫu <b>Universal 2D</b>. Camera mặc định cỡ 5, tức thấy 10 mét chiều cao.</li>
+<li>Khung Project: tạo thư mục <code>Scripts</code>, bấm phải <b>Create → MonoBehaviour Script</b>, tạo ba file <code>Player</code>, <code>Meteor</code>, <code>Game</code> rồi dán code bên dưới. Tên file phải trùng tên class. Dán đủ cả ba mới hết lỗi đỏ, vì chúng gọi lẫn nhau.</li>
+<li><b>Tàu.</b> Khung Hierarchy: bấm phải <b>2D Object → Sprites → Triangle</b>, tên <code>Player</code>, vị trí (0, -3, 0). Bấm <b>Add Component</b> thêm <code>Circle Collider 2D</code> (bật <b>Is Trigger</b>, Radius 0.3), thêm <code>Rigidbody 2D</code> (Body Type chọn <b>Kinematic</b>), rồi thêm <code>Player</code>.</li>
+<li><b>Đá.</b> Tạo <b>2D Object → Sprites → Hexagon Flat-Top</b>, tên <code>Meteor</code>, thêm <code>Circle Collider 2D</code> bật Is Trigger, thêm script <code>Meteor</code>. Kéo nó từ Hierarchy xuống Project để thành <b>prefab</b>, sau đó xóa bản trong Hierarchy.</li>
+<li><b>Chữ.</b> Bấm phải <b>UI → Text - TextMeshPro</b>, đồng ý nhập TMP Essentials, neo lên góc trên, kéo ô chữ đủ rộng cho hai dòng.</li>
+<li><b>Trọng tài.</b> Tạo <b>Create Empty</b>, tên <code>Game</code>, thêm script <code>Game</code>. Kéo prefab Meteor vào ô Meteor Prefab, kéo chữ vào ô Label. Chọn Player, kéo object Game vào ô Game.</li></ol>
+<pre data-t="Player.cs" data-k="chu">using UnityEngine;
+using UnityEngine.InputSystem;
+
+public class Player : MonoBehaviour
+{
+    [SerializeField] float speed = 5f;      // mét mỗi giây, không phải pixel
+    [SerializeField] Game game;
+
+    void Update()
+    {
+        var key = Keyboard.current;
+        if (key == null) return;
+        var direction = new Vector2(
+            key.rightArrowKey.value - key.leftArrowKey.value,
+            key.upArrowKey.value - key.downArrowKey.value);
+        direction = Vector2.ClampMagnitude(direction, 1f);
+
+        Vector3 next = transform.position + (Vector3)(direction * speed * Time.deltaTime);
+        next.x = Mathf.Clamp(next.x, -8.4f, 8.4f);      // camera cỡ 5 thấy khoảng ±8,9 × ±5 mét
+        next.y = Mathf.Clamp(next.y, -4.6f, 4.6f);
+        transform.position = next;
+    }
+
+    void OnTriggerEnter2D(Collider2D other)             // giống area_entered bên Godot
+    {
+        if (other.TryGetComponent&lt;Meteor&gt;(out _)) game.Over();
+    }
+}</pre>
+<pre data-t="Meteor.cs" data-k="chu">using UnityEngine;
+
+public class Meteor : MonoBehaviour
+{
+    public float speed = 3f;
+
+    void Update()
+    {
+        transform.position += Vector3.down * speed * Time.deltaTime;
+        transform.Rotate(0f, 0f, 90f * Time.deltaTime);
+        if (transform.position.y &lt; -6f) Destroy(gameObject);    // queue_free()
+    }
+}</pre>
+<pre data-t="Game.cs" data-k="chu">using TMPro;
+using UnityEngine;
+using UnityEngine.InputSystem;
+using UnityEngine.SceneManagement;
+
+public class Game : MonoBehaviour
+{
+    [SerializeField] Meteor meteorPrefab;       // PackedScene bên Godot
+    [SerializeField] TMP_Text label;
+
+    float score;
+    float wait;
+    bool over;
+
+    void Start()
+    {
+        Time.timeScale = 1f;                    // ván trước đã dừng giờ, mở lại
+    }
+
+    void Update()
+    {
+        if (over)
+        {
+            var key = Keyboard.current;
+            if (key != null &amp;&amp; key.spaceKey.wasPressedThisFrame)
+                SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+            return;
+        }
+        score += Time.deltaTime;
+        label.text = $"{score:0} giây";
+
+        wait -= Time.deltaTime;
+        if (wait &gt; 0f) return;
+        wait = Mathf.Max(0.18f, 0.7f - score * 0.012f);         // cùng công thức với bản Godot
+        var at = new Vector3(Random.Range(-8.4f, 8.4f), 6f, 0f);
+        var meteor = Instantiate(meteorPrefab, at, Quaternion.identity);
+        meteor.speed = Random.Range(2f, 4f) + score * 0.06f;
+    }
+
+    public void Over()
+    {
+        over = true;
+        Time.timeScale = 0f;
+        label.text = $"Thua! Sống được {score:0} giây\nPhím cách: chơi lại";
+    }
+}</pre>
+<div class="thu"><b>Phải thấy</b>Bấm Play: đá rơi ngày càng dày, chạm đá thì mọi thứ đứng yên và hiện số giây, phím cách để chơi lại.</div>
+<div class="scroll"><table class="stack"><thead><tr><th>Trục trặc</th><th>Nguyên nhân thường gặp</th></tr></thead><tbody>
+<tr><td>Bay xuyên qua đá</td><td>Tàu thiếu Rigidbody 2D. Hai collider chỉ báo va chạm khi ít nhất một bên có Rigidbody</td></tr>
+<tr><td><code>NullReferenceException</code></td><td>Một ô trong Inspector còn ghi None. Giống lỗi quên kéo cảnh bên Godot</td></tr>
+<tr><td>Mất hết số liệu vừa chỉnh</td><td>Bạn chỉnh lúc đang Play. Unity trả mọi thứ về như cũ khi dừng</td></tr></tbody></table></div>
+<p>Ba file này đã biên dịch không lỗi với thư viện Unity 2021.3 (phần bàn phím và chữ đối chiếu theo tên hàm của gói chính thức). Mình chưa bấm Play trong Unity, nên nếu gặp trục trặc, hãy ngờ các bước kéo thả trước.</p></section>
