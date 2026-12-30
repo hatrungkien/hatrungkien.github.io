@@ -1,0 +1,32 @@
+Nguồn dữ liệu của kho từ (kho.js)
+
+1. Danh sách từ và cấp A, B, C
+국립국어원 「한국어 학습용 어휘 목록」 (2003), 공공누리 제1유형 (KOGL Type 1).
+https://www.korean.go.kr
+Danh sách gốc không ghi cấp TOPIK. Quy cấp A thành TOPIK 1-2, B thành 3-4, C thành 5-6 là ước lượng.
+
+2. Câu ví dụ tiếng Hàn và cách chia nhóm
+PZDA, https://github.com/munhkuu/pzda, dùng theo giấy phép MIT dưới đây.
+Nghĩa tiếng Việt, âm Hán Việt và tên nhóm do Claude soạn.
+
+MIT License
+
+Copyright (c) 2026 Undarmaa Munkhtulkhuur
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

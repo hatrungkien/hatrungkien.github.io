@@ -1,0 +1,28 @@
+<section data-b="Hiểu mô hình chủ phòng"><x-duan p="choi-chung"></x-duan>
+<p>Mỗi máy chạy một bản game riêng. Chơi mạng là làm cho các bản đó <b>trông giống nhau</b> dù tin nhắn tới trễ. Trong mô hình này một người là chủ phòng (server), luôn có mã số 1, những người khác nối vào.</p>
+<ul><li><b>MultiplayerSpawner</b>: chủ phòng thêm nhân vật thì các máy khác tự thêm theo.</li><li><b>MultiplayerSynchronizer</b>: chép thuộc tính, ở đây là <code>position</code>, từ máy sở hữu sang máy khác.</li><li><b>Authority</b> (quyền): mỗi nhân vật chỉ nghe phím của đúng một máy.</li></ul></section>
+<section data-b="Nhân vật có chủ"><x-canh f="choi-chung/player.tscn"></x-canh><x-code f="choi-chung/player.gd"></x-code>
+<p>Mẹo nằm ở tên node: chủ phòng đặt tên nhân vật bằng mã số của người chơi. Khi node xuất hiện trên mọi máy, máy nào cũng đọc tên ra và biết ai là chủ. Bỏ dòng kiểm tra quyền, nhấn một phím là mọi nhân vật cùng chạy.</p></section>
+<section data-b="Phòng chơi"><x-canh f="choi-chung/main.tscn"></x-canh><x-code f="choi-chung/main.gd"></x-code></section>
+<section data-b="Chạy thử hai cửa sổ, rồi hai máy"><ol>
+<li>Menu <b>Debug → Customize Run Instances</b>, bật <b>Enable Multiple Instances</b>, đặt 2.</li><li>Nhấn <kbd>F5</kbd>, hai cửa sổ hiện ra. Một bên bấm Tạo phòng, bên kia bấm Vào phòng.</li><li>Đi ở cửa sổ này, nhìn cửa sổ kia.</li></ol>
+<div class="thu"><b>Phải thấy</b>Mỗi cửa sổ có hai nhân vật khác màu, của mình ghi “Tôi”, của người kia ghi “Bạn”. Tắt chủ phòng thì bên kia hiện “Chủ phòng đã thoát”.</div>
+<div class="hai"><x-anh s="choi-chung-host" c="Màn hình chủ phòng."></x-anh><x-anh s="choi-chung-client" c="Màn hình người vào phòng, cùng lúc đó."></x-anh></div>
+<h3>Hai máy cùng wifi</h3><ol><li>Trên máy chủ, mở Command Prompt, gõ <code>ipconfig</code>, tìm dòng IPv4, ví dụ 192.168.1.20.</li><li>Máy kia gõ địa chỉ đó thay cho 127.0.0.1.</li><li>Nếu Windows hỏi về tường lửa, cho phép mạng riêng (Private).</li></ol></section>
+<section data-b="Những điều cần biết trước khi làm game mạng thật">
+<div class="scroll"><table class="stack"><thead><tr><th>Vấn đề</th><th>Hướng giải quyết</th></tr></thead><tbody>
+<tr><td>Chơi qua internet</td><td>Hai nhà khác nhau thường không nối thẳng được. Cần mở cổng ở modem, thuê máy chủ, hoặc dùng dịch vụ trung gian như Steam.</td></tr>
+<tr><td>Nhân vật người khác giật</td><td>Nội suy: vẽ trượt dần tới vị trí mới nhận thay vì nhảy tới.</td></tr>
+<tr><td>Gian lận</td><td>Bản này tin vị trí mà mỗi máy gửi lên, chỉ hợp chơi với bạn bè. Game cạnh tranh phải để máy chủ quyết định mọi thứ.</td></tr>
+<tr><td>Bản web</td><td>Trình duyệt không dùng được ENet. Phải đổi sang <code>WebSocketMultiplayerPeer</code> hoặc WebRTC, vì vậy bộ này không có phần chơi thử trên trang.</td></tr></tbody></table></div>
+<h3>Gửi một sự kiện: RPC</h3><p>Vị trí thay đổi liên tục thì dùng Synchronizer. Chuyện xảy ra một lần như vẫy tay, bắn, chat thì dùng RPC:</p>
+<pre data-t="player.gd (thêm)">func _unhandled_input(event: InputEvent) -> void:
+	if is_multiplayer_authority() and event.is_action_pressed("ui_accept"):
+		wave.rpc()                  # gọi hàm wave trên mọi máy
+
+@rpc("authority", "call_local", "reliable")
+func wave() -> void:
+	$NameLabel.text = "Xin chào!"</pre>
+<h3>Thử thách</h3><ol><li>Người chơi tự nhập tên.</li><li>Ô chat bằng RPC.</li><li>Trò đuổi bắt: chủ phòng quyết định ai là người đuổi.</li></ol>
+<h3>Tự kiểm tra</h3><details><summary>Vì sao không cho máy khách tự thêm nhân vật?</summary><p>Mỗi máy tự thêm thì các máy sẽ khác nhau. Một nơi quyết định, các nơi khác chép theo.</p></details>
+<p>Đọc thêm: <a href="https://docs.godotengine.org/en/stable/tutorials/networking/high_level_multiplayer.html">Chơi mạng trong Godot</a>.</p></section>

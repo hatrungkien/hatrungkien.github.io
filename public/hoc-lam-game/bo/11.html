@@ -1,0 +1,26 @@
+<p>Hãy chơi thử ở trên trước, tắt công tắc <b>Bật hiệu ứng</b>, chơi tiếp một phút, rồi bật lại. Luật chơi không đổi gì cả.</p>
+<section data-b="Dựng sân bắn bia"><x-duan p="cam-giac-game"></x-duan><x-canh f="cam-giac-game/target.tscn"></x-canh><x-code f="cam-giac-game/target.gd"></x-code><x-canh f="cam-giac-game/burst.tscn"></x-canh>
+<p>Cảnh mảnh vỡ không cần script. Dùng <b>CPUParticles2D</b> vì nó chạy giống nhau trên mọi máy và trên web.</p></section>
+<section data-b="Tạo âm thanh không cần file"><p>Tạo <code>sfx.gd</code> bằng <b>Create New → Script</b>:</p><x-code f="cam-giac-game/sfx.gd"></x-code>
+<p>Âm thanh là một dãy số, 22.050 số mỗi giây. Cao độ trượt xuống nghe như nổ, trượt lên nghe như ăn xu. Vài công thức để thử:</p>
+<div class="scroll"><table><tr><th>Tiếng</th><th>Lệnh</th></tr><tr><td>Ăn xu</td><td><code>sfx.play(700, 1400, 0.12)</code></td></tr><tr><td>Nhảy</td><td><code>sfx.play(250, 600, 0.15)</code></td></tr><tr><td>Bắn</td><td><code>sfx.play(900, 200, 0.1, 0.3)</code></td></tr><tr><td>Nổ</td><td><code>sfx.play(200, 40, 0.4, 0.8)</code></td></tr></table></div>
+<p>Muốn dùng file thật: kéo <code>.wav</code> (tiếng ngắn) hoặc <code>.ogg</code> (nhạc) vào dự án, thêm node AudioStreamPlayer. Nguồn: <a href="https://kenney.nl/assets">Kenney</a> (mục Audio, CC0), <a href="https://freesound.org/">Freesound</a> (nhớ lọc theo giấy phép). Để nhạc lặp, chọn file nhạc, thẻ Import, bật Loop, bấm Reimport.</p></section>
+<section data-b="Năm hiệu ứng, xếp theo độ đáng làm"><x-canh f="cam-giac-game/main.tscn"></x-canh><x-code f="cam-giac-game/main.gd"></x-code>
+<div class="scroll"><table class="stack"><thead><tr><th>Hiệu ứng</th><th>Dùng khi</th><th>Đừng quá tay</th></tr></thead><tbody>
+<tr><td>Âm thanh</td><td>Mọi hành động của người chơi</td><td>Đổi cao độ ngẫu nhiên một chút cho đỡ nhàm</td></tr>
+<tr><td>Nảy (Tween)</td><td>Nút bấm, điểm số, vật xuất hiện</td><td>Dưới 0,5 giây</td></tr>
+<tr><td>Mảnh vỡ</td><td>Vật bị phá, chạm đất</td><td>Đừng che mất kẻ địch</td></tr>
+<tr><td>Khựng hình</td><td>Cú đánh mạnh</td><td>0,03 đến 0,1 giây</td></tr>
+<tr><td>Rung màn hình</td><td>Nổ, trúng đòn</td><td>Cho tắt trong cài đặt, có người bị chóng mặt</td></tr></tbody></table></div>
+<p>Đồng hồ khựng hình có tham số cuối là <code>true</code> để nó <b>bỏ qua</b> <code>time_scale</code>. Thiếu tham số đó, 0,05 giây sẽ thành một giây.</p>
+<div class="thu"><b>Chạy thử</b><kbd>F5</kbd>: bấm bia thì có tiếng, mảnh vàng bắn ra, màn hình rung nhẹ, điểm nảy lên. Tắt công tắc thì tất cả biến mất.</div></section>
+<section data-b="Gắn vào game cũ của bạn">
+<p>Với <a href="#bo-02">Né thiên thạch</a>: chép <code>sfx.gd</code> và <code>burst.tscn</code> sang, thêm node Node tên <code>Sfx</code> vào Main và gắn script, rồi thêm vào đầu <code>game_over()</code>:</p>
+<pre data-t="main.gd của Né thiên thạch (thêm)">	$Sfx.play(200, 40, 0.4, 0.8)
+	var burst: CPUParticles2D = preload("res://burst.tscn").instantiate()
+	burst.position = player.position
+	burst.finished.connect(burst.queue_free)
+	add_child(burst)
+	burst.emitting = true</pre>
+<h3>Thử thách</h3><ol><li>Thêm tiếng ăn xu và tiếng nhảy vào Nhảy nhặt xu.</li><li>Làm nhân vật bẹp xuống khi chạm đất bằng Tween trên <code>scale</code>.</li><li>Xem một trận game bạn thích ở tốc độ 0,25 và ghi lại mọi hiệu ứng khi trúng đòn.</li></ol>
+<p>Xem thêm hai bài nói kinh điển, tìm theo tên trên YouTube: <b>Juice it or lose it</b> (15 phút) và <b>The Art of Screenshake</b> (40 phút). Kenney có <a href="https://kenney.nl/learn/must-see-videos-for-indie-developers">danh sách video nên xem</a>.</p></section>

@@ -1,0 +1,30 @@
+<h3>Bạn sẽ học</h3><ul><li>Autoload: dữ liệu sống qua mọi cảnh</li><li>Hộp thoại có lựa chọn, chữ chạy</li><li>Nhiệm vụ theo trạng thái</li><li>Lưu và tải game bằng JSON</li></ul>
+<section data-b="Tạo dự án và bộ nhớ chung"><x-duan p="lang-nho"></x-duan>
+<p>Đổi cảnh là mọi biến trong cảnh cũ mất sạch. Túi đồ và nhiệm vụ phải nằm ở nơi không bị xóa: <b>Autoload</b>, một node luôn có mặt.</p>
+<ol><li>FileSystem: bấm phải, <b>Create New → Script</b>, tên <code>game_state.gd</code>, dán code dưới.</li><li><b>Project → Project Settings → Globals → Autoload</b>: chọn file, Node Name để <code>GameState</code>, bấm Add.</li></ol>
+<x-code f="lang-nho/game_state.gd"></x-code>
+<p><code>user://</code> là thư mục riêng của game trên máy người chơi. Trên Windows, mở bằng menu <b>Project → Open User Data Folder</b> để xem file lưu.</p>
+<p>Lưu ý: JSON chỉ có một kiểu số, nên sau khi tải, số 2 trở thành 2.0. Khi cần số nguyên, bọc bằng <code>int()</code>.</p></section>
+<section data-b="Nhân vật và cách tương tác"><x-canh f="lang-nho/player.tscn"></x-canh><x-code f="lang-nho/player.gd"></x-code>
+<p>Người chơi không cần biết trước mặt là già làng, bông hoa hay rương đồ. Thứ gì ở trong nhóm <code>interactable</code> và có hàm <code>interact()</code> thì tương tác được. Thêm vật mới không phải sửa file này.</p></section>
+<section data-b="Già làng và bông hoa"><x-canh f="lang-nho/npc.tscn"></x-canh><x-code f="lang-nho/npc.gd"></x-code><x-canh f="lang-nho/herb.tscn"></x-canh><x-code f="lang-nho/herb.gd"></x-code>
+<p>Mỗi bông hoa dùng <b>tên node</b> làm mã nhận dạng để nhớ đã bị hái. Vì vậy tên phải khác nhau: Herb1, Herb2, Herb3.</p></section>
+<section data-b="Hộp thoại"><x-canh f="lang-nho/dialogue_box.tscn"></x-canh><x-code f="lang-nho/dialogue_box.gd"></x-code>
+<p>Hộp thoại dừng cả game nhưng chính nó vẫn chạy nhờ Process Mode = Always. Hiệu ứng gõ chữ chỉ là tăng <code>visible_ratio</code> từ 0 lên 1. Khi có câu trả lời, nó phát tín hiệu <code>finished</code> kèm số thứ tự lựa chọn.</p></section>
+<section data-b="Ngôi làng và nhiệm vụ"><x-canh f="lang-nho/village.tscn"></x-canh><x-code f="lang-nho/village.gd"></x-code>
+<h3>Nhiệm vụ là một máy trạng thái</h3><p>Nhiệm vụ luôn ở đúng một trạng thái, và mỗi lần nói chuyện chỉ xét trạng thái đó:</p>
+<pre data-t="Trạng thái nhiệm vụ" data-k="chu">none ──nhận lời──► active ──đủ 3 bông và nói chuyện──► done</pre>
+<p>Vẽ sơ đồ này ra giấy trước cho mọi nhiệm vụ. Nếu không vẽ được, code sẽ rối.</p>
+<p>Dòng <code>await dialogue.finished</code> giúp viết hội thoại từ trên xuống như kịch bản, không phải tách thành nhiều hàm.</p></section>
+<section data-b="Chạy trọn câu chuyện và thử lưu">
+<div class="thu"><b>Chạy thử theo thứ tự</b><ol><li>Tới gần già làng, nhấn E, đọc, chọn “Dạ được ạ”.</li><li>Hái một bông, bấm Lưu.</li><li>Hái thêm một bông nữa, bấm Tải: túi trở lại 1 bông, bông vừa hái mọc lại.</li><li>Hái đủ ba, quay lại: nhận kiếm gỗ, nhiệm vụ xong.</li><li>Bấm Lưu, tắt hẳn game, mở lại, bấm Tải: vẫn còn kiếm.</li></ol></div>
+<div class="hai"><x-anh s="lang-nho" c="Hội thoại có hai lựa chọn."></x-anh><x-anh s="lang-nho-3" c="Xong nhiệm vụ, túi có kiếm gỗ."></x-anh></div></section>
+<section data-b="Lỗi hay gặp, thử thách, tự kiểm tra">
+<div class="scroll"><table class="stack"><thead><tr><th>Hiện tượng</th><th>Nguyên nhân</th></tr></thead><tbody>
+<tr><td><code>Identifier "GameState" not declared</code></td><td>Chưa thêm Autoload, hoặc tên khác hoa thường</td></tr>
+<tr><td>Bấm E hiện hộp thoại rồi đứng hình</td><td>DialogueBox chưa đặt Process Mode = Always</td></tr>
+<tr><td>Nút Lưu bị bấm khi nhấn phím cách</td><td>Focus → Mode của nút phải là None</td></tr>
+<tr><td>Nhấn E không có gì</td><td>NPC chưa vào nhóm <code>interactable</code>, hoặc đứng xa quá 75 pixel</td></tr></tbody></table></div>
+<h3>Thử thách</h3><ol><li><b>Dễ.</b> Thêm dân làng thứ hai chỉ để tán gẫu.</li><li><b>Vừa.</b> Lời thoại khác đi nếu lần đầu người chơi từ chối.</li><li><b>Vừa.</b> Làm cảnh trong nhà, đổi cảnh bằng <code>get_tree().change_scene_to_file()</code>. Túi đồ phải còn nguyên.</li><li><b>Khó.</b> Chuyển lời thoại ra file JSON để người không biết code cũng sửa được.</li></ol>
+<h3>Tự kiểm tra</h3><details><summary>Vì sao không để túi đồ trong player.gd?</summary><p>Đổi cảnh thì node Player bị xóa và tạo lại, túi đồ mất theo.</p></details><details><summary>Nếu file lưu bị hỏng thì sao?</summary><p>load_game trả về false khi nội dung không phải từ điển, game chạy tiếp như chưa có file lưu.</p></details>
+<p>Đọc thêm: <a href="https://docs.godotengine.org/en/stable/tutorials/io/saving_games.html">Lưu game</a>, <a href="https://docs.godotengine.org/en/stable/tutorials/scripting/singletons_autoload.html">Autoload</a>.</p></section>

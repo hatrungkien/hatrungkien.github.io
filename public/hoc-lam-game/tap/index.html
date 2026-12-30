@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<title>Sân tập Godot</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+*{box-sizing:border-box}html,body{margin:0;height:100%;background:#f7f3e6;color:#17130a;font:16px/1.4 system-ui,sans-serif;overflow:hidden;user-select:none;-webkit-user-select:none}
+body{display:flex;flex-direction:column}#san{flex:1;min-height:0;position:relative}canvas{position:absolute;inset:0;outline:0;touch-action:none}
+#cho{position:absolute;inset:0;display:grid;place-content:center;text-align:center;gap:12px;padding:20px;background:#f7f3e6}
+progress{width:min(300px,70vw);height:14px;accent-color:#ffc800}
+#phim{display:none;justify-content:space-between;gap:8px;padding:8px;background:#17130a}.co #phim{display:flex}
+button{flex:1;height:48px;border:0;border-radius:6px;background:#3a3426;color:#fff;font:600 16px system-ui;touch-action:none}
+</style></head><body>
+<div id="san"><canvas id="canvas" tabindex="0"></canvas><div id="cho"><div id="tin">Đang tải Godot, lần đầu hơi lâu</div><progress id="tt" max="1" value="0"></progress></div></div>
+<div id="phim"></div>
+<script src="godot.js"></script><script src="san-tap.js"></script>
+<script>{
+// Trang mẹ gửi {ma, kiem} vào đây bằng postMessage, Godot trả {chu, loi} và {cham} ra.
+const $=i=>document.getElementById(i),goc=location.origin,ra=d=>parent.postMessage({tap:d},'*');
+let vao=null,doi=null,sap=false;
+addEventListener('error',e=>{if(vao&&!sap){sap=true;ra({sap:/call stack|recursion/i.test(e.message)?'sau':'khac'})}});
+self.nhanTuGodot=f=>{vao=f;$('cho').remove();ra({san:1});if(doi){f(doi);doi=null}};
+self.raTrang=s=>ra(JSON.parse(s));
+addEventListener('message',e=>{if(e.source!==parent||!e.data?.tapVao)return;const d=e.data.tapVao;document.body.classList.toggle('co',!!d.phim&&matchMedia('(pointer:coarse)').matches);
+ const s=JSON.stringify(d);vao?vao(s):doi=s;if(d.phim&&!document.body.classList.contains('co'))$('canvas').focus()});
+const gui=(code,down)=>$('canvas').dispatchEvent(new KeyboardEvent(down?'keydown':'keyup',{code,key:code==='Space'?' ':code,bubbles:true,cancelable:true}));
+for(const [c,t] of [['ArrowLeft','◀'],['ArrowRight','▶'],['ArrowUp','▲'],['ArrowDown','▼'],['Space','Cách']]){const b=document.createElement('button');b.textContent=t;b.onpointerdown=e=>{e.preventDefault();gui(c,true)};b.onpointerup=b.onpointercancel=b.onpointerleave=()=>gui(c,false);b.oncontextmenu=e=>e.preventDefault();$('phim').append(b)}
+for(const [k,c] of [['innerWidth','clientWidth'],['innerHeight','clientHeight']])Object.defineProperty(window,k,{configurable:true,get:()=>$('san')[c]});
+(async()=>{try{
+ const thieu=Engine.getMissingFeatures({threads:false});if(thieu.length)throw Error('trình duyệt thiếu '+thieu.join(', '));
+ const pck=Uint8Array.from(atob(self.PCK),c=>c.charCodeAt(0));
+ const e=new Engine({canvas:$('canvas'),canvasResizePolicy:2,focusCanvas:false,fileSizes:{'godot.wasm':32196286},args:['--main-pack','tap.pck'],onProgress:(n,t)=>{if(t&&$('tt'))$('tt').value=n/t},onPrint(){},onPrintError:(...a)=>console.debug(...a)});
+ await e.init('godot');await e.preloadFile(pck.buffer,'tap.pck');await e.start({});
+}catch(x){if($('tin'))$('tin').textContent='Chưa chạy được Godot ở trình duyệt này ('+(x?.message||x)+').';$('tt')?.remove();ra({hong:1});console.error(x)}})();
+}</script></body></html>

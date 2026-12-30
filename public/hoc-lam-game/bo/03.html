@@ -1,0 +1,32 @@
+<h3>Bạn sẽ học</h3><ul><li>CharacterBody2D và vật lý nhân vật</li><li>Ba mẹo làm cú nhảy sướng tay: coyote time, jump buffer, nhảy cao thấp</li><li>Dựng màn từ bản đồ chữ, và khi nào dùng TileMapLayer</li><li>Camera bám theo, lớp va chạm</li></ul>
+<section data-b="Tạo dự án và các hành động"><x-duan p="nhay-nhat-xu"></x-duan>
+<p>Từ bộ này ta dùng <b>Input Map</b>: code hỏi “có đang nhảy không”, không hỏi “có đang bấm phím cách không”. Sau này thêm tay cầm chỉ cần gán thêm nút.</p>
+<div class="luu"><p><b>Lớp va chạm.</b> <i>Layer</i> là “tôi thuộc lớp nào”, <i>Mask</i> là “tôi quan tâm lớp nào”. Đất ở lớp 1, nhân vật ở lớp 2. Xu và quái chỉ nhìn lớp 2, nên chúng không phản ứng với mặt đất. Bỏ qua bước này thì quái chạm đất cũng báo va chạm và game lỗi.</p></div></section>
+<section data-b="Nhân vật và cú nhảy"><x-canh f="nhay-nhat-xu/player.tscn"></x-canh><x-code f="nhay-nhat-xu/player.gd"></x-code>
+<h3>Ba mẹo của cú nhảy</h3><ul>
+<li><b>Coyote time.</b> Rời mép 0,1 giây vẫn cho nhảy. Người chơi luôn bấm hơi trễ và tin rằng mình bấm đúng.</li>
+<li><b>Jump buffer.</b> Bấm sớm 0,12 giây trước khi chạm đất vẫn được tính. Không có nó, game có cảm giác nuốt phím.</li>
+<li><b>Nhả sớm thì nhảy thấp.</b> Cắt vận tốc còn 45% khi nhả phím, một nút cho ra nhiều độ cao.</li></ul>
+<p>Muốn chỉnh độ cao: độ cao tối đa bằng <code>JUMP² / (2 × GRAVITY)</code>. Ở đây 640² / 3000 ≈ 136 pixel, hơn 3 ô một chút. Vì thế bản đồ không có bậc nào cao quá 3 ô.</p>
+<p><code>_physics_process</code> chạy đều 60 lần mỗi giây, dùng cho mọi thứ dính tới va chạm. <code>move_and_slide()</code> tự nhân delta, đừng nhân thêm.</p></section>
+<section data-b="Đồng xu và quái"><x-canh f="nhay-nhat-xu/coin.tscn"></x-canh><x-code f="nhay-nhat-xu/coin.gd"></x-code><x-canh f="nhay-nhat-xu/enemy.tscn"></x-canh><x-code f="nhay-nhat-xu/enemy.gd"></x-code>
+<p>Quái phân biệt <b>bị giẫm</b> và <b>chạm trúng</b> bằng hai điều kiện: nhân vật đang rơi, và ở cao hơn quái. Thiếu điều kiện đầu, nhảy từ dưới lên cũng giết được quái.</p></section>
+<section data-b="Dựng màn chơi"><x-canh f="nhay-nhat-xu/level.tscn"></x-canh><x-code f="nhay-nhat-xu/level.gd"></x-code>
+<p>Màn chơi là mấy dòng chữ. Muốn thêm bệ, gõ thêm dấu <code>#</code>. Muốn thêm xu, gõ <code>o</code>. Hàm <code>build_ground</code> gộp các ô liền nhau thành một khối, vì hai hình va chạm đặt sát nhau hay làm nhân vật vấp ở đường nối.</p>
+<div class="thu"><b>Chạy thử</b><kbd>F5</kbd>: đi, nhảy, nhặt xu, giẫm quái, rơi xuống vực thì về chỗ xuất phát, chạm cờ thì hiện thông báo. Màn này đã được kiểm tra bằng máy: tới được đích và lấy được cả 10 xu.</div>
+<div class="hai"><x-anh s="nhay-nhat-xu-2" c="Giữa màn, các bệ xếp thành nhiều đường đi."></x-anh><x-anh s="nhay-nhat-xu-3" c="Về đích với đủ xu."></x-anh></div></section>
+<section data-b="Thiết kế màn cho hay"><ol>
+<li><b>Dạy trước, thử sau.</b> Cho gặp thứ mới ở chỗ an toàn (hố nông), rồi mới đặt trên vực.</li>
+<li><b>Xu là mũi tên chỉ đường.</b> Đặt xu ở nơi bạn muốn người chơi nhảy tới.</li>
+<li><b>Hai đường đi.</b> Đường dưới dễ, đường trên khó và nhiều xu. Người mới và người giỏi cùng vui.</li>
+<li><b>Xen căng và nghỉ.</b> Sau đoạn khó cho một bệ rộng để thở.</li></ol>
+<h3>Khi nào chuyển sang TileMapLayer</h3><p>Bản đồ chữ hợp để học và làm thử nhanh. Khi có hình gạch thật, dùng node <b>TileMapLayer</b> để tô màn bằng chuột ngay trong Godot. <a href="#bo-10">Bộ 10</a> hướng dẫn từng bước; code nhân vật giữ nguyên.</p></section>
+<section data-b="Lỗi hay gặp, thử thách, tự kiểm tra">
+<div class="scroll"><table class="stack"><thead><tr><th>Hiện tượng</th><th>Nguyên nhân</th></tr></thead><tbody>
+<tr><td>Rơi xuyên qua đất</td><td>Thiếu hình va chạm ở Player, hoặc Mask của Player không bật ô 1</td></tr>
+<tr><td>Lỗi <code>'velocity' on StaticBody2D</code></td><td>Quên đặt Mask của quái thành ô 2, nó đang chạm vào đất</td></tr>
+<tr><td>Bấm nhảy không ăn, không báo lỗi</td><td>Tên hành động trong Input Map gõ sai, phải đúng <code>jump</code></td></tr>
+<tr><td>Camera thấy ra ngoài màn</td><td>Chưa đặt Limit của Camera2D</td></tr></tbody></table></div>
+<h3>Thử thách</h3><ol><li><b>Dễ.</b> Tự vẽ màn thứ hai bằng ký tự.</li><li><b>Vừa.</b> Nhảy hai lần: thêm biến đếm, trả về 0 khi chạm đất.</li><li><b>Vừa.</b> Thêm ký tự <code>s</code> là lò xo, đẩy lên gấp rưỡi cú nhảy.</li><li><b>Khó.</b> Bám tường và nhảy khỏi tường bằng <code>is_on_wall()</code> và <code>get_wall_normal()</code>.</li></ol>
+<h3>Tự kiểm tra</h3><details><summary>Đặt COYOTE bằng 0 thì cảm giác khác ra sao?</summary><p>Người chơi thấy mình bấm nhảy mà vẫn rơi ở mép vực. Hãy thử thật để cảm nhận.</p></details><details><summary>Khi nào dùng Area2D, khi nào CharacterBody2D?</summary><p>Cần bị chặn bởi tường và đất thì CharacterBody2D. Chỉ cần biết có chạm hay không thì Area2D.</p></details>
+<p>Đọc thêm: <a href="https://docs.godotengine.org/en/stable/tutorials/physics/using_character_body_2d.html">CharacterBody2D trong tài liệu Godot</a>.</p></section>

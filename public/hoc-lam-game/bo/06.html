@@ -1,0 +1,29 @@
+<h3>Bạn sẽ học</h3><ul><li>Cho quái đi theo đường bằng Path2D</li><li>Tách số liệu khỏi code bằng Resource</li><li>Tháp chọn mục tiêu theo ưu tiên</li><li>Đợt quái và kinh tế vàng</li></ul>
+<section data-b="Tạo dự án và số liệu của tháp"><x-duan p="thu-thanh"></x-duan>
+<p>Trước hết là khuôn số liệu. Bấm phải ở FileSystem, <b>Create New → Script</b>, đặt tên <code>tower_data.gd</code>:</p>
+<x-code f="thu-thanh/tower_data.gd"></x-code><p>Lưu lại, rồi tạo hai file số liệu từ khuôn này:</p>
+<x-canh f="thu-thanh/tower_bow.tres"></x-canh><x-canh f="thu-thanh/tower_cannon.tres"></x-canh>
+<p>Từ giờ muốn tháp pháo mạnh hơn, bạn mở file <code>.tres</code> và đổi số. Ở studio, đây là cách người thiết kế chỉnh game mà không cần nhờ lập trình viên.</p></section>
+<section data-b="Quái đi theo đường"><x-canh f="thu-thanh/enemy.tscn"></x-canh><x-code f="thu-thanh/enemy.gd"></x-code>
+<p>PathFollow2D là toa tàu, Path2D là đường ray. Chỉ cần tăng <code>progress</code> (số pixel đã đi), Godot lo vị trí và góc quay. Khi <code>progress_ratio</code> bằng 1 là tới thành.</p>
+<p>Đoạn kiểm tra <code>health &lt;= 0</code> ở đầu <code>take_damage</code> rất quan trọng: hai tháp có thể cùng bắn trong một khung hình, và không có nó bạn được thưởng vàng hai lần.</p></section>
+<section data-b="Tháp"><x-canh f="thu-thanh/tower.tscn"></x-canh><x-code f="thu-thanh/tower.gd"></x-code>
+<p>So với bộ 4, chỉ khác tiêu chí: chọn con <b>đi xa nhất</b> trong tầm, không phải con gần nhất. Bắn con sắp vào thành trước là điều người chơi mong đợi.</p></section>
+<section data-b="Bản đồ, xây tháp, đợt quái"><x-canh f="thu-thanh/main.tscn"></x-canh><x-code f="thu-thanh/main.gd"></x-code>
+<p>Bạn cũng có thể vẽ đường bằng chuột: chọn node Path, dùng nút <b>Add Point</b> trên thanh công cụ 2D rồi bấm từng điểm.</p>
+<div class="thu"><b>Chạy thử</b><kbd>F5</kbd>: xây hai tháp Cung, bấm Gọi đợt 1. Quái đi theo đường, tháp xoay và bắn, vàng tăng, hết quái thì gọi được đợt sau.</div>
+<div class="hai"><x-anh s="thu-thanh" c="Đợt 3 với hai Cung và một Pháo."></x-anh><x-anh s="thu-thanh-2" c="Thắng sau đợt 5, còn 5 mạng."></x-anh></div></section>
+<section data-b="Cân bằng độ khó">
+<p>Thủ thành là bài toán số. Ba phép tính cần làm trước khi chơi thử:</p>
+<ul><li><b>Sát thương mỗi giây</b>: Cung 1 / 0,4 = 2,5. Pháo 6 / 1,4 ≈ 4,3.</li><li><b>Trên mỗi 100 vàng</b>: Cung 5,0. Pháo 4,8, bù lại tầm bắn xa hơn.</li><li><b>Tổng máu mỗi đợt</b>: 30, 70, 120, 208, 216. Đợt 4 nhảy vọt nên người chơi buộc phải có thêm tháp.</li></ul>
+<p>Nếu một tháp hơn hẳn về mọi mặt, người chơi chỉ xây nó và game hết hay. Hãy cho mỗi loại một điểm yếu rõ ràng.</p>
+<p>Khi thử bằng máy: không xây tháp nào thì thua ở đợt 2; xây dần đủ 6 ô theo thứ tự đơn giản thì thắng, còn 5 mạng.</p></section>
+<section data-b="Lỗi hay gặp, thử thách, tự kiểm tra">
+<div class="scroll"><table class="stack"><thead><tr><th>Hiện tượng</th><th>Nguyên nhân</th></tr></thead><tbody>
+<tr><td>Không thấy TowerData khi tạo Resource</td><td>Chưa lưu <code>tower_data.gd</code>, hoặc thiếu dòng <code>class_name</code></td></tr>
+<tr><td>Quái đứng yên ở góc</td><td>Curve của Path chưa có điểm, hoặc quái không nằm trong node Path</td></tr>
+<tr><td>Quái chạy vòng lại từ đầu</td><td>Chưa tắt Loop của PathFollow2D</td></tr>
+<tr><td>Lỗi chỉ số ở <code>towers[i]</code></td><td>Mảng Towers của Main chưa đủ hai file</td></tr></tbody></table></div>
+<h3>Thử thách</h3><ol><li><b>Dễ.</b> Thêm đợt 6 bằng một dòng trong <code>WAVES</code>.</li><li><b>Vừa.</b> Tháp Băng làm chậm: thêm <code>@export var slow</code> vào TowerData.</li><li><b>Vừa.</b> Bấm vào tháp đã xây để bán, trả lại nửa giá.</li><li><b>Khó.</b> Bản đồ mở, quái tự tìm đường quanh tháp bằng <code>AStarGrid2D</code>.</li></ol>
+<h3>Tự kiểm tra</h3><details><summary>Lợi ích lớn nhất của Resource là gì?</summary><p>Thêm nội dung mới không phải sửa code. Mười loại tháp là mười file, vẫn một script.</p></details><details><summary>Vì sao đếm cả spawning lẫn alive mới kết thúc đợt?</summary><p>Nếu chỉ nhìn alive, bắn chết con đầu trước khi con thứ hai ra sẽ bị coi là hết đợt.</p></details>
+<p>Đọc thêm: <a href="https://www.redblobgames.com/pathfinding/tower-defense/">Tìm đường cho game thủ thành</a>, <a href="https://docs.godotengine.org/en/stable/tutorials/scripting/resources.html">Resource trong Godot</a>.</p></section>

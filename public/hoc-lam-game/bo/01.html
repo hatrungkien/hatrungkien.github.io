@@ -1,0 +1,84 @@
+<section data-b="Cài Godot">
+<p>Godot là một file chạy duy nhất, không có trình cài đặt. Cần Windows 10 trở lên, RAM 4 GB, card đồ họa hỗ trợ OpenGL 3.3. Máy tính văn phòng mười năm gần đây đều đạt.</p>
+<ol><li>Vào <a href="https://godotengine.org/download/windows/">godotengine.org/download</a>, tải bản <b>Godot Engine 4.8</b> loại thường. Không lấy bản có chữ .NET, bản đó dành cho C#.</li>
+<li>Giải nén file zip vào một thư mục cố định, ví dụ <code>D:\Godot</code>. Đừng chạy thẳng từ trong file zip.</li>
+<li>Bấm đúp file <code>Godot_v4.8-stable_win64.exe</code>. Nếu Windows hiện cảnh báo màu xanh, bấm More info rồi Run anyway, miễn là bạn tải từ trang chính thức.</li>
+<li>Bấm phải vào file, chọn Pin to taskbar cho lần sau.</li></ol>
+<div class="luu"><p><b>Để giao diện tiếng Anh.</b> Nếu Godot tự hiện tiếng Việt, vào Settings ở góc trên và chọn English. Mọi tài liệu và câu trả lời trên mạng đều dùng tên tiếng Anh, trang này cũng vậy.</p></div>
+<p>Máy Mac tải bản macOS rồi kéo vào Applications. iPhone và iPad không chạy được trình soạn thảo, nhưng bạn vẫn đọc bài và chơi thử game trên đó.</p>
+<div class="thu"><b>Phải thấy</b>Cửa sổ Project Manager trống, có nút Create ở phía trên bên trái.</div></section>
+<section data-b="Tạo dự án và làm quen màn hình">
+<x-duan p="lam-quen"></x-duan>
+<p>Màn hình làm việc có năm khu, bạn sẽ dùng cả năm trong mọi bộ:</p>
+<div class="scroll"><table class="stack"><thead><tr><th>Khu</th><th>Vị trí mặc định</th><th>Để làm gì</th></tr></thead><tbody>
+<tr><td>Scene</td><td>Bên trái, trên</td><td>Cây node của cảnh đang mở</td></tr>
+<tr><td>FileSystem</td><td>Bên trái, dưới</td><td>Các file của dự án. <code>res://</code> chính là thư mục dự án</td></tr>
+<tr><td>Khung giữa</td><td>Giữa</td><td>Đổi giữa 2D, 3D, Script, Game bằng nút phía trên</td></tr>
+<tr><td>Inspector</td><td>Bên phải</td><td>Thuộc tính của node đang chọn. Cạnh nó có khung Signals và Groups</td></tr>
+<tr><td>Output và Debugger</td><td>Dưới đáy</td><td>Chữ in ra và lỗi</td></tr></tbody></table></div>
+<p>Phím dùng nhiều nhất: <kbd>F5</kbd> chạy cả game, <kbd>F6</kbd> chạy riêng cảnh đang mở, <kbd>F8</kbd> dừng, <kbd>Ctrl+S</kbd> lưu, <kbd>Ctrl+A</kbd> thêm node, <kbd>F1</kbd> tra cứu.</p></section>
+<section data-b="Node và cảnh: robot đầu tiên">
+<p>Mọi thứ trong Godot là <b>node</b>: hình, tiếng, đồng hồ đếm giờ, nút bấm. Ghép nhiều node thành cây và lưu lại thì gọi là <b>cảnh</b> (scene). Một cảnh đặt được vào trong cảnh khác, như lắp Lego. Robot là một cảnh, màn chơi là cảnh chứa robot.</p>
+<x-canh f="lam-quen/robot.tscn"></x-canh>
+<x-code f="lam-quen/robot.gd"></x-code>
+<h3>Đọc từng phần</h3>
+<ul><li><code>extends Node2D</code>: script này bổ sung khả năng cho một node loại Node2D.</li>
+<li><code>@export var speed</code>: biến hiện ra trong Inspector, chỉnh được mà không mở code.</li>
+<li><code>_process(delta)</code>: Godot tự gọi hàm này mỗi khung hình, thường 60 lần mỗi giây. <code>delta</code> là số giây trôi qua từ khung trước.</li>
+<li><code>speed * delta</code>: 300 pixel mỗi giây, bất kể máy nhanh hay chậm. Quên nhân <code>delta</code> là lỗi kinh điển: máy 144 Hz chạy nhanh hơn máy 60 Hz hơn hai lần.</li>
+<li><code>_draw()</code>: vẽ hình bằng lệnh. Gốc (0, 0) nằm ở tâm node. Trong 2D trục Y <b>hướng xuống</b>, nên phía trên là số âm.</li></ul>
+<div class="thu"><b>Chạy thử</b>Mở <code>robot.tscn</code>, nhấn <kbd>F6</kbd>. Robot vàng ở góc trên bên trái, đi được bằng phím mũi tên và không ra khỏi màn hình.</div></section>
+<section data-b="Đủ GDScript để bắt đầu">
+<p>GDScript viết gần giống Python: khối lệnh phân bằng thụt đầu dòng (phím Tab), không có dấu chấm phẩy.</p>
+<pre data-t="vi-du.gd">var mau := 3                  # biến, := để Godot tự đoán kiểu
+var ten: String = "Robot"     # ghi rõ kiểu
+const TOI_DA := 5             # hằng số, không đổi được
+
+func bi_danh(sat_thuong: int) -> void:   # hàm, nhận số nguyên, không trả gì
+	mau -= sat_thuong
+	if mau <= 0:
+		print(ten, " đã hỏng")
+	elif mau == 1:
+		print("Sắp hỏng!")
+
+func _ready() -> void:        # chạy một lần khi node vào game
+	for i in 3:               # i lần lượt là 0, 1, 2
+		bi_danh(1)
+	var do_dac := ["kiếm", "khiên"]          # mảng
+	var gia := {"kiếm": 50, "khiên": 30}     # từ điển
+	for mon in do_dac:
+		print(mon, " giá ", gia[mon])</pre>
+<p>Thử ngay: tạo cảnh mới với một Node, gắn script, dán đoạn trên vào dưới dòng <code>extends Node</code>, nhấn <kbd>F6</kbd> rồi nhìn khung Output.</p>
+<div class="thu"><b>Luyện tay ngay trên trang</b><a href="#san-tap">Sân tập</a> có 18 bài ngắn, gõ code và chấm bằng Godot thật, không cần cài gì. Nên làm 6 bài đầu trước khi sang phần sau.</div>
+<h3>Nếu đã biết C hoặc C++</h3>
+<div class="scroll"><table class="stack"><thead><tr><th>C, C++</th><th>GDScript</th></tr></thead><tbody>
+<tr><td><code>int x = 3;</code></td><td><code>var x: int = 3</code></td></tr>
+<tr><td><code>for (int i = 0; i &lt; 5; i++)</code></td><td><code>for i in 5:</code></td></tr>
+<tr><td><code>switch</code></td><td><code>match</code>, không cần break</td></tr>
+<tr><td><code>NULL</code>, <code>&amp;&amp;</code>, <code>||</code>, <code>!</code></td><td><code>null</code>, <code>and</code>, <code>or</code>, <code>not</code></td></tr>
+<tr><td><code>while (1) { doc_phim(); cap_nhat(); }</code></td><td>Không tự viết. Godot giữ vòng lặp và gọi <code>_process</code></td></tr>
+<tr><td>Hàm callback, ngắt</td><td>Tín hiệu (signal), xem phần kế</td></tr>
+<tr><td><code>free(p)</code></td><td><code>queue_free()</code> với node, còn lại tự dọn</td></tr></tbody></table></div></section>
+<section data-b="Tín hiệu và cảnh chính">
+<p><b>Tín hiệu</b> là cách một node báo “vừa có chuyện” mà không cần biết ai nghe. Đồng hồ phát tín hiệu <code>timeout</code>, ta nối nó vào một hàm. Nhờ vậy các node không dính chặt vào nhau.</p>
+<x-canh f="lam-quen/main.tscn"></x-canh>
+<x-code f="lam-quen/main.gd"></x-code>
+<ul><li><code>$Robot</code> là cách viết tắt để lấy node con tên Robot. Đổi tên node mà quên đổi code thì game báo lỗi.</li>
+<li><code>@onready</code> đợi cây node dựng xong mới gán. Thiếu nó, biến sẽ rỗng.</li>
+<li><code>timer.timeout.connect(...)</code> nối tín hiệu với hàm. Bạn cũng nối được bằng chuột ở khung Signals; trang này nối bằng code để nhìn là thấy hết.</li>
+<li><code>"%d giây" % seconds</code> chèn số vào chữ.</li></ul>
+<div class="thu"><b>Chạy thử</b>Nhấn <kbd>F5</kbd>. Chữ đếm giây tăng dần, robot đổi màu mỗi giây, khung Output in “Xin chào từ Godot!”.</div>
+<x-anh s="lam-quen" c="Kết quả sau bộ này: robot đổi màu, chữ đếm giây."></x-anh></section>
+<section data-b="Khi gặp lỗi và tự kiểm tra">
+<div class="scroll"><table class="stack"><thead><tr><th>Thông báo</th><th>Nghĩa và cách sửa</th></tr></thead><tbody>
+<tr><td><code>Expected indented block</code></td><td>Thiếu thụt dòng sau dấu hai chấm. Dùng Tab, đừng trộn với dấu cách.</td></tr>
+<tr><td><code>Node not found: "Robot"</code></td><td>Tên node trong khung Scene khác với tên sau dấu <code>$</code>, kể cả hoa thường.</td></tr>
+<tr><td><code>... on a null value</code></td><td>Đang dùng thứ chưa có: quên <code>@onready</code> hoặc quên kéo cảnh vào ô trong Inspector.</td></tr>
+<tr><td>Màn hình trống, không lỗi</td><td>Chưa gắn script vào node, hoặc chưa lưu. Node có script sẽ có biểu tượng cuộn giấy.</td></tr></tbody></table></div>
+<p>Dòng lỗi màu đỏ ở Debugger có tên file và số dòng, bấm vào là nhảy tới. Luôn sửa lỗi <b>trên cùng</b> trước.</p>
+<h3>Thử thách</h3><ol><li>Đổi <code>speed</code> thành 600 trong Inspector, không sửa code.</li><li>Thêm miệng cho robot bằng một lệnh <code>draw_rect</code>.</li><li>Đặt hai robot vào cảnh Main, cho mỗi con một tốc độ.</li></ol>
+<h3>Tự kiểm tra</h3>
+<details><summary>Vì sao phải nhân với delta?</summary><p>Để quãng đường tính theo giây thật, không theo số khung hình. Máy nào cũng cho tốc độ như nhau.</p></details>
+<details><summary>Node khác cảnh thế nào?</summary><p>Node là một viên gạch. Cảnh là một cây node đã lưu thành file, đặt được nhiều bản vào chỗ khác.</p></details>
+<details><summary>Khi nào dùng _ready, khi nào dùng _process?</summary><p>_ready chạy một lần lúc node vào game, để chuẩn bị. _process chạy mỗi khung hình, cho việc diễn ra liên tục.</p></details>
+<p>Đọc thêm: <a href="https://docs.godotengine.org/en/stable/tutorials/scripting/gdscript/gdscript_basics.html">GDScript đầy đủ</a> trong tài liệu Godot.</p></section>

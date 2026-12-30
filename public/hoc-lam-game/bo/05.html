@@ -1,0 +1,26 @@
+<h3>Bạn sẽ học</h3><ul><li>Biểu diễn bàn chơi bằng mảng hai chiều</li><li>Đổi giữa ô trên lưới và điểm trên màn hình</li><li>Thuật toán tìm bộ ba, rơi, lấp đầy</li><li>Dùng <code>await</code> để hiệu ứng chạy xong mới tính tiếp</li></ul>
+<section data-b="Tạo dự án và nghĩ bằng dữ liệu"><x-duan p="ghep-ba"></x-duan>
+<p>Quy tắc vàng của game giải đố: <b>dữ liệu là thật, hình ảnh chỉ đi theo</b>. Bàn chơi nằm trong <code>grid[cột][hàng]</code>. Mọi luật đều tính trên mảng này. Hình chỉ trượt tới chỗ mà mảng đã quyết định.</p>
+<p>Vòng xử lý sau mỗi nước đi:</p>
+<ol><li>Đổi chỗ hai viên</li><li>Tìm các bộ từ 3 viên cùng màu. Không có thì đổi trả lại</li><li>Xóa các bộ</li><li>Viên phía trên rơi xuống, viên mới lấp vào</li><li>Quay lại bước 2, combo tăng thêm 1</li></ol></section>
+<section data-b="Một viên"><x-canh f="ghep-ba/piece.tscn"></x-canh><x-code f="ghep-ba/piece.gd"></x-code>
+<p>Mỗi màu đi với một hình riêng. Khoảng 1 trong 12 nam giới khó phân biệt một số màu, và cách này giúp họ chơi được mà không tốn gì thêm.</p>
+<div class="thu"><b>Chạy thử</b><kbd>F6</kbd>: thấy một phần tư hình tròn đỏ ở góc trên bên trái, vì tâm nằm đúng góc màn hình.</div></section>
+<section data-b="Bàn chơi"><x-canh f="ghep-ba/board.tscn"></x-canh><x-code f="ghep-ba/board.gd"></x-code></section>
+<section data-b="Hiểu ba hàm quan trọng">
+<h3>find_matches: tìm bộ</h3><p>Từ mỗi ô, nhìn sang phải rồi nhìn xuống, đếm số viên cùng loại liên tiếp. Từ 3 trở lên thì ghi cả dãy vào <code>found</code>. Dùng từ điển vì hình chữ L và chữ T có ô thuộc cả hai dãy, ghi hai lần vẫn chỉ tính một.</p>
+<h3>collapse: rơi và lấp</h3><p>Xét từng cột từ dưới lên. <code>write</code> là ô thấp nhất còn trống. Gặp viên nào thì chuyển nó xuống <code>write</code> rồi lùi lên một ô. Ví dụ một cột, đọc từ trên xuống:</p>
+<pre data-t="Một cột trước và sau" data-k="chu">trước:  A  _  B  _  C      (_ là ô vừa bị xóa)
+sau:    N1 N2 A  B  C      (N1, N2 là viên mới, rơi từ ngoài màn hình)</pre>
+<h3>await: chờ hiệu ứng</h3><p><code>await tween.finished</code> tạm dừng <b>riêng hàm đó</b> cho tới khi hình trượt xong, còn game vẫn chạy. Biến <code>busy</code> chặn chuột trong lúc chờ. Bỏ nó đi, bấm nhanh sẽ làm mảng và hình lệch nhau.</p>
+<div class="thu"><b>Chạy thử</b><kbd>F5</kbd>: đổi hai viên tạo bộ ba thì nổ và rơi, đổi sai thì tự trả lại, có dây chuyền thì hiện combo, hết 20 lượt thì khóa bàn.</div>
+<div class="hai"><x-anh s="ghep-ba" c="Đang chọn một viên, viền trắng."></x-anh><x-anh s="ghep-ba-2" c="Viên mới đang rơi xuống lấp chỗ trống."></x-anh></div></section>
+<section data-b="Lỗi hay gặp, thử thách, tự kiểm tra">
+<div class="scroll"><table class="stack"><thead><tr><th>Hiện tượng</th><th>Nguyên nhân</th></tr></thead><tbody>
+<tr><td>Bấm ô này lại chọn ô kia</td><td><code>ORIGIN</code> và <code>CELL</code> phải dùng chung ở cả <code>to_pixel</code> và <code>to_cell</code></td></tr>
+<tr><td>Bấm không ăn</td><td>Có Control phủ lên bàn. Đặt Mouse Filter của nó thành Ignore</td></tr>
+<tr><td>Lỗi <code>kind on null</code></td><td>Tìm bộ khi cột chưa được lấp đầy. Giữ đúng thứ tự clear, collapse, find</td></tr></tbody></table></div>
+<h3>Giới hạn của bản này</h3><p>Hiếm khi bàn rơi vào thế không còn nước đi. Game thật phải phát hiện và xáo lại, đó là thử thách khó bên dưới.</p>
+<h3>Thử thách</h3><ol><li><b>Dễ.</b> Đặt mục tiêu 800 điểm, đạt thì thắng.</li><li><b>Vừa.</b> Bộ 4 viên tạo ra một viên bom, nổ cả hàng.</li><li><b>Khó.</b> Viết hàm <code>has_move()</code>: thử đổi mọi cặp kề nhau, nếu không cặp nào tạo bộ thì xáo bàn.</li><li><b>Khác thể loại con.</b> Dùng lại lưới này để làm 2048.</li></ol>
+<h3>Tự kiểm tra</h3><details><summary>Vì sao lúc mở màn chỉ kiểm tra bên trái và phía trên?</summary><p>Bàn được lấp từ trái sang phải, trên xuống dưới. Bên phải và bên dưới chưa có viên nào.</p></details><details><summary>Nếu xóa ngay khi tìm thấy từng bộ thì sai ở đâu?</summary><p>Bộ chữ L chung một viên. Xóa dãy ngang trước thì dãy dọc mất một viên và không còn đủ ba.</p></details>
+<p>Đọc thêm: <a href="https://www.redblobgames.com/grids/parts/">Red Blob Games về lưới</a>, có hình tương tác rất dễ hiểu.</p></section>

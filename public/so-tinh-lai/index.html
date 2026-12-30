@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Sổ tính lãi</title>
+<meta name="description" content="Sổ tính lãi cho người bán hàng online trên Shopee, TikTok Shop và bán trực tiếp. Nhập giá nhập, giá bán là thấy lãi thật sau phí sàn, đơn bom, quảng cáo, kèm giá hòa vốn và giá nhập tối đa. Có mục so món, chia vốn và nhắc nhập lại hàng. Trông như tờ phiếu tính tiền dưới dải bạt sọc xanh đỏ. Tên khác: máy tính lợi nhuận, profit calculator.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#101a33);--ink:light-dark(#14213f,#eef2ff);--mo:light-dark(#53607e,#aab6d6);
+--xanh:light-dark(#1b49b0,#8fb0ff);--nen-xanh:light-dark(#1b49b0,#1a3c8f);--do:light-dark(#c8202f,#ff8088);
+--o:light-dark(#eaf0ff,#1b294d);--vien:light-dark(#b9c6e8,#3b4c7c);--giay:light-dark(#fff3b8,#fdefae);--muc:#14213f;--vang:#ffd84a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Be Vietnam Pro",system-ui,sans-serif;font-variant-numeric:tabular-nums;overflow-x:clip}
+.khung{max-width:1160px;margin:auto;padding-inline:max(16px,4vw)}
+.bat{height:16px;background:repeating-linear-gradient(90deg,#1b49b0 0 26px,#fff 26px 32px,#d42c3a 32px 46px,#fff 46px 52px)}
+header{background:var(--nen-xanh);color:#fff}
+header .khung{display:flex;flex-wrap:wrap;gap:4px 28px;align-items:center;justify-content:space-between;padding-block:14px 0}
+h1{font-size:clamp(26px,5vw,34px);line-height:1.1;font-weight:800;margin:0 0 10px}
+h2{font-size:clamp(22px,3.4vw,28px);line-height:1.2;font-weight:800;margin:0 0 6px}
+h3{font-size:17px;margin:0 0 8px;font-weight:800}
+p{margin:0 0 12px;max-width:68ch}
+nav{display:flex;overflow-x:auto;scrollbar-width:none;margin-inline:-6px}
+nav a{flex:none;color:#fff;text-decoration:none;padding:12px 14px;font-weight:600;border-bottom:4px solid transparent;min-height:48px}
+nav a[aria-current]{border-color:var(--vang)}
+main{padding-block:26px 60px}
+section[hidden]{display:none}
+.hai{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,430px);gap:32px;align-items:start}
+@media(max-width:860px){.hai{grid-template-columns:minmax(0,1fr)}}
+label,.nhan{display:block;font-weight:600;font-size:14px}
+input,select{width:100%;min-height:46px;margin-top:4px;padding:8px 12px;font:inherit;color:var(--ink);background:var(--o);border:1px solid var(--vien);border-radius:6px}
+input[type=checkbox]{width:22px;min-height:22px;margin:0;accent-color:#1b49b0;flex:none}
+.tich{display:flex;gap:10px;align-items:center;min-height:44px;font-weight:400;font-size:15px}
+.luoi{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.rong{grid-column:1/-1}
+small,.mo{color:var(--mo);font-size:14px;font-weight:400}
+button{font:inherit;font-weight:600;min-height:44px;padding:8px 16px;border-radius:6px;border:1px solid var(--vien);background:var(--bg);color:var(--ink);cursor:pointer}
+button.chinh{background:#1b49b0;border-color:#1b49b0;color:#fff}
+button.xoa{color:var(--do)}
+button:hover{border-color:var(--xanh)}
+:focus-visible{outline:3px solid var(--vang);outline-offset:2px}
+.nut{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.san{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid var(--vien);border-radius:6px;overflow:hidden;margin-bottom:16px}
+.san button{border:0;border-radius:0;padding-inline:6px;font-size:15px}
+.san button[aria-pressed=true]{background:#1b49b0;color:#fff}
+details{margin-top:16px;border-top:1px solid var(--vien)}
+summary{cursor:pointer;font-weight:600;padding:12px 0;min-height:44px}
+/* tờ phiếu */
+.phieu{background:var(--giay);color:var(--muc);padding:22px 20px 30px;--r:8px;mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/calc(2*var(--r)) 100%}
+.phieu .mo,.phieu small{color:#4d5a7a}
+.phieu .to{font-size:clamp(38px,9vw,52px);line-height:1.05;font-weight:800;margin:2px 0 0}
+.lo{color:#c8202f}.co{color:#1b49b0}
+.dau{display:inline-block;border:3px solid currentColor;border-radius:6px;padding:3px 10px;font-weight:800;font-size:17px;transform:rotate(-3deg);margin:8px 0 14px}
+.dau.thu{color:#8a5a00}
+.phieu dl{margin:0;border-top:2px dashed #9aa8cc;padding-top:8px}
+.phieu dl div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;padding:5px 0;font-size:15px}
+.phieu dt,.phieu dd{margin:0}
+.phieu .vach{grid-column:1/-1;height:6px;background:#e6d88f}
+.phieu .vach i{display:block;height:100%;background:#1b49b0}
+.phieu .vach i.d{background:#d42c3a}
+.phieu .tong{border-top:2px dashed #9aa8cc;margin-top:6px;padding-top:10px;font-weight:800;font-size:17px}
+.moc{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:18px;margin:26px 0}
+.moc b{display:block;font-size:24px;line-height:1.2;font-weight:800}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:start;font-size:14px;color:var(--mo);font-weight:600}
+td,th{padding:9px 8px;border-bottom:1px solid var(--vien);vertical-align:top}
+td.so,th.so{text-align:end;white-space:nowrap}
+.mon{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:4px 14px;padding:14px 0;border-bottom:1px solid var(--vien);align-items:start}
+.mon .diem{font-size:26px;font-weight:800;line-height:1.1;color:var(--xanh)}
+.mon .thanh{height:8px;background:var(--o);margin-top:6px}
+.mon .thanh i{display:block;height:100%;background:var(--xanh)}
+.mon .thanh i.am{background:var(--do)}
+.mon strong{font-weight:800}.mon .phai{text-align:end;white-space:nowrap}
+.mon .phai b{display:block;font-size:18px}
+.am{color:var(--do)}
+.dai{display:flex;height:44px;margin:14px 0 8px;border-radius:4px;overflow:hidden;background:var(--o)}
+.dai i{display:block;height:100%;border-inline-end:2px solid var(--bg)}
+.bao{background:var(--o);padding:14px 16px;border-radius:6px;margin-block:16px}
+.bao ul{margin:0;padding-inline-start:20px}
+.dong{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;padding:12px 0;border-bottom:1px solid var(--vien);align-items:end}
+.dong button{padding:0 16px;justify-self:end;grid-column:-2/-1}.dong>div{grid-column:1/-2}
+@media(max-width:760px){.dong{grid-template-columns:repeat(2,minmax(0,1fr))}.dong .rong{grid-column:1/-1}}
+.nguon{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;padding:12px 0;border-bottom:1px solid var(--vien);align-items:end}
+.nguon .nut{margin:0}
+#tin{position:fixed;inset:auto 16px 18px;margin:auto;width:fit-content;max-width:calc(100% - 32px);background:#14213f;color:#fff;padding:10px 16px;border-radius:6px;display:flex;gap:14px;align-items:center;border:1px solid #fff}
+#tin[hidden]{display:none}#tin button{background:none;color:var(--vang);border:0;padding:4px 6px}
+a{color:var(--xanh)}nav a,nav a:visited{color:#fff}
+@media(max-width:520px){nav{width:calc(100% + 12px);justify-content:space-between}nav a{padding:12px 5px;font-size:14px}}
+@media(max-width:380px){.san button{font-size:14px}}
+header h1{margin-right:auto}</style>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20100%20100%27%3E%3Ctext%20y%3D%27.9em%27%20font-size%3D%2790%27%3E%F0%9F%A7%BE%3C/text%3E%3C/svg%3E"><style>.ve-ideas{flex:none;align-self:center;display:inline-flex;align-items:center;justify-content:center;min-width:40px;min-height:44px;font-size:20px;line-height:1;text-decoration:none;color:#fff}</style></head>
+<body>
+<div class="bat" aria-hidden="true"></div>
+<header><div class="khung"><a class="ve-ideas" href="/ideas/" aria-label="Quay về Ideas" title="Quay về Ideas">←</a>
+<h1>Sổ tính lãi</h1>
+<nav aria-label="Các mục">
+<a href="#tinh">Tính lãi</a><a href="#so-mon">So món</a><a href="#von">Chia vốn</a><a href="#nhap-lai">Nhập lại</a><a href="#phi">Phí, luật</a>
+</nav></div></header>
+
+<main class="khung">
+<section id="v-tinh">
+<div class="hai">
+<form id="f" autocomplete="off">
+<div class="san" id="chon-san" role="group" aria-label="Nơi bán"></div>
+<div class="luoi">
+<label class="rong">Mở món có sẵn<select id="mo-mon"></select></label>
+<label class="rong">Tên món<input id="ten" maxlength="80"></label>
+<label>Giá bán một đơn (đồng)<input id="gia_ban" inputmode="numeric"></label>
+<label>Giá nhập một cái (đồng)<input id="gia_nhap" inputmode="numeric"></label>
+<label>Cước nhập một cái (đồng)<input id="cuoc_ve" inputmode="numeric"></label>
+<label>Số cái trong một đơn<input id="so_cai" inputmode="numeric"></label>
+<label class="rong">Ngành hàng<select id="nganh"></select></label>
+</div>
+<details id="them"><summary>Quảng cáo, đơn bom, đóng gói và phí khác</summary>
+<div class="luoi">
+<label>Quảng cáo (% giá bán)<input id="quang_cao" inputmode="decimal"></label>
+<label>Hoa hồng người giới thiệu (%)<input id="hoa_hong" inputmode="decimal"></label>
+<label>Đơn khách không nhận (%)<input id="bom" inputmode="decimal"></label>
+<label>Đơn trả sau khi nhận (%)<input id="tra" inputmode="decimal"></label>
+<label>Đóng gói một đơn (đồng)<input id="dong_goi" inputmode="numeric"></label>
+<label>Hao hụt, hàng lỗi (%)<input id="hao_hut" inputmode="decimal"></label>
+<label>Phí ngành tự nhập (%)<input id="phi_rieng" inputmode="decimal" placeholder="Để trống: theo bảng"></label>
+<label>Cước mỗi đơn hoàn (đồng)<input id="cuoc_hoan" inputmode="numeric"></label>
+<label class="tich rong"><input type="checkbox" id="dung_goi_ship"> Mua gói đỡ cước hoàn của sàn (PiShip, SFR)</label>
+<label class="tich rong"><input type="checkbox" id="dung_voucher"> Tham gia gói Voucher Xtra</label>
+<div class="rong"><h3>Thị trường (để chấm điểm)</h3></div>
+<label>Cả sàn bán trong 30 ngày<input id="c_ban" inputmode="numeric"></label>
+<label>Số shop đang bán<input id="c_shop" inputmode="numeric"></label>
+<label>Nhập tối thiểu (cái)<input id="toi_thieu" inputmode="numeric"></label>
+<label>Rủi ro, cách nhau dấu phẩy<input id="rui_ro" maxlength="160"></label>
+</div></details>
+<details id="so-nguon"><summary>So giá các nơi bán sỉ</summary>
+<p class="mo">Ghi cước của cả lô, sổ tự chia ra từng cái.</p>
+<div id="ds-nguon"></div>
+<div class="nut"><button type="button" id="them-nguon">Thêm nơi bán</button></div></details>
+<details id="that"><summary>Đã bán rồi? Thay giả định bằng số thật</summary>
+<p class="mo">Lấy số của 30 ngày gần nhất trong Kênh Người Bán.</p>
+<div class="luoi">
+<label>Đơn đã gửi<input id="t_don" inputmode="numeric"></label>
+<label>Khách không nhận<input id="t_bom" inputmode="numeric"></label>
+<label>Khách trả lại<input id="t_tra" inputmode="numeric"></label>
+<label>Tiền quảng cáo (đồng)<input id="t_qc" inputmode="numeric"></label>
+<label class="rong">Tổng giá bán các đơn đã gửi (đồng)<input id="t_dt" inputmode="numeric"></label>
+</div><div class="nut"><button type="button" id="dung-that">Dùng số thật</button></div></details>
+<div class="nut"><button type="submit" class="chinh">Lưu món</button><button type="button" id="mon-moi">Món mới</button><button type="button" id="chep">Chép kết quả</button><button type="button" id="xoa" class="xoa">Xóa món</button></div>
+<p class="mo" id="noi-luu" style="margin-top:12px"></p>
+</form>
+<div class="phieu" id="phieu" aria-live="polite"></div>
+</div>
+<div class="moc" id="moc"></div>
+<div class="hai" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))">
+<div><h3>Bán ở đâu lãi hơn</h3><table id="so-san"></table></div>
+<div><h3>Gộp mấy cái một đơn</h3><table id="so-combo"></table><small id="combo-ghi"></small></div>
+</div>
+<p id="ghi-mon" class="mo" style="margin-top:18px"></p>
+</section>
+
+<section id="v-so-mon" hidden>
+<h2>So món</h2>
+<p>Điểm trên 100: lãi 30, sức mua 25, cạnh tranh 20, rủi ro 15, dễ bắt đầu 10. Món lỗ luôn nằm cuối khi xếp theo điểm.</p>
+<div class="luoi" style="max-width:520px"><label>Tính theo<select id="so-theo"></select></label><label>Xếp theo<select id="xep"><option value="diem">Điểm</option><option value="lai">Lãi mỗi đơn</option><option value="bien">Biên lãi</option><option value="shop">Bán được mỗi shop</option></select></label></div>
+<div id="ds-mon" style="margin-top:12px"></div>
+</section>
+
+<section id="v-von" hidden>
+<h2>Chia vốn</h2>
+<p>Nhập số lượng định lấy cho từng món. Hai mức an toàn: mỗi món không quá 20% vốn, giữ lại ít nhất 30% tiền mặt.</p>
+<label style="max-width:260px">Vốn (đồng)<input id="von" inputmode="numeric"></label>
+<p class="mo" style="margin:14px 0 6px">Chưa chắc bỏ ra bao nhiêu? Bấm một mức giả định, sổ điền lô thử từ các món "đáng thử", đủ khoảng 30 đơn mỗi món.</p>
+<div class="nut" id="muc-von" style="margin-top:0"><button type="button" data-v="5000000">5 triệu</button><button type="button" data-v="10000000">10 triệu</button><button type="button" data-v="20000000">20 triệu</button></div>
+<div class="dai" id="dai-von" aria-hidden="true"></div>
+<div id="tom-von"></div>
+<div id="ds-von"></div>
+</section>
+
+<section id="v-nhap-lai" hidden>
+<h2>Nhập lại</h2>
+<p>Điền số tồn và số bán gần đây. Sổ tính ngày hết hàng và số nên nhập để đủ bán thêm 30 ngày, có 7 ngày dự phòng.</p>
+<p>Mùng 1 Tết Đinh Mùi là 6/2/2027. Các hãng giao hàng chưa công bố lịch nghỉ. <a href="https://viettelstore.vn/tin-tuc/shipper-ngay-may-nghi-tet-2027">Một bài dự đoán</a> cho rằng GHN ngừng nhận đơn liên tỉnh khoảng 1/2, Shopee Express ngừng giao khoảng 2/2. Với hàng Tết, nên đặt ngày chót là 30/1.</p>
+<div id="ds-nl"></div>
+<div class="nut"><button type="button" class="chinh" id="them-nl">Thêm món theo dõi</button></div>
+</section>
+
+<section id="v-phi" hidden>
+<h2>Phí và luật đang dùng</h2>
+<p>Tra ngày 28/12/2026, cho shop thường. Sàn đổi phí vài lần mỗi năm, nên so lại trong Kênh Người Bán trước khi chốt giá.</p>
+<table id="bang-phi"></table>
+<div class="bao"><h3>Bốn mốc cần nhớ</h3><ul>
+<li><b>7/12/2026:</b> TikTok Shop bắt shop thường chịu toàn bộ cước trả hàng khi khách đổi ý hoặc chọn nhầm cỡ. <a href="https://www.sapo.vn/blog/tiktok-shop-thay-doi-phi-van-chuyen-tra-hang">Sapo</a></li>
+<li><b>1/1/2027:</b> thuế trong phí Shopee tăng từ 8% lên 10%, phí giao dịch từ 6% thành 6,11%. <a href="https://tukigroup.vn/muc-thue-suat-thue-gtgt-ap-dung-tren-cac-loai-phi-cua-shopee-tu-ngay-01-01-2027/">TukiGroup</a></li>
+<li><b>31/1/2027:</b> hạn thông báo doanh thu năm 2026 cho hộ và cá nhân kinh doanh, mẫu 01/TKN-CNKD. <a href="https://dantri.com.vn/kinh-doanh/het-uu-dai-thue-vat-8-tu-2027-mot-loat-viec-ho-kinh-doanh-can-lam-ngay-20261227215813742.htm">Dân trí</a></li>
+<li><b>1/2/2027:</b> mức phạt mới với hàng không rõ nguồn gốc. Lô dưới 3 triệu: cảnh cáo hoặc 0,5 đến 1 triệu. Giữ hóa đơn mua hàng và ảnh nhãn. <a href="https://vanluat.vn/hang-khong-ro-nguon-goc-phat-bao-nhieu-24487.html">Vạn Luật</a></li>
+</ul></div>
+<h3>Hàng phải có dấu hợp quy (CR)</h3>
+<p>Hỏi nơi bán sỉ bản công bố hợp quy trước khi nhập các nhóm dưới đây. Danh mục mới có hiệu lực từ 1/7/2026, tên món cụ thể xem trong văn bản.</p>
+<ul><li>Dệt may: quần áo, tất, mũ, găng, chăn ga, rèm. <a href="https://thuvienphapluat.vn/van-ban/Linh-vuc-khac/Thong-tu-37-2026-TT-BCT-Sua-doi-01-2026-QCVN-01-2017-BCT-Sua-doi-01-2026-QCVN-02A-2020-BCT-713054.aspx">Thông tư 37/2026/TT-BCT</a></li>
+<li>Đồ chơi trẻ em: búp bê, xếp hình, đồ chơi cao su, nhựa. <a href="https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/7/36-bkhcn.signed.pdf">Thông tư 36/2026/TT-BKHCN</a></li>
+<li>Đồ điện: máy sấy tóc, ấm đun, nồi cơm, quạt bàn, bếp điện. Cùng thông tư trên.</li></ul>
+<h3>Phí theo ngành</h3><p class="mo">Lấy mức cao nhất tìm được của ngành. Mức thật tùy ngành con. Shop mới trên Shopee được miễn khoản này 30 ngày đầu (<a href="https://vcci.com.vn/tin-tuc/shopee-cong-bo-chinh-sach-giam-phi-co-dinh-ho-tro-nha-ban-hang">VCCI</a>): gõ 0 vào ô phí ngành tự nhập để xem thử.</p>
+<table id="bang-nganh"></table>
+<h3 style="margin-top:24px">Số giả định</h3>
+<p>Quảng cáo 8%, khách không nhận 7%, khách trả 3%, hao hụt 2%, đóng gói 2.000đ, cước hoàn 25.000đ là số giả định. <a href="https://goship.io/blog/chuyen-hoan-la-gi/">Goship</a> dẫn một khảo sát ghi shop mới bị hoàn 10 đến 25%, thời trang 20 đến 45%. Khi có đơn thật, thay bằng số của shop.</p>
+<p>Số lượt bấm tối đa tính theo giá sàn 1.500đ một lượt bấm quảng cáo Shopee, giá thật thường cao hơn. <a href="https://ghn.vn/blogs/tip-ban-hang/cap-nhat-gia-chay-quang-cao-shopee-moi-nhat">GHN</a></p>
+<p>Thuế sàn khấu trừ 1,5% được tính là chi phí. Nếu cả năm bán từ 1 tỷ đồng trở xuống, bạn có thể đề nghị hoàn hoặc bù trừ. <a href="https://luattaga.vn/blog/thue-cho-nguoi-ban-hang-online-san-khau-tru-thay">Luật Taga</a></p>
+<p>Nguồn phí: <a href="https://seller-vn.tiktok.com/university/essay?knowledge_id=8858869405370113&default_language=vi-VN">TikTok Shop</a>, <a href="https://ghn.vn/blogs/tip-ban-hang/tong-hop-cac-loai-phi-ban-hang-tren-shopee-moi-nhat">GHN</a>, <a href="https://www.tinhlaisan.com/phi-tiktok-shop">Tính lãi sàn</a>, <a href="https://dinhdai.tech/calculator">Đình Đại</a>.</p>
+</section>
+</main>
+<div id="tin" role="status" hidden><span></span><button type="button" hidden>Hoàn tác</button></div>
+<script src="loi-tinh.js"></script>
+<script src="mau.js"></script>
+<script src="trang.js"></script>
+</body>
+</html>
