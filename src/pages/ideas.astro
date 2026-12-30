@@ -1,6 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
-import { PROJECTS } from '../data/projects';
+import { PROJECT_GROUPS } from '../data/projects';
 
 const palette = [
   'linear-gradient(135deg,#f472b6,#db2777)',
@@ -10,6 +10,7 @@ const palette = [
   'linear-gradient(135deg,#a78bfa,#7c3aed)',
   'linear-gradient(135deg,#f87171,#dc2626)',
 ];
+const groups = PROJECT_GROUPS.filter((g) => g.projects.length > 0);
 const external = (href: string) => /^https?:\/\//.test(href);
 ---
 
@@ -19,22 +20,27 @@ const external = (href: string) => /^https?:\/\//.test(href);
     <h1>Ideas</h1>
     <p class="muted lead">Những dự án mình đang thử. Chạm vào icon để mở.</p>
 
-    {PROJECTS.length > 0 ? (
-      <ul class="apps">
-        {PROJECTS.map((g, i) => (
-          <li>
-            <a class="app" href={g.href} title={g.description ?? g.name}
-               {...(external(g.href) ? { target: '_blank', rel: 'noopener' } : {})}>
-              <span class="app-icon" style={g.icon ? undefined : `background:${g.color ?? palette[i % palette.length]}`}>
-                {g.icon
-                  ? <img src={g.icon} alt="" width="88" height="88" loading="lazy" />
-                  : <span class="app-emoji" aria-hidden="true">{g.emoji ?? g.name.charAt(0).toUpperCase()}</span>}
-              </span>
-              <span class="app-name">{g.name}</span>
-            </a>
-          </li>
-        ))}
-      </ul>
+    {groups.length > 0 ? (
+      groups.map((group) => (
+        <section class="group">
+          <h2>{group.title}</h2>
+          <ul class="apps">
+            {group.projects.map((g, i) => (
+              <li>
+                <a class="app" href={g.href} title={g.description ?? g.name}
+                   {...(external(g.href) ? { target: '_blank', rel: 'noopener' } : {})}>
+                  <span class="app-icon" style={g.icon ? undefined : `background:${g.color ?? palette[i % palette.length]}`}>
+                    {g.icon
+                      ? <img src={g.icon} alt="" width="88" height="88" loading="lazy" />
+                      : <span class="app-emoji" aria-hidden="true">{g.emoji ?? g.name.charAt(0).toUpperCase()}</span>}
+                  </span>
+                  <span class="app-name">{g.name}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))
     ) : (
       <div class="empty card">
         <span class="app-icon placeholder" aria-hidden="true">💡</span>
@@ -49,6 +55,8 @@ const external = (href: string) => /^https?:\/\//.test(href);
   .eyebrow { color: var(--accent-text); font-size: 0.85rem; margin: 0 0 6px; }
   h1 { font-family: var(--display); margin: 0 0 8px; }
   .lead { margin: 0 0 32px; }
+  .group + .group { margin-top: 44px; }
+  h2 { font-family: var(--display); font-size: 1.35rem; margin: 0 0 18px; }
   .apps {
     list-style: none; margin: 0; padding: 0;
     display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 28px 16px;
