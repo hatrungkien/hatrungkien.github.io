@@ -138,6 +138,18 @@ section.prices p { max-width: 62ch; opacity: .9; }
 footer { padding-block: 32px 48px; color: var(--muted); font-size: .85rem; }
 footer a { color: var(--accent); }
 footer .credits { margin: 8px 0 16px; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 2px 20px; font-size: .8rem; }
+/* Điện thoại: công thức xếp hai cột, đầu trang không tràn */
+@media (max-width: 560px) {
+  header.top .wrap { gap: 10px; }
+  .back { letter-spacing: 0; text-transform: none; font-size: .88rem; padding-block: 8px; }
+  .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .rc .ph { aspect-ratio: 1; }
+  .rc .no { top: 8px; left: 8px; font-size: .88rem; }
+  .rc .bd { padding: 10px 12px 12px; }
+  .rc h3 { font-size: 1rem; }
+  .rc .org, .rc .meta { font-size: .8rem; }
+  .rc .meta { flex-wrap: wrap; gap: 2px 8px; }
+}
 </style>
 
 <header class="top">

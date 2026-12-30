@@ -116,7 +116,6 @@ html, body { overflow-x: clip; }
   @keyframes dance-r { from { transform: translateY(-6px) rotate(-10deg); } to { transform: translateY(0) rotate(12deg); } }
 }
 @media (hover: none) { .dance-cat { display: none; } }
-@media (max-width: 720px) { nav.links { display: none; } }
 @media (max-width: 400px) { .logo { font-size: 1.2rem; } .logo svg { width: 28px; height: 28px; } .cart-btn { padding: 8px 12px; } }
 
 /* Hero */
@@ -412,6 +411,41 @@ html.lock { overflow: hidden; }
 .btn.zalo { background: #0068ff; color: #fff; }
 header.top .to-ideas{flex:none;display:grid;place-items:center;width:36px;height:36px;border-radius:50%;color:var(--accent);text-decoration:none;font-size:20px;line-height:1;border:1px solid var(--line)}header.top .to-ideas:hover{background:color-mix(in srgb,var(--accent) 12%,transparent)}
 @media(max-width:420px){header.top .to-ideas{width:30px;height:30px;font-size:17px}header.top .logo svg{display:none}}
+/* Màn hẹp: các tab xuống hàng riêng ngay dưới logo và giỏ hàng, luôn thấy đủ; hẹp quá thì vuốt ngang */
+@media (max-width: 1080px) {
+  header.top .wrap { flex-wrap: wrap; gap: 0 12px; padding-block: 8px 0; }
+  nav.links { order: 1; flex: 0 0 100%; justify-content: space-between; gap: 14px; margin-top: 4px; overflow-x: auto; scrollbar-width: none; }
+  nav.links::-webkit-scrollbar { display: none; }
+  nav.links a { flex: none; white-space: nowrap; padding: 10px 0; font-size: .86rem; letter-spacing: 0; text-transform: none; color: var(--ink); }
+  nav.links a::before { display: none; }
+  nav.links a:hover, nav.links a:focus-visible { transform: none; }
+  nav.links a:focus-visible { outline-offset: -3px; }
+}
+@media (max-width: 400px) { nav.links { gap: 6px; } nav.links a { font-size: .8rem; } }
+@media (max-width: 350px) { header.top .wrap { column-gap: 8px; } .logo { font-size: 1rem; } .logo svg { display: none; } .cart-btn { padding: 8px 10px; gap: 6px; font-size: .88rem; } nav.links a { font-size: .72rem; } }
+/* Điện thoại: bánh xếp hai cột, nút Thêm rộng hết ô */
+@media (max-width: 560px) {
+  .promo { font-size: .78rem; }
+  .promo .wrap { gap: 0 14px; padding-block: 5px; }
+  .grid, .best-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .card .art { aspect-ratio: 1; }
+  .card .badge { top: 8px; left: 8px; font-size: .88rem; padding: 2px 8px; }
+  .card .body { padding: 10px 12px 12px; gap: 6px; }
+  .card h3 { font-size: 1.02rem; }
+  .card .desc { font-size: .82rem; line-height: 1.45; }
+  .card .meta, .card .meta b, .size-label { font-size: .8rem; }
+  .size { padding: 5px 9px; }
+  .card .row { flex-direction: column; align-items: stretch; gap: 8px; }
+  .card .price { font-size: 1.12rem; }
+  .cta { margin-left: 0; }
+  .cta .add { flex: 1; }
+  .cta .add { height: 40px; }
+  .card .stepper { justify-content: space-between; }
+  .facts { display: grid; grid-template-columns: repeat(3, auto); justify-content: space-between; }
+  .facts div { padding: 10px 10px 10px 0; margin-right: 10px; align-content: start; }
+  .facts b { font-size: 1.3rem; }
+  .facts span { font-size: .78rem; line-height: 1.35; }
+}
 </style>
 
 <div class="promo" role="region" aria-label="Thông báo">
